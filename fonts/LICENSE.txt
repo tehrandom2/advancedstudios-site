@@ -9,7 +9,9 @@ Fonts in this folder (Latin subset, woff2, self-hosted so the page makes no thir
   cormorant-garamond-latin-500-italic.woff2 Cormorant Garamond (Christian Thalmann)
   cormorant-garamond-latin-600-normal.woff2 Cormorant Garamond (Christian Thalmann)
 
-All six families are Google Fonts families, licensed under the SIL Open Font License, Version 1.1.
+  liberation-mono-700-normal.woff2          Liberation Mono Bold (Red Hat), the whole font from the Liberation Fonts release, only compressed
+
+All are licensed under the SIL Open Font License, Version 1.1. All but Liberation Mono are Google Fonts families.
 The files were taken from the Fontsource packages (@fontsource/*), which redistribute the
 Google Fonts builds unchanged.
 

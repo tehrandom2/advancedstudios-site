@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wet Pockets · CHANNEL 55 COMMUNITY ACCESS</title>
+<meta name="description" content="Wet Pockets, episode 1, on CHANNEL 55 COMMUNITY ACCESS, right after the zoning meeting. Call in: 555-0155. Our operators are sitting down.">
+<meta property="og:title" content="Wet Pockets · CHANNEL 55 COMMUNITY ACCESS">
+<meta property="og:description" content="Tonight on CHANNEL 55 COMMUNITY ACCESS, right after the zoning meeting. Call in: 555-0155. Our operators are sitting down.">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://advancedstudios.net/wet-pockets/channel55_ident_1440x1080.png">
+<meta name="theme-color" content="#0b0d5c">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../fonts/vt323-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* fonts: self-hosted, SIL OFL 1.1 (see ../fonts/LICENSE.txt) */
+  @font-face { font-family: "VT323"; font-display: swap; src: url("../fonts/vt323-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Anton"; font-display: swap; src: url("../fonts/anton-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "LibMono"; font-weight: 700; font-display: swap; src: url("../fonts/liberation-mono-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Marker"; font-display: swap; src: url("../fonts/permanent-marker-latin-400-normal.woff2") format("woff2"); }
+
+  /* A community channel's character generator: blue page, yellow titles, one typeface the station paid for. */
+  :root {
+    color-scheme: dark;
+    --blue: #0b1150; --blue2: #162296;
+    --white: #eeeeee; --cyan: #7ff0ff; --yellow: #ffe23c; --mag: #ff7de0; --green: #43e05c; --red: #ff5a4a;
+    --gut: clamp(16px, 2.4vw, 36px);
+    --cg: "VT323", "Courier New", monospace;
+    --big: "Anton", Impact, "Arial Black", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--blue); color: var(--white); font: 20px/1.25 var(--cg); padding: 0 var(--gut) 32px; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: repeating-linear-gradient(rgba(0,0,0,.16) 0 1px, transparent 1px 3px), radial-gradient(120% 90% at 50% 0, #1b21a8, #0b0d5c 60%, #05063a); }
+  a { color: var(--cyan); }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .wrap { max-width: 1360px; margin: 0 auto; }
+  h1, h2, p, ol, ul { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+
+  /* station ident */
+  .ident { display: flex; align-items: center; gap: 14px; padding: 14px 0 10px; }
+  /* The bug and the station card are the station's own art: channel55_bug.png and channel55_ident_1440x1080.png.
+     They are used as they come, never redrawn. Replacing either file swaps the artwork and nothing else changes. */
+  .bug { width: 87px; height: 54px; image-rendering: pixelated; flex: none; display: block; }
+  /* the station's lettering: Liberation Mono Bold drawn small by app.js, enlarged with hard pixels. The text under it
+     is real text, so it reads and scrolls the same when the picture of it cannot be drawn. */
+  .px { font: 700 18px/1.15 "LibMono", "Liberation Mono", "Courier New", monospace; --k: 2; }
+  .px canvas { display: block; image-rendering: pixelated; width: calc(var(--w) * var(--k) * 1px); height: calc(var(--h) * var(--k) * 1px); max-width: 100%; }
+  .px.num { font-size: 56px; color: var(--yellow); }
+  .px.num canvas { margin: 0 auto; }
+  .nw { white-space: nowrap; }
+  .ident b { display: block; text-wrap: balance; font: 400 clamp(21px, 2.5vw, 32px)/1.02 var(--big); letter-spacing: .02em; text-transform: uppercase; text-shadow: 2px 2px 0 #000; }
+  .ident span.s { color: var(--cyan); font-size: 19px; line-height: 1; display: block; margin-top: 4px; }
+  .vcr { margin-left: auto; text-align: right; font-size: 24px; line-height: 1; color: var(--green); background: #020402; border: 2px solid #26264a; padding: 6px 10px; flex: none; }
+  .vcr small { display: block; color: #9fb79f; font-size: 16px; }
+  .vcr i { font-style: normal; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: .12; } }
+
+  .crawl { background: var(--yellow); color: #15155e; overflow: hidden; white-space: nowrap; border: 2px solid #000; font-size: 22px; line-height: 1.3; margin-bottom: 18px; }
+  .crawl div { display: inline-block; padding-left: 100%; animation: crawl 60s linear -16s infinite; }
+  .crawl span + span::before { content: " \00a0 ★ \00a0 "; }
+  @keyframes crawl { to { transform: translateX(-100%); } }
+
+  .show { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 12px; }
+  .show h1 { font: 400 clamp(46px, 4.4vw, 60px)/1 var(--big); text-transform: uppercase; color: var(--yellow); letter-spacing: .01em; text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 5px 5px 0 #000; }
+  .show p { font-size: 22px; color: var(--cyan); }
+
+  main { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+
+  /* the set */
+  .tv { background: linear-gradient(90deg, #5b3617, #7c4d24 4%, #6a4020 96%, #4a2b11); border: 2px solid #20110a; border-radius: 8px; padding: 14px; box-shadow: 6px 6px 0 #00000088; }
+  .bezel { background: #171719; border-radius: 16px; padding: 14px; box-shadow: inset 0 0 0 2px #3a3a40, inset 0 8px 20px #000; }
+  .screen { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #000; border-radius: 12px / 14px; overflow: hidden; isolation: isolate; }
+  .screen video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; object-fit: contain; }
+  .fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; background: repeating-linear-gradient(rgba(0,0,0,.2) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 70px rgba(0,0,0,.55); border-radius: inherit; }
+  .osd { position: absolute; z-index: 3; pointer-events: none; right: 16px; top: 12px; display: flex; flex-direction: column; align-items: flex-end; font-size: clamp(24px, 3vw, 34px); line-height: 1; color: #fff; text-shadow: 2px 2px 0 #000, -1px 0 #000; opacity: 0; }
+  .osd.on { opacity: 1; }
+  .track { position: absolute; z-index: 3; pointer-events: none; left: -2%; right: -2%; height: 14%; top: -20%; opacity: 0; mix-blend-mode: screen;
+    background: repeating-linear-gradient(90deg, #fff0 0 7px, #ffffffc4 7px 9px, #fff0 9px 22px, #ffffff77 22px 25px), repeating-linear-gradient(#fff0 0 3px, #ffffff55 3px 5px); }
+  .screen.tracking .track { animation: track .8s linear; }
+  @keyframes track { 0% { opacity: .9; top: 100%; } 100% { opacity: .9; top: -20%; } }
+  .play { position: absolute; z-index: 5; left: 50%; bottom: 4.5%; transform: translateX(-50%); border: 4px solid #000; background: var(--yellow); color: #111; font: 400 clamp(34px, 4vw, 56px)/1 var(--big); letter-spacing: .03em; padding: .12em .62em .16em; box-shadow: 0 0 0 4px #fff, 8px 8px 0 4px #000a; min-width: 60%; min-height: 56px; }
+  .play span { color: #c4120a; }
+  .play:hover { background: #fff27a; }
+  .play:active { transform: translate(calc(-50% + 3px), 3px); }
+  .screen.playing .play { display: none; }
+  .standby { position: absolute; inset: 0; z-index: 4; display: none; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 8px 12px 2%; text-align: center;
+    background: #0a1c80 url("channel55_ident_1440x1080.png") center / 100% 100% no-repeat; }
+  .standby p { background: #000; color: #fff; padding: 2px 14px; font-size: clamp(22px, 2vw, 28px); line-height: 1.1; max-width: 96%; }
+  .standby small { background: #000; color: #fff; padding: 1px 10px; font-size: 20px; line-height: 1.1; }
+  .standby button { border: 3px solid #000; background: var(--yellow); color: #111; padding: 4px 22px; font-size: 24px; min-height: 44px; }
+  .screen.standing .standby { display: flex; }
+  .screen.standing .play { display: none; }
+  .screen.failed .play { display: none; }
+  .standby .try { display: none; }
+  .screen.failed .standby .try { display: block; }
+
+  /* the deck: everything you need is under the picture, nothing is on it */
+  .deck { display: grid; grid-template-columns: auto auto auto 1fr auto auto; gap: 8px; align-items: center; margin-top: 14px; background: #101012; border: 2px solid #3c3c44; border-radius: 6px; padding: 10px; }
+  .deck .seek { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; font-size: 24px; color: var(--green); }
+  .deck button { min-width: 52px; min-height: 48px; border: 2px solid #000; background: linear-gradient(#5f626b, #3a3c44); box-shadow: inset 0 2px #8b8f99, 0 2px #000; color: #fff; font-size: 22px; padding: 0 12px; line-height: 1; border-radius: 4px; }
+  .deck button:active { box-shadow: inset 0 2px #222; transform: translateY(2px); }
+  .deck .pp { background: linear-gradient(#ffe640, #d9b400); color: #111; min-width: 112px; font-size: 26px; box-shadow: inset 0 2px #fff7b0, 0 2px #000; }
+  .tape { color: #9aa; font-size: 19px; text-align: right; line-height: 1.05; }
+  input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; height: 32px; margin: 0; width: 100%; min-width: 0; }
+  input[type=range]::-webkit-slider-runnable-track { height: 10px; background: #2a2d36; border: 1px solid #000; }
+  input[type=range]::-moz-range-track { height: 10px; background: #2a2d36; border: 1px solid #000; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 28px; margin-top: -10px; background: #d9dbe2; border: 2px solid #000; }
+  input[type=range]::-moz-range-thumb { width: 18px; height: 26px; border-radius: 0; background: #d9dbe2; border: 2px solid #000; }
+  .deck .snd { display: flex; gap: 8px; align-items: center; }
+  #vol { width: 92px; }
+  .now { margin-top: 12px; font-size: 23px; color: var(--yellow); min-height: 1.25em; }
+  .now b { color: #fff; font-weight: 400; }
+
+  /* the listing */
+  .guide { border: 3px solid #000; background: var(--blue2); box-shadow: 6px 6px 0 #00000066; }
+  .guide h2 { font-size: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: linear-gradient(#d4169a, #7c0f6c); padding: 8px 12px 9px; text-shadow: 2px 2px 0 #000; }
+  .guide h2 small { font: 20px/1 var(--cg); text-transform: none; letter-spacing: 0; }
+  .guide .sub { padding: 6px 12px; background: #000; color: var(--cyan); font-size: 20px; }
+  .row { display: grid; grid-template-columns: 62px 1fr auto; gap: 4px 12px; width: 100%; text-align: left; background: var(--blue2); border: 0; border-top: 2px solid #0c0f62; padding: 8px 12px 9px; min-height: 56px; color: var(--white); text-decoration: none; align-items: start; }
+  li:nth-child(even) .row { background: #202695; }
+  .row .t { color: var(--cyan); font-size: 24px; line-height: 1.1; }
+  .row .ti { font-size: 25px; line-height: 1.1; color: var(--yellow); }
+  .row .ln { grid-column: 2 / -1; font-size: 19px; line-height: 1.15; color: #dfe2ff; }
+  .row .st { font-size: 19px; line-height: 1.2; color: #ffd9f4; }
+  .row:hover { background: #3941d8; }
+  li .row[aria-current="true"] { background: var(--yellow); color: #111; }
+  li .row[aria-current="true"] .t, li .row[aria-current="true"] .ti, li .row[aria-current="true"] .ln { color: #111; }
+  li .row[aria-current="true"] .st { color: #fff; background: #c4120a; padding: 0 8px; }
+  .row.guest { background: #64106a; }
+  .row.guest .st { color: #fff; text-decoration: underline; }
+  .row.guest:hover { background: #83188a; }
+
+  .lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+  .callin { border: 3px solid #000; background: linear-gradient(#d4001f, #7a0014); padding: 16px 18px 20px; text-align: center; box-shadow: 6px 6px 0 #00000066; }
+  .callin .k { font: 400 30px/1 var(--big); color: #fff; text-transform: uppercase; text-shadow: 2px 2px 0 #000; }
+  .callin .num { font: 400 clamp(54px, 7vw, 84px)/1.05 var(--big); color: var(--yellow); text-shadow: 3px 3px 0 #000; letter-spacing: .02em; }
+  .callin p { font-size: 22px; line-height: 1.2; margin-top: 4px; }
+  .callin button { margin-top: 12px; border: 3px solid #000; background: #fff; color: #111; font-size: 26px; padding: 8px 20px; min-height: 52px; box-shadow: 4px 4px 0 #000a; }
+  .callin output { display: block; margin-top: 12px; min-height: 2.5em; background: #000; color: var(--green); padding: 8px 10px; font-size: 21px; line-height: 1.15; }
+  .lamps { display: flex; flex-wrap: wrap; gap: 4px 22px; justify-content: center; margin-top: 10px; font-size: 20px; }
+  .lamps span { white-space: nowrap; }
+  .lamps i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #fff3; border: 2px solid #000; vertical-align: -2px; margin-right: 6px; }
+  .lamps .a i { background: var(--green); }
+  .board { border: 3px solid #000; background: #063d3d; padding: 14px 18px 16px; box-shadow: 6px 6px 0 #00000066; }
+  .board h2 { font: 400 28px/1.1 var(--big); color: var(--yellow); text-transform: uppercase; text-shadow: 2px 2px 0 #000; margin-bottom: 8px; }
+  .board li { padding: 7px 0; border-top: 1px dashed #4cc; font-size: 21px; line-height: 1.2; }
+  .board li b { font-weight: 400; color: var(--cyan); text-transform: uppercase; }
+  .sign { font-family: "Marker", cursive; font-size: 18px; color: #ffd; }
+  footer { margin-top: 26px; font-size: 20px; line-height: 1.35; color: #d2d7ff; display: grid; gap: 6px; }
+  footer nav { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+  footer nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  noscript p { background: var(--yellow); color: #111; padding: 10px 14px; margin-bottom: 16px; }
+
+  @media (max-width: 900px) {
+    .show { margin-bottom: 12px; }
+    .show p { font-size: 20px; line-height: 1.1; }
+    body { font-size: 20px; }
+    main, .lower { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .tv { padding: 8px; }
+    .bezel { padding: 8px; }
+    .deck { grid-template-columns: 1fr auto auto auto auto; gap: 8px; padding: 8px; }
+    .deck .tape, #vol { display: none; }
+    .deck button { padding: 0 8px; min-width: 46px; }
+    .deck .pp { min-width: 0; font-size: 22px; padding: 0 4px; white-space: nowrap; }
+    .screen.failed .standby small { display: none; }
+    .vcr { display: none; }
+    .ident { padding: 12px 0 10px; gap: 10px; }
+    .vcr { font-size: 20px; padding: 4px 8px; }
+    .vcr small { display: none; }
+    .ident span.s { font-size: 18px; }
+    .crawl { margin-bottom: 10px; font-size: 21px; }
+    .guide h2 { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .row { grid-template-columns: 52px 1fr auto; padding: 9px 10px; }
+  }
+  @media (max-width: 400px) { .ident .vcr { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .vcr i, .crawl div { animation: none; }
+    .crawl { white-space: normal; padding: 4px 10px; }
+    .crawl div { padding-left: 0; }
+    .crawl span:nth-child(n+3) { display: none; }
+    .screen.tracking .track { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="ident">
+    <img class="bug" src="channel55_bug.png" alt="" width="87" height="54">
+    <div>
+      <div class="px" data-px="12" data-lines="CHANNEL 55|COMMUNITY ACCESS" data-fg="#eeeeee|#ffe23c">CHANNEL 55 COMMUNITY ACCESS</div>
+      <span class="s">Your neighbors, on television</span>
+    </div>
+    <div class="vcr" aria-hidden="true"><small>TAPE CLOCK</small><i>12:00</i></div>
+  </header>
+  <div class="crawl" aria-label="Station notices"><div>
+    <span>Tonight's zoning meeting has been moved to make room for WET POCKETS</span>
+    <span>CHANNEL 55 COMMUNITY ACCESS takes calls on 555-0155. It is a single phone</span>
+    <span>Volunteers wanted: camera two needs someone to stand near it</span>
+    <span>The county thanks you for not adjusting your set</span>
+  </div></div>
+
+  <div class="show"><h1>Wet Pockets</h1><p>The late-night call-in show. Episode 1. Taped, so please don't shout at it.</p></div>
+
+  <noscript><p>CHANNEL 55 COMMUNITY ACCESS needs JavaScript to run the tape. The listing works without it, the picture does not.</p></noscript>
+
+  <main>
+    <section aria-label="The episode">
+            <div class="tv"><div class="bezel">
+        <div class="screen" id="screen">
+          <video id="vid" playsinline preload="none" poster="channel55_ident_1440x1080.png" aria-label="Wet Pockets, episode 1"></video>
+          <div class="fx" aria-hidden="true"></div>
+          <div class="track" aria-hidden="true"></div>
+          <div class="osd" id="osd" aria-hidden="true"><span id="osdl">PLAY ▶</span><span id="osdr">0:00</span></div>
+          <button type="button" class="play" id="big"><span aria-hidden="true">▶</span> PLAY</button>
+          <div class="standby" id="standby" role="status">
+            <p id="sbt">PLEASE STAND BY</p>
+            <small id="sbs">Our volunteer is rewinding the tape.</small>
+            <button type="button" class="try" id="retry">TRY THE TAPE AGAIN</button>
+          </div>
+        </div>
+      </div>
+      <div class="deck" role="group" aria-label="Tape deck">
+        <div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position on the tape"><span id="dur">0:00</span></div>
+        <button type="button" class="pp" id="pp">▶ PLAY</button>
+        <button type="button" id="back" aria-label="Rewind 10 seconds">◀◀</button>
+        <button type="button" id="fwd" aria-label="Skip ahead 10 seconds">▶▶</button>
+        <span class="tape" id="tape" aria-hidden="true">TAPE: NOT RUNNING</span>
+        <button type="button" id="mute" aria-label="Mute">SOUND</button>
+        <span class="snd"><input id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"><button type="button" id="full" aria-label="Full screen">FULL</button></span>
+      </div></div>
+      <p class="now" id="now" aria-live="polite">Press PLAY. Nobody here will judge you.</p>
+    </section>
+
+    <section class="guide" aria-label="Programme schedule">
+      <h2><span class="px" data-px="10" data-fg="#eeeeee">CHANNEL 55 COMMUNITY ACCESS</span> <small>Programme schedule</small></h2>
+      <p class="sub" id="sub">Pick a line and the tape goes there.</p>
+      <ol id="list"></ol>
+    </section>
+  </main>
+
+  <div class="lower">
+    <section class="callin" aria-label="Call in">
+      <div class="k">Call in now!</div>
+      <div class="px num" data-px="14" data-fg="#ffe23c" style="--k:4">555-0155</div>
+      <p>The lines are open. Two of them.</p>
+      <div class="lamps" aria-hidden="true"><span class="a"><i></i>Line 1</span><span class="a"><i></i>Line 2</span><span><i></i>Line 3 (decorative)</span></div>
+      <button type="button" id="call">Call the show</button>
+      <output id="callout" aria-live="polite">Wet Pockets is a live call-in show on tape.</output>
+    </section>
+    <section class="board" aria-label="Community bulletin">
+      <h2>Community bulletin</h2>
+      <ul>
+        <li><b>Lost:</b> one wet pocket. If found, please do not return it.</li>
+        <li><b>Class change:</b> Tuesday pottery is now on Wednesday. Wednesday pottery is cancelled.</li>
+        <li><b>Studio B</b> is free to any resident. Studio A is being dried out.</li>
+        <li><b>Found:</b> a lamp. It was in the hole. We have put it back.</li>
+        <li><b>Tonight at 8:</b> this channel, again. <span class="sign">bring your own chair</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <p>Wet Pockets is made by Advanced Studios and shown here because the 9:00 slot was empty. Any resemblance to a real channel is our budget.</p>
+    <nav aria-label="Elsewhere">
+      <a href="https://advancedstudios.net/">Advanced Studios</a>
+      <a href="https://advancedstudios.net/music-videos/">Music Video Adventures</a>
+    </nav>
+  </footer>
+</div>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>
