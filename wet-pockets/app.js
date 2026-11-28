@@ -30,7 +30,7 @@
       else row.setAttribute('aria-label', s.title + ', at ' + clock(s.start) + '. ' + s.line);
       if (!guest) row.addEventListener('click', () => jump(s));
       li.append(row);
-      if (!guest && s.link) { const a = el('a', 'row', ''); a.href = s.link; a.append(el('span', 't', ''), el('span', 'ti', 'The band’s own video'), el('span', 'st', 'Watch')); li.append(a); }
+      if (!guest && s.link) { const a = el('a', 'row guest', ''); a.href = s.link; a.append(el('span', 't', ''), el('span', 'ti', 'The band’s own video'), el('span', 'st', 'Watch')); li.append(a); }
       ol.append(li);
     });
   }
