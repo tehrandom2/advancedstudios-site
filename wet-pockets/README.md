@@ -14,4 +14,6 @@ The page at https://advancedstudios.net/wet-pockets/: one show, one tape, a prog
 3. `wet-pockets/tools/wp-publish preview` and look at http://127.0.0.1:8840/wet-pockets/.
 4. `wet-pockets/tools/wp-publish deploy`, then merge the page. A stand-in is refused.
 
+`PW=<folder with playwright-core> node wet-pockets/tools/check-standby.mjs <page url>` checks that the set stands by when `app.js` or `show.json` does not arrive.
+
 The deploy takes its Cloudflare token through `op run` from `~/Services/shows-media/deploy.env`. That file is local; no vault path belongs in this repo.

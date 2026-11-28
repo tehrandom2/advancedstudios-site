@@ -52,7 +52,7 @@
     $('sbs').textContent = line; $('sbt').textContent = 'TECHNICAL DIFFICULTIES';
     cls('failed', true); cls('standing', true); cls('playing', false); pp.textContent = '▶ PLAY';
   }
-  function unfail() { failed = false; $('sbt').textContent = 'PLEASE STAND BY'; $('sbs').textContent = 'Our volunteer is rewinding the tape.'; cls('failed', false); cls('standing', false); }
+  function unfail() { failed = false; $('sbt').classList.remove('late'); $('sbt').textContent = 'PLEASE STAND BY'; $('sbs').textContent = 'Our volunteer is rewinding the tape.'; cls('failed', false); cls('standing', false); }
   function tracking() { if (reduce.matches) return; cls('tracking', false); void screen.offsetWidth; cls('tracking', true); clearTimeout(trkT); trkT = setTimeout(() => cls('tracking', false), 820); }
   function showOsd(text, ms) {
     $('osdl').textContent = text;
@@ -95,6 +95,7 @@
   }
 
   function play() {
+    if (!show) return;                 // no show yet: the stand-by card from the page itself stays up
     if (failed) { retry(); return; }
     wantPlay = true;
     if (!ready) { standby(true, 'Our volunteer is finding the tape.'); return; }
@@ -112,6 +113,7 @@
   function toggle() { if (vid.paused) play(); else pause(); }
   function retry() { if (hls) { hls.destroy(); hls = null; } started = false; ready = false; pending = vid.currentTime || 0; unfail(); wantPlay = true; arm(); }
   function goTo(t) {
+    if (!show) return;
     t = Math.max(0, Math.min(t, (show.duration || 0) - 0.5));
     if (!started) { pending = t; play(); return; }
     vid.currentTime = t; tracking();
@@ -194,7 +196,11 @@
   async function boot() {
     wire();
     lettering();
-    try { show = await (await fetch('show.json', { cache: 'no-cache' })).json(); } catch (e) { fail('The programme guide did not print. Reload the page.'); return; }
+    // Without a show there is nothing to run: the page's own card and its line stay as they are.
+    let got = null;
+    try { const r = await fetch('show.json', { cache: 'no-cache' }); if (r.ok) got = await r.json(); } catch (e) {}
+    if (!got || !got.media || !Array.isArray(got.segments)) return;
+    show = got;
     if (show.picture) { const [w, h] = show.picture.split(':').map(Number); if (w && h) screen.style.aspectRatio = w + ' / ' + h; }
     $('dur').textContent = clock(show.duration); seek.max = show.duration;
     const runs = show.segments.filter((s) => s.start !== null).length;
@@ -202,6 +208,7 @@
     sub.textContent = `${show.episode} · ${clock(show.duration)} · ${runs} items. Call in: `;
     sub.append(el('span', 'nw', '555-0155'), '. Pick a line and the tape goes there.');
     buildList();
+    $('now').textContent = 'Press PLAY. Nobody here will judge you.';
     arm();
   }
   boot();
