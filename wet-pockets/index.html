@@ -69,7 +69,8 @@
   .show h1 { font: 400 clamp(46px, 4.4vw, 60px)/1 var(--big); text-transform: uppercase; color: var(--yellow); letter-spacing: .01em; text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 5px 5px 0 #000; }
   .show p { font-size: 22px; color: var(--cyan); }
 
-  main { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  main { display: grid; gap: 24px; align-items: start; grid-template: "set guide" auto "call guide" 1fr "board board" auto / minmax(0, .96fr) minmax(0, 1fr); }
+  main > .setcol { grid-area: set; } main > .guide { grid-area: guide; } main > .callin { grid-area: call; } main > .board { grid-area: board; }
 
   /* the set */
   .tv { background: linear-gradient(90deg, #5b3617, #7c4d24 4%, #6a4020 96%, #4a2b11); border: 2px solid #20110a; border-radius: 8px; padding: 14px; box-shadow: 6px 6px 0 #00000088; }
@@ -135,9 +136,10 @@
   .row.guest .st { color: #fff; text-decoration: underline; }
   .row.guest:hover { background: #83188a; }
 
-  .lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+  .board ul { columns: 2; column-gap: 32px; } .board li { break-inside: avoid; }
   .callin { border: 3px solid #000; background: linear-gradient(#d4001f, #7a0014); padding: 16px 18px 20px; text-align: center; box-shadow: 6px 6px 0 #00000066; }
   .callin .k { font: 400 30px/1 var(--big); color: #fff; text-transform: uppercase; text-shadow: 2px 2px 0 #000; }
+  .px.num canvas { margin-top: 2px; }
   .callin .num { font: 400 clamp(54px, 7vw, 84px)/1.05 var(--big); color: var(--yellow); text-shadow: 3px 3px 0 #000; letter-spacing: .02em; }
   .callin p { font-size: 22px; line-height: 1.2; margin-top: 4px; }
   .callin button { margin-top: 12px; border: 3px solid #000; background: #fff; color: #111; font-size: 26px; padding: 8px 20px; min-height: 52px; box-shadow: 4px 4px 0 #000a; }
@@ -161,7 +163,8 @@
     .show { margin-bottom: 12px; }
     .show p { font-size: 20px; line-height: 1.1; }
     body { font-size: 20px; }
-    main, .lower { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    main { grid-template: "set" auto "guide" auto "call" auto "board" auto / minmax(0, 1fr); gap: 20px; }
+    .board ul { columns: 1; }
     .tv { padding: 8px; }
     .bezel { padding: 8px; }
     .deck { grid-template-columns: 1fr auto auto auto auto; gap: 8px; padding: 8px; }
@@ -210,7 +213,7 @@
   <noscript><p>CHANNEL 55 COMMUNITY ACCESS needs JavaScript to run the tape. The listing works without it, the picture does not.</p></noscript>
 
   <main>
-    <section aria-label="The episode">
+    <section class="setcol" aria-label="The episode">
             <div class="tv"><div class="bezel">
         <div class="screen" id="screen">
           <video id="vid" playsinline preload="none" poster="channel55_ident_1440x1080.png" aria-label="Wet Pockets, episode 1"></video>
@@ -242,9 +245,6 @@
       <p class="sub" id="sub">Pick a line and the tape goes there.</p>
       <ol id="list"></ol>
     </section>
-  </main>
-
-  <div class="lower">
     <section class="callin" aria-label="Call in">
       <div class="k">Call in now!</div>
       <div class="px num" data-px="14" data-fg="#ffe23c" style="--k:4">555-0155</div>
@@ -263,7 +263,7 @@
         <li><b>Tonight at 8:</b> this channel, again. <span class="sign">bring your own chair</span></li>
       </ul>
     </section>
-  </div>
+  </main>
 
   <footer>
     <p>Wet Pockets is made by Advanced Studios and shown here because the 9:00 slot was empty. Any resemblance to a real channel is our budget.</p>

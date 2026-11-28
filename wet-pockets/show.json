@@ -18,7 +18,7 @@
     { "id": "hole", "title": "The Hole", "start": 394.3, "line": "As seen on TV. Operators are standing near it. Do not look at The Hole." },
     { "id": "dale-3", "title": "Dale Dies", "start": 496.1, "line": "Dale visits a friend. Painted in watercolor by a volunteer." },
     { "id": "butthole", "title": "Butthole", "start": 505.5, "line": "Educational film for young Americans, on loan from the school board, who want it back." },
-    { "id": "guest", "title": "Musical Guest: The Damp Archive", "start": null, "line": "The band performs \"Your Call Is Important\". Their tape is kept on another channel.",
+    { "id": "guest", "title": "MUSICAL GUEST: The Damp Archive", "start": null, "line": "The band performs \"Your Call Is Important\". Their tape is kept on another channel.",
       "link": "https://advancedstudios.net/music-videos/?v=your-call-is-important" },
     { "id": "end", "title": "End Card", "start": 588.3, "line": "Credits. Taped in front of no one." }
   ]
