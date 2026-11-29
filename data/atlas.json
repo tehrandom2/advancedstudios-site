@@ -1,6 +1,6 @@
 {
   "about": "The relationship manifest behind the Explore view on advancedstudios.net. Every node and every edge carries a source: a public URL, or a path in this repository, that states the fact. Nothing is drawn that a source does not support.",
-  "checked": "2026-11-18",
+  "checked": "2026-11-29",
   "kinds": {
     "direction": {
       "label": "Direction",
@@ -139,7 +139,7 @@
     {
       "id": "greytide",
       "ring": "work",
-      "span": 38,
+      "span": 30,
       "name": "Greytide",
       "short": "Greytide",
       "tag": "Browser game · tabletop tower defence",
@@ -191,7 +191,7 @@
     {
       "id": "shoosting",
       "ring": "work",
-      "span": 28,
+      "span": 20,
       "name": "Shoosting",
       "short": "Shoosting",
       "tag": "Dev builds · arena duel shooter",
@@ -233,7 +233,7 @@
     {
       "id": "nobody-fm",
       "ring": "work",
-      "span": 30,
+      "span": 22,
       "name": "Nobody FM",
       "short": "Nobody FM",
       "tag": "Radio station · 88.8, the transmitter nobody can find",
@@ -300,7 +300,7 @@
     {
       "id": "neverending",
       "ring": "work",
-      "span": 26,
+      "span": 29,
       "name": "The Neverending",
       "short": "The Neverending",
       "tag": "Interactive story · Episode 1",
@@ -337,7 +337,7 @@
     {
       "id": "ghostline",
       "ring": "work",
-      "span": 30,
+      "span": 22,
       "name": "Ghostline",
       "short": "Ghostline",
       "tag": "PC game · tube racer",
@@ -383,7 +383,7 @@
     {
       "id": "sick-drop",
       "ring": "work",
-      "span": 28,
+      "span": 17,
       "name": "Sick Drop",
       "short": "Sick Drop",
       "tag": "PC game · snowboarding rhythm game",
@@ -423,6 +423,92 @@
           "claim": "blurb, build c19 of 3 Nov 2026, three platforms, ten locally generated songs",
           "quote": "Sick Drop is a snowboarding rhythm game. The mountain is built to the beat … Build c19, released 3 November 2026 … Ten original songs by Advanced Studios, AI-generated locally with ACE-Step 1.5 from text prompts written for the game",
           "url": "sick-drop/"
+        }
+      ]
+    },
+    {
+      "id": "music-videos",
+      "ring": "work",
+      "span": 24,
+      "name": "Music Video Adventures",
+      "short": "Music Videos",
+      "tag": "Music videos · three channels",
+      "accent": "#f59ac4",
+      "art": "img/guide/musicvideos-800.webp",
+      "artW": 800,
+      "artH": 450,
+      "wedge": "img/atlas/musicvideos-420.webp",
+      "blurb": "Music videos from advanced studios: each one a whole song with its own visual world. Pick a channel, pick a picture, turn it up.",
+      "facts": [
+        "Studio",
+        "Remembrances",
+        "Reworks",
+        "Plays in the browser"
+      ],
+      "note": "The picture on this card is the poster of Beat Tape (Ooh), on the Studio channel.",
+      "actions": [
+        {
+          "verb": "Watch",
+          "label": "Watch the music videos",
+          "sub": "Studio · Remembrances · Reworks",
+          "href": "music-videos/",
+          "primary": true
+        }
+      ],
+      "source": {
+        "label": "music-videos/",
+        "url": "music-videos/"
+      },
+      "cites": [
+        {
+          "claim": "blurb",
+          "quote": "Music videos from advanced studios: each one a whole song with its own visual world. Pick a channel, pick a picture, turn it up.",
+          "url": "music-videos/"
+        },
+        {
+          "claim": "three channels: Studio, Remembrances, Reworks",
+          "quote": "Studio … Remembrances … Reworks",
+          "url": "https://media.advancedstudios.net/channels.json"
+        }
+      ]
+    },
+    {
+      "id": "wet-pockets",
+      "ring": "work",
+      "span": 16,
+      "name": "Wet Pockets",
+      "short": "Wet Pockets",
+      "tag": "Public-access TV · Episode 1",
+      "accent": "#ffd84a",
+      "art": "wet-pockets/channel55_ident_1440x1080.png",
+      "artW": 1440,
+      "artH": 1080,
+      "wedge": "wet-pockets/channel55_ident_1440x1080.png",
+      "blurb": "The late-night call-in show on CHANNEL 55 COMMUNITY ACCESS. Episode 1. Taped, so please don't shout at it.",
+      "facts": [
+        "Episode 1",
+        "CHANNEL 55 COMMUNITY ACCESS",
+        "Plays in the browser",
+        "Sound on"
+      ],
+      "actions": [
+        {
+          "verb": "Watch",
+          "label": "Watch Wet Pockets",
+          "sub": "Episode 1 on CHANNEL 55",
+          "href": "wet-pockets/",
+          "primary": true
+        }
+      ],
+      "source": {
+        "label": "wet-pockets/",
+        "url": "wet-pockets/"
+      },
+      "cites": [
+        {
+          "claim": "blurb",
+          "quote": "Wet Pockets The late-night call-in show. Episode 1. Taped, so please don't shout at it.",
+          "url": "wet-pockets/"
         }
       ]
     },
@@ -631,6 +717,72 @@
       "source": {
         "label": "advancedstudios-downloads releases",
         "url": "https://github.com/tehrandom2/advancedstudios-downloads/releases"
+      }
+    },
+    {
+      "id": "mv-studio",
+      "ring": "seat",
+      "parent": "music-videos",
+      "name": "Studio channel",
+      "short": "Studio",
+      "icon": "film",
+      "tag": "Music videos from the studio",
+      "blurb": "Just music videos and other stuff from the studio.",
+      "actions": [
+        {
+          "verb": "Watch",
+          "label": "Tune to the Studio channel",
+          "href": "music-videos/#studio",
+          "primary": true
+        }
+      ],
+      "source": {
+        "label": "Music videos channel list",
+        "url": "https://media.advancedstudios.net/channels.json"
+      }
+    },
+    {
+      "id": "mv-remembrances",
+      "ring": "seat",
+      "parent": "music-videos",
+      "name": "Remembrances",
+      "short": "Remembrances",
+      "icon": "film",
+      "tag": "Non-commercial tributes",
+      "blurb": "Videos for songs that made an impact on the owner in some way, remembered in a new way. All songs and rights belong to their artists.",
+      "actions": [
+        {
+          "verb": "Watch",
+          "label": "Tune to Remembrances",
+          "href": "music-videos/#remembrances",
+          "primary": true
+        }
+      ],
+      "source": {
+        "label": "Music videos channel list",
+        "url": "https://media.advancedstudios.net/channels.json"
+      }
+    },
+    {
+      "id": "mv-reworks",
+      "ring": "seat",
+      "parent": "music-videos",
+      "name": "Reworks",
+      "short": "Reworks",
+      "icon": "film",
+      "tag": "Rebuilt in the studio",
+      "blurb": "Songs that stuck with the owner, rebuilt in the studio: original artist first, then what the studio did to it. Satellite is the first.",
+      "actions": [
+        {
+          "verb": "Watch",
+          "label": "Tune to Reworks",
+          "href": "music-videos/#reworks",
+          "primary": true
+        }
+      ],
+      "source": {
+        "label": "Music videos channel list",
+        "url": "https://media.advancedstudios.net/channels.json"
       }
     }
   ],
@@ -906,6 +1058,78 @@
       "source": {
         "label": "Sick Drop c19 release on GitHub",
         "url": "https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/sick-drop-c19-2026-11-03"
+      }
+    },
+    {
+      "id": "studio--music-videos",
+      "from": "studio",
+      "to": "music-videos",
+      "kind": "direction",
+      "label": "shows the crew behind",
+      "statement": "The Studio is a live window into the AI crew behind Advanced Studios; the music videos page says its videos are from advanced studios.",
+      "source": {
+        "label": "music-videos/",
+        "url": "music-videos/"
+      }
+    },
+    {
+      "id": "studio--wet-pockets",
+      "from": "studio",
+      "to": "wet-pockets",
+      "kind": "direction",
+      "label": "shows the crew behind",
+      "statement": "The Studio is a live window into the AI crew behind Advanced Studios; Wet Pockets says it is made by Advanced Studios.",
+      "source": {
+        "label": "wet-pockets/ (footer)",
+        "url": "wet-pockets/"
+      }
+    },
+    {
+      "id": "wet-pockets--music-videos",
+      "from": "wet-pockets",
+      "to": "music-videos",
+      "kind": "music",
+      "label": "has its musical guest on",
+      "statement": "Wet Pockets’ musical guest, The Damp Archive, plays “Your Call Is Important”; the song’s video is on the Studio channel.",
+      "source": {
+        "label": "wet-pockets/show.json (musical guest)",
+        "url": "wet-pockets/show.json"
+      }
+    },
+    {
+      "id": "music-videos--mv-studio",
+      "from": "music-videos",
+      "to": "mv-studio",
+      "kind": "page",
+      "label": "has a channel called",
+      "statement": "Just music videos and other stuff from the studio.",
+      "source": {
+        "label": "Music videos channel list",
+        "url": "https://media.advancedstudios.net/channels.json"
+      }
+    },
+    {
+      "id": "music-videos--mv-remembrances",
+      "from": "music-videos",
+      "to": "mv-remembrances",
+      "kind": "page",
+      "label": "has a channel called",
+      "statement": "Videos for songs that made an impact on the owner in some way, remembered in a new way. All songs and rights belong to their artists.",
+      "source": {
+        "label": "Music videos channel list",
+        "url": "https://media.advancedstudios.net/channels.json"
+      }
+    },
+    {
+      "id": "music-videos--mv-reworks",
+      "from": "music-videos",
+      "to": "mv-reworks",
+      "kind": "page",
+      "label": "has a channel called",
+      "statement": "Songs that stuck with the owner, rebuilt in the studio: original artist first, then what the studio did to it. Satellite is the first.",
+      "source": {
+        "label": "Music videos channel list",
+        "url": "https://media.advancedstudios.net/channels.json"
       }
     }
   ]

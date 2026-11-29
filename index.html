@@ -67,7 +67,7 @@
   .mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 400 21px/1 Anton, Impact, sans-serif; letter-spacing: .03em; min-height: 44px; white-space: nowrap; text-transform: lowercase; }
   .mark i { width: 11px; height: 11px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(255,79,61,.18); }
   .bar nav { display: flex; gap: 2px; }
-  .bar nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px; text-decoration: none; color: var(--dim); font: 400 21px/1 VT323, monospace; letter-spacing: .08em; text-transform: uppercase; border-radius: 6px; }
+  .bar nav a { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px; text-decoration: none; color: var(--dim); font: 400 21px/1 VT323, monospace; letter-spacing: .08em; text-transform: uppercase; border-radius: 6px; }
   .bar nav a:hover { color: var(--bone); background: rgba(243,234,217,.07); }
 
   /* ---- buttons ---- */
@@ -127,11 +127,11 @@
   .tk-acts .btn.p { grid-column: 1 / -1; font-size: 17px; }
   .tk-acts .btn small { font-size: 12px; }
 
-  /* tonight's programme: the six works, sitting on the stave the baton draws */
+  /* tonight's programme: the eight works, sitting on the stave the baton draws */
   .programme { position: relative; margin-top: 20px; padding-bottom: 22px; }
   .programme h2 { font: 400 19px/1 VT323, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
   .programme h2 b { display: inline; color: var(--red); font: inherit; }
-  .programme ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .programme ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .programme a { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 5px 10px 5px 5px; border-radius: 999px; text-decoration: none; background: rgba(21,16,18,.86); border: 1px solid var(--rule); transition: border-color .15s, transform .15s, background .15s; }
   .programme a:hover { border-color: var(--acc, var(--bone)); background: var(--ink3); transform: translateY(-2px); }
   .programme .th { flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: #000; box-shadow: 0 0 0 2px var(--acc, var(--rule)); display: grid; place-items: center; }
@@ -388,8 +388,9 @@
     .head { gap: 4px 12px; }
   }
   @media (max-width: 460px) { .mark .mk2 { display: none; } }
+  @media (max-width: 420px) { .bar nav a { padding: 0 4px; font-size: 18px; letter-spacing: .05em; } }
   @media (max-width: 350px) {
-    /* the narrowest phones keep all three sections; the wordmark shrinks to its red dot */
+    /* the narrowest phones keep Explore and the two shows; the wordmark shrinks to its red dot */
     .mark .mk1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .mark { min-width: 44px; justify-content: center; }
     .bar nav a { padding: 0 6px; font-size: 18px; }
@@ -409,9 +410,11 @@
     <a class="mark" href="#top" aria-label="advanced studios, back to the top"><i aria-hidden="true"></i><span class="mk1">advanced</span><span class="mk2">&nbsp;studios</span></a>
     <nav aria-label="Sections">
       <a href="#explore">Explore</a>
-      <a href="#studio">Studio</a>
+      <a href="#studio" class="opt">Studio</a>
       <a href="#how" class="opt">How</a>
-      <a href="#index">Index</a>
+      <a href="#index" class="opt">Index</a>
+      <a href="music-videos/" class="ext">Videos</a>
+      <a href="wet-pockets/" class="ext">Wet Pockets</a>
     </nav>
   </div>
 </div>
@@ -430,7 +433,7 @@
       <div class="hero-copy hc-a">
         <p class="eyebrow vt">Advanced Studios <span>&middot; full score</span></p>
         <h1><span>One human</span><span>conducts.</span><span class="r">The agents play</span><span class="r">every note.</span></h1>
-        <p class="lede">I bring the ideas, the taste and the direction. <b>A fleet of AI agents designs, builds, tests and ships them:</b> four games, a radio station that never stops, a story you can talk to, and this page.</p>
+        <p class="lede">I bring the ideas, the taste and the direction. <b>A fleet of AI agents designs, builds, tests and ships them:</b> four games, a radio station that never stops, a story you can talk to, music videos, a public-access TV show, and this page.</p>
       </div>
 
       <aside class="ticket paper" id="studio" aria-labelledby="st-h">
@@ -476,6 +479,8 @@
         <li><a href="#shoosting" data-go="shoosting" style="--acc:#ff7a3d"><span class="th"><img src="img/atlas/shoosting-420.webp" alt="" width="420" height="420"></span><span><b>Shoosting</b><small>arena duels</small></span></a></li>
         <li><a href="#nobody-fm" data-go="nobody-fm" style="--acc:#f2a65a"><span class="th"><img src="img/atlas/nobodyfm-420.webp" alt="" width="420" height="420"></span><span><b>Nobody FM</b><small>radio, always on</small></span></a></li>
         <li><a href="#neverending" data-go="neverending" style="--acc:#c7b4ff"><span class="th inf" aria-hidden="true">&infin;</span><span><b>The Neverending</b><small>talk-back story</small></span></a></li>
+        <li><a href="#music-videos" data-go="music-videos" style="--acc:#f59ac4"><span class="th"><img src="img/atlas/musicvideos-420.webp" alt="" width="420" height="420"></span><span><b>Music Videos</b><small>three channels</small></span></a></li>
+        <li><a href="#wet-pockets" data-go="wet-pockets" style="--acc:#ffd84a"><span class="th"><img src="wet-pockets/channel55_ident_1440x1080.png" alt="" width="1440" height="1080"></span><span><b>Wet Pockets</b><small>public-access TV</small></span></a></li>
       </ul>
     </nav>
   </div>
@@ -487,7 +492,7 @@
     <div class="atlas" id="atlas">
       <div>
         <div class="stage" id="stage">
-          <svg id="fan" class="fan" role="group" tabindex="-1" focusable="false" aria-label="The orchestra: the owner at the podium, The Studio at the first desk, six works in the fan, and their offshoots behind them"></svg>
+          <svg id="fan" class="fan" role="group" tabindex="-1" focusable="false" aria-label="The orchestra: the owner at the podium, The Studio at the first desk, eight works in the fan, and their offshoots behind them"></svg>
           <canvas id="pulse" aria-hidden="true"></canvas>
         </div>
         <ul class="legend" aria-label="What the lines mean">
@@ -607,6 +612,31 @@
 <a class="show" href="#explore" data-go="neverending">Show The Neverending in the orchestra &rarr;</a>
 </article>
 </section>
+<section id="videos"><h3>Music videos</h3>
+<article id="music-videos">
+<h4>Music Video Adventures</h4>
+<p class="tag">Music videos · three channels</p>
+<p class="d">Music videos from advanced studios: each one a whole song with its own visual world. Pick a channel, pick a picture, turn it up.</p>
+<ul>
+<li><a href="music-videos/"><span class="v">Watch</span><span>Watch the music videos <small>Studio · Remembrances · Reworks</small></span></a></li>
+<li id="mv-studio"><a href="music-videos/#studio"><span class="v">Watch</span><span>Tune to the Studio channel</span></a></li>
+<li id="mv-remembrances"><a href="music-videos/#remembrances"><span class="v">Watch</span><span>Tune to Remembrances</span></a></li>
+<li id="mv-reworks"><a href="music-videos/#reworks"><span class="v">Watch</span><span>Tune to Reworks</span></a></li>
+</ul>
+<a class="show" href="#explore" data-go="music-videos">Show Music Video Adventures in the orchestra &rarr;</a>
+</article>
+</section>
+<section id="tv"><h3>Television</h3>
+<article id="wet-pockets">
+<h4>Wet Pockets</h4>
+<p class="tag">Public-access TV · Episode 1</p>
+<p class="d">The late-night call-in show on CHANNEL 55 COMMUNITY ACCESS. Episode 1. Taped, so please don&#x27;t shout at it.</p>
+<ul>
+<li><a href="wet-pockets/"><span class="v">Watch</span><span>Watch Wet Pockets <small>Episode 1 on CHANNEL 55</small></span></a></li>
+</ul>
+<a class="show" href="#explore" data-go="wet-pockets">Show Wet Pockets in the orchestra &rarr;</a>
+</article>
+</section>
 <section id="elsewhere"><h3>Elsewhere</h3>
 <article id="downloads">
 <h4>The downloads shelf</h4>
@@ -642,6 +672,12 @@
 <li id="line-nobody-fm--nobody-fm-source"><span class="k">Offshoot</span> <b>Nobody FM</b> shows its workings in <b>How Nobody FM works</b>. The whole station is in the open on GitHub: the generator, the site and the request line.<br><a href="https://github.com/tehrandom2/nobody-fm">Source: nobody-fm README</a> <a class="show" href="#explore" data-go="line/nobody-fm--nobody-fm-source">Show this line &rarr;</a></li>
 <li id="line-ghostline--downloads"><span class="k">Offshoot</span> <b>Ghostline</b> ships from <b>The downloads shelf</b>. Ghostline builds are free releases on the downloads shelf on GitHub, with checksums.<br><a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/ghostline-9.6">Source: Ghostline 9.6 release on GitHub</a> <a class="show" href="#explore" data-go="line/ghostline--downloads">Show this line &rarr;</a></li>
 <li id="line-sick-drop--downloads"><span class="k">Offshoot</span> <b>Sick Drop</b> ships from <b>The downloads shelf</b>. Sick Drop builds are free releases on the same downloads shelf on GitHub, with checksums.<br><a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/sick-drop-c19-2026-11-03">Source: Sick Drop c19 release on GitHub</a> <a class="show" href="#explore" data-go="line/sick-drop--downloads">Show this line &rarr;</a></li>
+<li id="line-studio--music-videos"><span class="k">Direction</span> <b>The Studio</b> shows the crew behind <b>Music Video Adventures</b>. The Studio is a live window into the AI crew behind Advanced Studios; the music videos page says its videos are from advanced studios.<br><a href="music-videos/">Source: music-videos/</a> <a class="show" href="#explore" data-go="line/studio--music-videos">Show this line &rarr;</a></li>
+<li id="line-studio--wet-pockets"><span class="k">Direction</span> <b>The Studio</b> shows the crew behind <b>Wet Pockets</b>. The Studio is a live window into the AI crew behind Advanced Studios; Wet Pockets says it is made by Advanced Studios.<br><a href="wet-pockets/">Source: wet-pockets/ (footer)</a> <a class="show" href="#explore" data-go="line/studio--wet-pockets">Show this line &rarr;</a></li>
+<li id="line-wet-pockets--music-videos"><span class="k">Music</span> <b>Wet Pockets</b> has its musical guest on <b>Music Video Adventures</b>. Wet Pockets’ musical guest, The Damp Archive, plays “Your Call Is Important”; the song’s video is on the Studio channel.<br><a href="wet-pockets/show.json">Source: wet-pockets/show.json (musical guest)</a> <a class="show" href="#explore" data-go="line/wet-pockets--music-videos">Show this line &rarr;</a></li>
+<li id="line-music-videos--mv-studio"><span class="k">Offshoot</span> <b>Music Video Adventures</b> has a channel called <b>Studio channel</b>. Just music videos and other stuff from the studio.<br><a href="https://media.advancedstudios.net/channels.json">Source: Music videos channel list</a> <a class="show" href="#explore" data-go="line/music-videos--mv-studio">Show this line &rarr;</a></li>
+<li id="line-music-videos--mv-remembrances"><span class="k">Offshoot</span> <b>Music Video Adventures</b> has a channel called <b>Remembrances</b>. Videos for songs that made an impact on the owner in some way, remembered in a new way. All songs and rights belong to their artists.<br><a href="https://media.advancedstudios.net/channels.json">Source: Music videos channel list</a> <a class="show" href="#explore" data-go="line/music-videos--mv-remembrances">Show this line &rarr;</a></li>
+<li id="line-music-videos--mv-reworks"><span class="k">Offshoot</span> <b>Music Video Adventures</b> has a channel called <b>Reworks</b>. Songs that stuck with the owner, rebuilt in the studio: original artist first, then what the studio did to it. Satellite is the first.<br><a href="https://media.advancedstudios.net/channels.json">Source: Music videos channel list</a> <a class="show" href="#explore" data-go="line/music-videos--mv-reworks">Show this line &rarr;</a></li>
 </ul></div>
 <!-- ATLAS:INDEX:END -->
   </div>
@@ -656,7 +692,7 @@
   </div>
 </footer>
 
-<script src="js/atlas.js" defer></script>
+<script src="js/atlas.js?v=c8f5e79aca" defer></script>
 <script src="/callin/callin.js?v=abc8b56019" defer></script>
 </body>
 </html>

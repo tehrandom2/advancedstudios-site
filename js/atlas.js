@@ -1,10 +1,11 @@
 /* advanced studios: the full score.
-   1. The baton's stave: lines that leave the conductor picture and run under the six works.
+   1. The baton's stave: lines that leave the conductor picture and run under the eight works.
    2. The orchestra: an explorer drawn from data/atlas.json, where every node and line carries its source.
    Hand-written, no dependencies. If any of this fails, the page's plain index still has every link. */
 (function () {
   'use strict';
   var D = document, root = D.documentElement;
+  var VER = (D.currentScript && D.currentScript.src.indexOf('?') > 0) ? D.currentScript.src.slice(D.currentScript.src.indexOf('?')) : ''; // the page's version, so the data and this script always match it
   var RM = matchMedia('(prefers-reduced-motion: reduce)');
   var PHONE = matchMedia('(max-width: 700px)');
   var NS = 'http://www.w3.org/2000/svg';
@@ -176,7 +177,7 @@
 
     function build() {
       geo = PHONE.matches ? { phone: true, vb: [-195, -396, 390, 464], kx: 0.45, ky: 0.82, pod: 36, lblR: 336, stick: 20 }
-                          : { phone: false, vb: [-652, -580, 1218, 680], kx: 1, ky: 1, pod: 60, lblR: 352, stick: 44 };
+                          : { phone: false, vb: [-652, -580, 1290, 680], kx: 1, ky: 1, pod: 60, lblR: 352, stick: 44 };
       stage.style.aspectRatio = geo.vb[2] + ' / ' + geo.vb[3];
       svg.setAttribute('viewBox', geo.vb.join(' '));
       while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -190,7 +191,7 @@
       // the back rows: a curved five-line stave that the offshoots sit on like notes
       for (var q = 0; q < 5; q++) gRows.appendChild(s('path', { d: arc(R.work1 + 18 + q * 11, 180, 0), 'class': 'row' }));
 
-      // the works: six wedges of real art
+      // the works: eight wedges of real art
       works.forEach(function (w, i) {
         var a = ang[w.id], d = sector(R.work0, R.work1, a.a0, a.a1), bb = box(R.work0, R.work1, a.a0, a.a1), c = P(geo.lblR, a.mid);
         defs.appendChild(s('clipPath', { id: 'c-' + w.id }, [s('path', { d: d })]));
@@ -226,8 +227,8 @@
         var g = s('a', { href: '#/' + n.id, 'class': 'node seated', 'data-id': n.id, 'aria-label': n.name + ': ' + n.tag, style: '--acc:' + (N[n.parent].accent || '#b5a89a') + ';--i:' + (i + 8) });
         g.appendChild(s('circle', { cx: f(c[0]), cy: f(c[1]), r: R.seatR, 'class': 'seat-c' }));
         g.appendChild(s('path', { d: ICON[n.icon] || ICON.tag, 'class': 'seat-i', transform: 'translate(' + f(c[0] - 18) + ' ' + f(c[1] - 18) + ') scale(1.5)' }));
-        var flank = Math.cos(a * Math.PI / 180) < -0.75;
-        g.appendChild(s('text', flank ? { x: f(c[0] - R.seatR - 10), y: f(c[1] + 7), 'text-anchor': 'end', 'class': 'slbl', text: n.short } : { x: f(c[0]), y: f(c[1] - R.seatR - 10), 'text-anchor': 'middle', 'class': 'slbl', text: n.short }));
+        var flank = Math.cos(a * Math.PI / 180) < -0.75, flankR = Math.cos(a * Math.PI / 180) > 0.75;
+        g.appendChild(s('text', flank ? { x: f(c[0] - R.seatR - 10), y: f(c[1] + 7), 'text-anchor': 'end', 'class': 'slbl', text: n.short } : flankR ? { x: f(c[0] + R.seatR + 10), y: f(c[1] + 7), 'text-anchor': 'start', 'class': 'slbl', text: n.short } : { x: f(c[0]), y: f(c[1] - R.seatR - 10), 'text-anchor': 'middle', 'class': 'slbl', text: n.short }));
         g.appendChild(s('circle', { cx: f(c[0]), cy: f(c[1]), r: R.seatR + 14, 'class': 'hit' }));
         gSeats.appendChild(g); els[n.id] = g;
       });
@@ -348,7 +349,7 @@
         kids.push(back());
       } else {
         kids.push(h('p', { 'class': 'kick', text: 'Programme note' }), h('h3', { tabindex: -1, text: 'Reading the fan' }));
-        kids.push(h('p', { 'class': 'how', text: 'The owner stands at the podium. The first desk is The Studio: the fleet, live. Behind it sit the six works, and behind those their offshoots.' }));
+        kids.push(h('p', { 'class': 'how', text: 'The owner stands at the podium. The first desk is The Studio: the fleet, live. Behind it sit the eight works, and behind those their offshoots.' }));
         kids.push(h('p', { 'class': 'how' }, [h('b', { text: 'Pick a seat' }), ' for what it is and where to go. ', h('b', { text: 'Pick a line' }), ' for what connects two things, and who says so.']));
         kids.push(h('div', { 'class': 'acts' }, [act(N.studio.actions[0], true)]));
         kids.push(h('h4', { text: 'Lines worth following' }), h('ul', { 'class': 'lines' }, data.edges.filter(function (x) { return x.kind === 'music' || x.kind === 'family'; }).map(function (x) { return lineRow(x); })));
@@ -400,6 +401,6 @@
   }
 
   if (byId('fan')) {
-    fetch('data/atlas.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(atlas).catch(function () { root.classList.add('atlas-failed'); });
+    fetch('data/atlas.json' + VER).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(atlas).catch(function () { root.classList.add('atlas-failed'); });
   }
 })();
