@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   var D = document, root = D.documentElement;
+  var VER = (D.currentScript && D.currentScript.src.indexOf('?') > 0) ? D.currentScript.src.slice(D.currentScript.src.indexOf('?')) : ''; // the page's version, so the data and this script always match it
   var RM = matchMedia('(prefers-reduced-motion: reduce)');
   var PHONE = matchMedia('(max-width: 700px)');
   var NS = 'http://www.w3.org/2000/svg';
@@ -400,6 +401,6 @@
   }
 
   if (byId('fan')) {
-    fetch('data/atlas.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(atlas).catch(function () { root.classList.add('atlas-failed'); });
+    fetch('data/atlas.json' + VER).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(atlas).catch(function () { root.classList.add('atlas-failed'); });
   }
 })();
