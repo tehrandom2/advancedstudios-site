@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Drift · advanced studios</title>
-<meta name="description" content="The Drift is a night-shift snow-clearing game. Work your way from a shovel to a dozer. Free download for Linux; Windows and macOS coming.">
+<meta name="description" content="The Drift is a night-shift snow-clearing game. Work your way from a shovel to a dozer. Free download for Windows and Linux; macOS coming.">
 <meta property="og:title" content="The Drift">
-<meta property="og:description" content="A night-shift snow-clearing game. Work your way from a shovel to a dozer. Free for Linux; Windows and macOS coming.">
+<meta property="og:description" content="A night-shift snow-clearing game. Work your way from a shovel to a dozer. Free for Windows and Linux; macOS coming.">
 <meta property="og:image" content="https://advancedstudios.net/the-drift/img/og.jpg">
 <meta name="theme-color" content="#0c1017">
 <link rel="icon" href="data:,">
@@ -183,6 +183,10 @@
   .other .card h3 { font-size: 22px; }
   .install h3 { margin-bottom: 18px; }
   details.install { align-self: start; }
+  details.later { margin-top: 16px; }
+  details.later summary { cursor: pointer; color: var(--dim); font-size: 14.5px; }
+  details.later[open] summary { margin-bottom: 14px; }
+  details.later summary:focus-visible { outline: 2px solid var(--A); outline-offset: 4px; border-radius: 4px; }
   details.install summary { list-style: none; cursor: pointer; position: relative; padding-right: 40px; }
   details.install summary::-webkit-details-marker { display: none; }
   details.install summary h3 { margin-bottom: 6px; }
@@ -289,9 +293,9 @@
       <div class="cta">
         <a class="btn" href="#download">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v11.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM5 19h14v2H5z"/></svg>
-          <span>Download The Drift<small>Free &middot; Linux &middot; 14 Dec 2026</small></span>
+          <span>Download The Drift<small>Free &middot; Windows &middot; Linux &middot; 14 Dec 2026</small></span>
         </a>
-        <a class="ghostlink" href="#download">Windows &amp; macOS coming</a>
+        <a class="ghostlink" href="#download">macOS coming</a>
       </div>
       <ul class="facts" aria-label="At a glance">
         <li>free</li><li>shovel to dozer</li><li>gamepad or keyboard</li><li>sound effects, no music yet</li>
@@ -372,15 +376,20 @@
         </div>
         <div class="card plat">
           <h3><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/></svg>Windows</h3>
-          <p class="ver">64-bit &middot; not out yet</p>
-          <p class="btn soon" role="note">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span>Coming to this release<small>Windows &middot; no date yet</small></span>
-          </p>
-          <p class="warn">The Windows build won&rsquo;t be signed either: Windows may warn before the first run, and blocks it outright on PCs with Smart App Control on.</p>
+          <p class="ver">Build <b>r7</b> &middot; 64-bit</p>
+          <a class="btn" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/the-drift-r7-2026-12-14/TheDrift-Win64.zip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v11.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM5 19h14v2H5z"/></svg>
+            <span>Download for Windows<small>50.0 MB &middot; zip &middot; 14 Dec 2026</small></span>
+          </a>
+          <p class="warn"><b>Windows build started under Proton; not yet tried on a Windows PC.</b></p>
+          <p class="warn">Unsigned build: Windows may warn before the first run, and blocks it outright on PCs with Smart App Control on. <a href="#asks">What to do</a></p>
+          <p class="sum"><span>SHA-256</span> <code>6f56c4894885fea2d47d26ac92029f2e41fad17a227c889d29de3c84318490d5</code></p>
           <dl class="req">
             <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
             <dt>Graphics</dt><dd>A graphics card with Vulkan support</dd>
+            <dt>Disk</dt><dd>About 150 MB</dd>
+            <dt>Controls</dt><dd>Gamepad or keyboard</dd>
+            <dt>Saves</dt><dd><code>%APPDATA%\Godot\app_userdata\Snow Clear\</code></dd>
           </dl>
         </div>
         <div class="card plat">
@@ -396,25 +405,29 @@
           </dl>
         </div>
       </div>
-      <p class="when rv">Build r7, released <b>14 December 2026</b>. Linux today; the Windows and Mac zips join the same release when they&rsquo;re ready.</p>
+      <p class="when rv">Build r7, released <b>14 December 2026</b>. Windows and Linux today; the Mac zip joins the same release when it&rsquo;s ready.</p>
       <div class="dl rv" style="--d:.1s">
         <div class="card install"><h3>Install</h3>
           <ol class="steps">
             <li>Download the zip and unzip the whole folder anywhere. Keep every file in it together: the game reads its models from the files beside it.</li>
-            <li>Start it from that folder. In a terminal, in that folder, run <code>./TheDrift.sh</code></li>
+            <li>Start it from that folder. <b>Windows:</b> run <code>TheDrift.exe</code>. <b>Linux:</b> in a terminal, in that folder, run <code>./TheDrift.sh</code></li>
             <li>Plug in a gamepad if you have one, or use the keyboard. <code>Esc</code> or <b>Start</b> pauses.</li>
           </ol>
         </div>
-        <details class="card install" id="asks"><summary><h3>If your system asks first</h3><small>Windows &amp; macOS, for when those builds land</small></summary>
-          <p class="why">Our builds aren&rsquo;t signed by a publisher yet. Linux doesn&rsquo;t mind; Windows and macOS check with you before the first run.</p>
+        <div class="card install" id="asks"><h3>If your system asks first</h3>
+          <p class="why">Our builds aren&rsquo;t signed by a publisher yet. Linux doesn&rsquo;t mind; Windows checks with you before the first run.</p>
           <ol class="steps">
             <li><b>Windows:</b> if SmartScreen says &ldquo;Windows protected your PC&rdquo;, click <b>More info</b>, then <b>Run anyway</b>. On PCs with <b>Smart App Control</b> turned on, Windows blocks the game outright, and there&rsquo;s no way past it short of turning Smart App Control off.</li>
+          </ol>
+          <details class="later"><summary>macOS, for when that build lands</summary>
+          <ol class="steps">
             <li><b>macOS 15 Sequoia and later:</b> open the game once and dismiss the warning. Then go to <b>System Settings &rarr; Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> and confirm. After that it opens normally.</li>
             <li><b>macOS 14 Sonoma:</b> <b>right-click</b> (or <code>Control</code>-click) the game, choose <b>Open</b>, then <b>Open</b> again in the dialog.</li>
           </ol>
-        </details>
+          </details>
+        </div>
       </div>
-      <p class="note">Hosted on GitHub: <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/the-drift-r7-2026-12-14">release page</a>; the zip has a <code>.sha256</code> file beside it. To check a download against its SHA-256: <code>certutil -hashfile &lt;file&gt; SHA256</code> on Windows, <code>shasum -a 256 &lt;file&gt;</code> on macOS, <code>sha256sum &lt;file&gt;</code> on Linux. Licence: &copy; 2026 Advanced Studios. All rights reserved. Free to download and play; see <code>LICENSE.txt</code> in the zip.</p>
+      <p class="note">Hosted on GitHub: <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/the-drift-r7-2026-12-14">release page</a>; each zip has a <code>.sha256</code> file beside it. To check a download against its SHA-256: <code>certutil -hashfile &lt;file&gt; SHA256</code> on Windows, <code>shasum -a 256 &lt;file&gt;</code> on macOS, <code>sha256sum &lt;file&gt;</code> on Linux. Licence: &copy; 2026 Advanced Studios. All rights reserved. Free to download and play; see <code>LICENSE.txt</code> in each zip.</p>
     </div>
   </section>
 
