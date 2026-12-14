@@ -1,5 +1,5 @@
 /* advanced studios: the full score.
-   1. The baton's stave: lines that leave the conductor picture and run under the eight works.
+   1. The baton's stave: lines that leave the conductor picture and run under the nine works.
    2. The orchestra: an explorer drawn from data/atlas.json, where every node and line carries its source.
    Hand-written, no dependencies. If any of this fails, the page's plain index still has every link. */
 (function () {
@@ -191,7 +191,7 @@
       // the back rows: a curved five-line stave that the offshoots sit on like notes
       for (var q = 0; q < 5; q++) gRows.appendChild(s('path', { d: arc(R.work1 + 18 + q * 11, 180, 0), 'class': 'row' }));
 
-      // the works: eight wedges of real art
+      // the works: nine wedges of real art
       works.forEach(function (w, i) {
         var a = ang[w.id], d = sector(R.work0, R.work1, a.a0, a.a1), bb = box(R.work0, R.work1, a.a0, a.a1), c = P(geo.lblR, a.mid);
         defs.appendChild(s('clipPath', { id: 'c-' + w.id }, [s('path', { d: d })]));
@@ -349,7 +349,7 @@
         kids.push(back());
       } else {
         kids.push(h('p', { 'class': 'kick', text: 'Programme note' }), h('h3', { tabindex: -1, text: 'Reading the fan' }));
-        kids.push(h('p', { 'class': 'how', text: 'The owner stands at the podium. The first desk is The Studio: the fleet, live. Behind it sit the eight works, and behind those their offshoots.' }));
+        kids.push(h('p', { 'class': 'how', text: 'The owner stands at the podium. The first desk is The Studio: the fleet, live. Behind it sit the nine works, and behind those their offshoots.' }));
         kids.push(h('p', { 'class': 'how' }, [h('b', { text: 'Pick a seat' }), ' for what it is and where to go. ', h('b', { text: 'Pick a line' }), ' for what connects two things, and who says so.']));
         kids.push(h('div', { 'class': 'acts' }, [act(N.studio.actions[0], true)]));
         kids.push(h('h4', { text: 'Lines worth following' }), h('ul', { 'class': 'lines' }, data.edges.filter(function (x) { return x.kind === 'music' || x.kind === 'family'; }).map(function (x) { return lineRow(x); })));
@@ -386,7 +386,21 @@
     D.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && sel.type !== 'home' && byId('atlas').contains(D.activeElement)) { wantReveal = true; location.hash = '#/'; } });
     D.querySelectorAll('a[data-go]').forEach(function (a) { a.setAttribute('href', '#/' + a.getAttribute('data-go')); });
 
-    build();
+    // neighbouring work labels must not touch: where two overlap (narrow wedges near the top, mostly on a phone), squeeze the wider one, never below 72%
+    function fitLabels() {
+      var L = works.map(function (w) { var ts = [].slice.call(els[w.id] ? els[w.id].querySelectorAll('text.lbl') : []); ts.forEach(function (t) { t.removeAttribute('textLength'); t.removeAttribute('lengthAdjust'); }); return ts; });
+      function bb(ts) { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; ts.forEach(function (t) { var b = t.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }); return { x0: x0, y0: y0, x1: x1, y1: y1, w: x1 - x0 }; }
+      try {
+        for (var i = 0; i + 1 < L.length; i++) {
+          var a = bb(L[i]), b = bb(L[i + 1]), ox = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) + 4, oy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+          if (!(a.w > 0 && b.w > 0) || ox <= 0 || oy <= 0) continue;
+          var wide = a.w >= b.w ? L[i] : L[i + 1], target = Math.max((a.w >= b.w ? a.w : b.w) - ox, (a.w >= b.w ? a.w : b.w) * 0.72);
+          wide.forEach(function (t) { var tw = t.getComputedTextLength(); if (tw > target) { t.setAttribute('textLength', f(target)); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } });
+        }
+      } catch (e) { /* no layout yet: leave the labels as drawn */ }
+    }
+    build(); fitLabels();
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(fitLabels);
     var r0 = parse(); sel = r0 || { type: 'home' }; mark(); render();
     if (r0 && r0.type !== 'home') { // a deep link: land on the view at once, and once more when late fonts and pictures have settled, unless the visitor has moved
       var moved = false, land = function () { if (!moved) reveal(true); };
@@ -397,7 +411,7 @@
     onScreen(stage, function (v) { vis = v; if (v) { svg.classList.add('in'); kick(); } });
     D.addEventListener('visibilitychange', function () { if (!D.hidden) kick(); });
     var wasPhone = PHONE.matches, rt;
-    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (PHONE.matches !== wasPhone) { wasPhone = PHONE.matches; build(); } else sizeCanvas(); kick(); }, 150); });
+    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (PHONE.matches !== wasPhone) { wasPhone = PHONE.matches; build(); fitLabels(); } else sizeCanvas(); kick(); }, 150); });
   }
 
   if (byId('fan')) {
