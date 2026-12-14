@@ -28,7 +28,7 @@ def article(nid, aid=None, skip_kids=()):
     return '\n'.join(out)
 groups = [
   ('The Studio &middot; the flagship', None, [('studio', 'studio-index', ())]),
-  ('Games', 'games', [('ghostline', None, ('downloads',)), ('sick-drop', None, ()), ('greytide', None, ()), ('shoosting', None, ())]),
+  ('Games', 'games', [('ghostline', None, ('downloads',)), ('sick-drop', None, ()), ('the-drift', None, ()), ('greytide', None, ()), ('shoosting', None, ())]),
   ('Radio', 'radio', [('nobody-fm', None, ())]),
   ('Story', 'story', [('neverending', None, ())]),
   ('Music videos', 'videos', [('music-videos', None, ())]),
