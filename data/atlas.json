@@ -441,8 +441,9 @@
       "blurb": "Deep snow, a shovel, and a town that needs digging out. Start on a driveway with a shovel and work up through snowblowers, a plow truck and a skid-steer to loaders and a bulldozer on the big lots.",
       "facts": [
         "Build r7 · 14 Dec 2026",
+        "Windows",
         "Linux",
-        "Windows and macOS coming"
+        "macOS coming"
       ],
       "note": "Out past the last street stands the Drift: a wall of snow on the horizon, a few streets off. Sound effects, no music yet.",
       "actions": [
@@ -465,8 +466,8 @@
       },
       "cites": [
         {
-          "claim": "blurb, build r7 of 14 Dec 2026, Linux now with Windows and macOS coming, the Drift on the horizon, no music yet",
-          "quote": "Deep snow, a shovel, and a town that needs digging out … Build r7, released 14 December 2026. Linux today; the Windows and Mac zips join the same release when they’re ready … out past the last street stands the Drift: a wall of snow on the horizon, a few streets off … sound effects, no music yet",
+          "claim": "blurb, build r7 of 14 Dec 2026, Windows and Linux now with macOS coming, the Drift on the horizon, no music yet",
+          "quote": "Deep snow, a shovel, and a town that needs digging out … Build r7, released 14 December 2026. Windows and Linux today; the Mac zip joins the same release when it’s ready … out past the last street stands the Drift: a wall of snow on the horizon, a few streets off … sound effects, no music yet",
           "url": "the-drift/"
         }
       ]
