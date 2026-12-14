@@ -440,7 +440,7 @@
       "wedge": "img/atlas/thedrift-420.webp",
       "blurb": "Deep snow, a shovel, and a town that needs digging out. Start on a driveway with a shovel and work up through snowblowers, a plow truck and a skid-steer to loaders and a bulldozer on the big lots.",
       "facts": [
-        "Build r7 · 14 Dec 2026",
+        "Build r7.1 · 14 Dec 2026",
         "Windows",
         "Linux",
         "macOS coming"
@@ -456,8 +456,8 @@
         },
         {
           "verb": "Download",
-          "label": "The Drift r7 release on GitHub",
-          "href": "https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/the-drift-r7-2026-12-14"
+          "label": "The Drift r7.1 release on GitHub",
+          "href": "https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/the-drift-r7.1-2026-12-14"
         }
       ],
       "source": {
@@ -466,8 +466,8 @@
       },
       "cites": [
         {
-          "claim": "blurb, build r7 of 14 Dec 2026, Windows and Linux now with macOS coming, the Drift on the horizon, no music yet",
-          "quote": "Deep snow, a shovel, and a town that needs digging out … Build r7, released 14 December 2026. Windows and Linux today; the Mac zip joins the same release when it’s ready … out past the last street stands the Drift: a wall of snow on the horizon, a few streets off … sound effects, no music yet",
+          "claim": "blurb, build r7.1 of 14 Dec 2026, Windows and Linux now with macOS coming, the Drift on the horizon, no music yet",
+          "quote": "Deep snow, a shovel, and a town that needs digging out … Build r7.1, released 14 December 2026. Windows and Linux today; the Mac zip joins the same release when it’s ready … out past the last street stands the Drift: a wall of snow on the horizon, a few streets off … sound effects, no music yet",
           "url": "the-drift/"
         }
       ]
@@ -1114,8 +1114,8 @@
       "label": "ships from",
       "statement": "The Drift builds are free releases on the same downloads shelf on GitHub, with checksums.",
       "source": {
-        "label": "The Drift r7 release on GitHub",
-        "url": "https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/the-drift-r7-2026-12-14"
+        "label": "The Drift r7.1 release on GitHub",
+        "url": "https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/the-drift-r7.1-2026-12-14"
       }
     },
     {
