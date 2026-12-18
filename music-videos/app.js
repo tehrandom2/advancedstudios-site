@@ -84,7 +84,7 @@
     if (!m) return;
     const A = window.ASMusic, isA = m.type === 'album', slug = isA ? m.album.slug : m.track.slug;
     const a = el('a', 'hear-link', isA ? '♪ Play the album on Nobody FM ↗' : '♪ Play this song on Nobody FM ↗');
-    a.dataset.radio = slug; a.href = isA ? A.albumUrl(slug) : A.trackUrl(slug); a.target = '_blank'; a.rel = 'noopener';
+    a.dataset.radio = slug; a.href = isA ? A.albumUrl(m.album) : A.trackUrl(slug); a.target = '_blank'; a.rel = 'noopener';
     a.addEventListener('click', (e) => e.stopPropagation());
     p.append(a);
   }
