@@ -31,6 +31,8 @@
   let snowRaf = 0, snowUntil = 0, flipTok = 0;
   const FLIP_CAP = 4000;  // ms: the longest a flip waits for a video's first frame
   let wantPlay = false;
+  let rawData = null;     // channels.json as read, for the matcher (../music/link.js)
+  let radio = null;       // video id -> {type, track|album}, once the radio's catalogue has arrived
 
   const pad = (n) => String(n).padStart(2, '0');
   const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
@@ -45,6 +47,7 @@
     const view = lan && qs.get('view') === 'public' ? '?view=public' : '';
     try { data = await (await fetch(MEDIA + '/channels.json' + view, { cache: 'no-cache' })).json(); } catch (e) {}
     data = data || { channels: [] };
+    rawData = data;
     formUrl = data.removalForm || '';
     // A hidden channel is only ever in the LAN preview's listing. No public host is sent one.
     chans = (data.channels || []).map((c, i) => {
@@ -61,6 +64,29 @@
     const want = qs.get('v') || decodeURIComponent(location.hash.slice(1));
     const at = find(want) || [0, 0];
     go(at[0], at[1], { first: true });
+    loadRadio();
+  }
+  // the song's link on the radio: the one matching rule lives in ../music/link.js; a failed fetch is silent
+  async function loadRadio() {
+    try {
+      if (!window.ASMusic) return;
+      const idx = await (await fetch(window.ASMusic.indexUrl, { cache: 'no-cache' })).json();
+      const built = window.ASMusic.build(idx, rawData);
+      radio = new Map(built.videos.filter((v) => v.match).map((v) => [v.id, v.match]));
+      radioLink();
+    } catch (e) {}
+  }
+  function radioLink() {
+    const p = $('nowr'); if (!p) return;
+    const c = item(), m = radio && c && c.kind === 'video' ? radio.get(c.id) : null;
+    p.textContent = '';
+    p.hidden = !m;
+    if (!m) return;
+    const A = window.ASMusic, isA = m.type === 'album', slug = isA ? m.album.slug : m.track.slug;
+    const a = el('a', 'hear-link', isA ? '♪ Play the album on Nobody FM ↗' : '♪ Play this song on Nobody FM ↗');
+    a.dataset.radio = slug; a.href = isA ? A.albumUrl(slug) : A.trackUrl(slug); a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', (e) => e.stopPropagation());
+    p.append(a);
   }
   function find(id) {
     for (let a = 0; a < chans.length; a++) {
@@ -370,6 +396,7 @@
     const cr = $('nowc');
     cr.textContent = '';
     if (c.kind === 'video') cr.append('Song: ', el('b', '', c.title), c.album ? ', on ' : ', by ', el('b', '', c.album || c.artist), ' · Visuals: advanced studios');
+    radioLink();
     $('nowd').textContent = c.concept;
     $('noww').textContent = c.warning ? '⚠ ' + c.warning : ''; $('noww').hidden = !c.warning;
     document.title = (c.kind === 'video' ? c.title + ', ' + credit(c) + ' · ' : '') + 'Music Video Adventures';

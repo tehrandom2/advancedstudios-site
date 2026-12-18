@@ -53,6 +53,13 @@
   .bar { display: flex; align-items: stretch; gap: 0; border-bottom: 2px solid var(--bone); background: var(--ink); font-size: 20px; line-height: 1; }
   .bar .home { display: flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; color: var(--bone); white-space: nowrap; }
   .bar .home:hover { background: var(--bone); color: var(--ink); }
+  .bar .hub { display: flex; align-items: stretch; border-left: 2px solid var(--bone); }
+  .bar .hub a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: var(--bone); white-space: nowrap; }
+  .bar .hub a:hover { background: var(--bone); color: var(--ink); }
+  .now .hear { margin: 0; }
+  .now .hear a { color: var(--ink); background: var(--amber); padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 4px; text-decoration: none; margin-top: 10px; font-size: 21px; line-height: 1; }
+  .now .hear a:hover { background: var(--bone); }
+  @media (max-width: 760px) { .bar .hs, .bar .live { display: none; } .bar .home { padding: 0 10px; } .bar .hub a { padding: 0 10px; } }
   .bar .live { display: flex; align-items: center; padding: 0 14px; background: var(--hot); color: var(--ink); white-space: nowrap; transition: background .4s; }
   .bar .live i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); margin-right: 8px; animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .25; } }
@@ -334,8 +341,9 @@
 <body>
 <div class="amb" aria-hidden="true"></div>
 <header class="bar vt">
-  <a class="home" href="/">&larr; advanced studios</a>
+  <a class="home" href="/">&larr; advanced<span class="hs">&nbsp;studios</span></a>
   <div class="tick" aria-hidden="true"><div class="run" id="tick"></div></div>
+  <nav class="hub vt" aria-label="Music"><a href="/music/">Music</a><a href="https://radio.advancedstudios.net/site/" target="_blank" rel="noopener">Radio &#8599;</a></nav>
   <span class="live"><i></i>on air</span>
 </header>
 
@@ -392,6 +400,7 @@
         <p class="k vt" id="nowk"></p>
         <h2 id="nowt"></h2>
         <p class="credit" id="nowc"></p>
+        <p class="hear vt" id="nowr" hidden></p>
         <p class="concept it" id="nowd"></p>
         <p class="warn vt" id="noww" hidden></p>
         <p class="note" id="notice" hidden></p>
@@ -416,6 +425,7 @@
 
   <footer>
     <p>Visuals made at <a href="/">advanced studios</a>. Every song is credited to the artist who made it. Nothing here is for sale, and there are no ads.</p>
+    <p>More music: <a href="/music/">every song and album</a> &middot; <a href="https://radio.advancedstudios.net/site/" target="_blank" rel="noopener">Nobody FM, the radio &#8599;</a></p>
   </footer>
 </main>
 
@@ -436,7 +446,8 @@
   </div>
 </dialog>
 
-<script src="app.js?v=2346814764" defer></script>
+<script src="../music/link.js?v=ae315be71d" defer></script>
+<script src="app.js?v=148faebc18" defer></script>
 <script src="/callin/callin.js?v=abc8b56019" defer></script>
 </body>
 </html>
