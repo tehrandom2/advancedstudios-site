@@ -175,7 +175,7 @@
     closePanel(false);
     var li = h('li', 'panel'); li.id = 'panel-' + al.slug;
     var pl = h('div', 'pl'), art = sleeve(al, null, 300); pl.appendChild(art);
-    var play = ext(h('a', 'btn btn-play', '♪ Play the album on Nobody FM ↗')); play.href = A.albumUrl(al.slug); pl.appendChild(play);
+    var play = ext(h('a', 'btn btn-play', '♪ Play the album on Nobody FM ↗')); play.href = A.albumUrl(al); pl.appendChild(play);
     var film = D.byAlbum.get(al.slug);
     if (film) { var w = h('a', 'btn btn-watch', '▶ Watch the full film'); w.href = A.videoUrl(film.id); w.dataset.video = film.id; pl.appendChild(w); }
     var pr = h('div', 'pr'), t = h('h3', '', al.title); t.tabIndex = -1; pr.appendChild(t);
@@ -200,7 +200,7 @@
     $('albums-kick').textContent = D.albums.length + ' albums · newest first';
     D.albums.forEach(function (al) {
       var li = h('li', 'album rv'); li.dataset.album = al.slug;
-      var art = h('div', 'album-art'), a = ext(h('a', 'album-play')); a.href = A.albumUrl(al.slug); a.setAttribute('aria-label', 'Play ' + al.title + ' on Nobody FM');
+      var art = h('div', 'album-art'), a = ext(h('a', 'album-play')); a.href = A.albumUrl(al); a.setAttribute('aria-label', 'Play ' + al.title + ' on Nobody FM');
       var s = sleeve(al, null, 0); a.appendChild(s); var pm = h('span', 'pm2', '♪'); pm.setAttribute('aria-hidden', 'true'); a.appendChild(pm); art.appendChild(a);
       var film = D.byAlbum.get(al.slug);
       if (film) { var c = h('a', 'chip chip-video chip-solid', '▶ Full film'); c.href = A.videoUrl(film.id); c.dataset.video = film.id; c.setAttribute('aria-label', 'Watch the full film for ' + al.title); art.appendChild(c); }
@@ -246,7 +246,7 @@
       fr.appendChild(cap); a.appendChild(fr); li.appendChild(a);
       if (v.match) {
         var isA = v.match.type === 'album', slug = isA ? v.match.album.slug : v.match.track.slug;
-        var c = ext(h('a', 'chip chip-radio', '♪ Radio ↗')); c.dataset.radio = slug; c.href = isA ? A.albumUrl(slug) : A.trackUrl(slug);
+        var c = ext(h('a', 'chip chip-radio', '♪ Radio ↗')); c.dataset.radio = slug; c.href = isA ? A.albumUrl(v.match.album) : A.trackUrl(slug);
         c.setAttribute('aria-label', (isA ? 'Play the album for ' : 'Play ') + v.title + ' on Nobody FM'); li.appendChild(c);
       }
       ul.appendChild(li);
@@ -290,7 +290,7 @@
     unfail(ul); clear(ul);
     $('game-n').textContent = D.game.tracks.length;
     D.game.albums.forEach(function (al) {
-      var li = h('li'), a = ext(h('a')); a.href = A.albumUrl(al.slug); a.setAttribute('aria-label', 'Play ' + al.title + ' on Nobody FM');
+      var li = h('li'), a = ext(h('a')); a.href = A.albumUrl(al); a.setAttribute('aria-label', 'Play ' + al.title + ' on Nobody FM');
       a.append(sleeve(al, null, 128, true), h('b', '', al.title), h('small', '', (al.tracks || []).length + ' tracks'));
       li.appendChild(a); ul.appendChild(li);
     });

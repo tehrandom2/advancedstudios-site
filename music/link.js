@@ -17,8 +17,13 @@
   // 4.3 order: newest first, ties keep file order
   function stamp(t) { var v = new Date(t.rendered_at || (t.date + 'T00:00:00')).getTime(); return isNaN(v) ? 0 : v; }
 
-  function trackUrl(slug) { return RADIO + '/site/#/track/' + slug; }
-  function albumUrl(slug) { return RADIO + '/site/#/album/' + slug; }
+  // both open the radio on the player (?play=), never on an info card
+  function trackUrl(slug) { return RADIO + '/site/?play=' + encodeURIComponent(slug); }
+  // album: the album object; starts on its first track and plays on in order (info page only if it has no tracks)
+  function albumUrl(album) {
+    var first = album && album.tracks && album.tracks[0];
+    return first ? trackUrl(first) : RADIO + '/site/#/album/' + encodeURIComponent(album && album.slug || '');
+  }
   function videoUrl(id) { return '/music-videos/#' + id; }
   function posterUrl(id) { return MEDIA + '/' + id + '/poster.jpg'; }
   function coverUrl(path) { return RADIO + '/tracks/' + path; }
