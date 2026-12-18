@@ -9,7 +9,7 @@
   var reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
   var D = null, idxOk = false, chOk = false, resolveReady, gen = 0, settled = false;
   var ready = new Promise(function (r) { resolveReady = r; });
-  window.__music = { ready: ready, get data() { return D; }, beat: function (b) { PL.running = false; if (PL.raf) { cancelAnimationFrame(PL.raf); PL.raf = 0; } PL.hold = true; if (PL.ctx) drawPulse(b); } };
+  window.__music = { ready: ready, get data() { return D; }, rebuild: function (i, c) { idxOk = !!i; chOk = !!c; D = A.build(i || {}, c || {}); shown = 12; pairsOpen = false; render(); }, beat: function (b) { PL.running = false; if (PL.raf) { cancelAnimationFrame(PL.raf); PL.raf = 0; } PL.hold = true; if (PL.ctx) drawPulse(b); } };
   var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
   var GAMEP = 'greytide';
 
@@ -257,7 +257,7 @@
     if (env > 0.002) {
       var r0 = 0.15 * W * ph;
       for (var i = 0; i < 4; i++) {
-        var r = r0 + i * (11 / 5); c.strokeStyle = 'rgba(255,136,83,' + (0.56 * (1 - 0.23 * i) * env).toFixed(3) + ')'; c.lineWidth = i === 0 ? 1.55 : 1;
+        var r = r0 + i * (g.phone ? 5 : 11); c.strokeStyle = 'rgba(255,136,83,' + (0.56 * (1 - 0.23 * i) * env).toFixed(3) + ')'; c.lineWidth = i === 0 ? 1.55 : 1;
         c.beginPath(); c.ellipse(g.cx, tip, Math.max(r, 0.1), Math.max(r, 0.1) * 0.68, 0, 0, 6.2832); c.stroke();
       }
       [[g.Y - 25 * g.sy, 0.22 * W, (g.phone ? 122 : 245), 'rgba(255,67,0,.31)'], [g.Y - 40 * g.sy, 0.085 * W, (g.phone ? 102 : 160), 'rgba(255,153,39,.153)']].forEach(function (e) {
@@ -300,7 +300,11 @@
     var set = function (id, b) { $(id).style.bottom = b + 'px'; };
     // bottom offsets from the bottom of the hero, taken from the design frames (see build-1.md)
     if (!ph) { set('l-kick', 325); set('l-title', 216); set('l-meta', 180); set('l-acts', jh + 20); }
-    else { set('l-kick', 298 + up); set('l-title', 226 + up); set('l-meta', 191 + up); set('l-acts', hv ? 70 : 111); }
+    else { set('l-kick', 298 + up); set('l-title', 226 + up); set('l-meta', 191 + up); set('l-acts', hv ? jh + 8 : 111); }
+    if (D && idxOk && D.songs[0]) {
+      fitLatestTitle(); var t = $('l-title'), fs = parseFloat(getComputedStyle(t).fontSize) || 60, extra = Math.max(0, Math.round(t.offsetHeight - fs));
+      if (extra > 2) $('l-kick').style.bottom = (parseFloat($('l-kick').style.bottom) + extra) + 'px';
+    }
   }
   function heroAll() {
     var g = geom(); HG = g;
@@ -350,7 +354,7 @@
     a.appendChild(icon('tri')); a.appendChild(h('span', null, 'Play on Nobody FM')); a.appendChild(icon('out')); acts.appendChild(a);
     var v = D.byTrack.get(t.slug);
     if (v) { var w = h('a', 'btn chip-video'); w.id = 'latest-video'; w.href = A.videoUrl(v.id); w.dataset.video = v.id; w.setAttribute('aria-label', 'Watch the video for ' + t.title); w.appendChild(icon('tri')); w.appendChild(h('span', null, 'Watch')); acts.appendChild(w); }
-    PL.bpm = num(t.bpm, 120) || 120; fitLatestTitle(); if (HG) layoutLatest(HG);
+    PL.bpm = num(t.bpm, 120) || 120; if (HG) layoutLatest(HG); else fitLatestTitle();
   }
   function renderJumps() {
     var c = D ? [idxOk ? D.songs.length : '', idxOk ? D.albums.length : '', chOk ? D.videos.length : '', (idxOk && chOk) ? pairList().length : '', idxOk ? D.game.tracks.length : ''] : ['', '', '', '', ''];
@@ -417,7 +421,7 @@
       b.addEventListener('click', function () {
         var first = $('song-list').children.length, nn = Math.min(shown + 12, n), ol = $('song-list'), f = document.createDocumentFragment();
         for (var i = shown; i < nn; i++) f.appendChild(songRow(D.songs[i], i)); shown = nn; ol.appendChild(f); gridPos();
-        say(nx + ' more songs shown, ' + shown + ' of ' + n); moreRow(); var l = ol.children[first] && ol.children[first].querySelector('.row-play'); if (l) l.focus({ preventScroll: true });
+        say(nx + ' more songs shown, ' + shown + ' of ' + n); moreRow(); var l = ol.children[first] && ol.children[first].querySelector('.row-play'); focusSafe(l);
       }); box.appendChild(b);
     } else if (n) {
       var a = ext(h('a', 'more-row')); a.href = A.radioHome; a.id = 'all-songs'; a.appendChild(h('span', null, 'All ' + n + ' songs on Nobody FM')); a.appendChild(icon('out')); a.firstChild.nextSibling.style.width = '22px'; box.appendChild(a);
@@ -457,16 +461,22 @@
     var vf = D.byAlbum.get(al.slug);
     if (vf) { var fl = h('a', 'chip-film'); fl.href = A.videoUrl(vf.id); fl.dataset.video = vf.id; fl.setAttribute('aria-label', 'Watch the full film for ' + al.title); fl.appendChild(icon('tri')); fl.appendChild(document.createTextNode('Full film')); box.appendChild(fl); }
     li.appendChild(box);
-    var playable = al.tracks && al.tracks.length;
-    var ap = ext(h('a', 'album-play')); ap.href = A.albumUrl(al); ap.dataset.album = al.slug;
-    ap.setAttribute('aria-label', 'Play ' + al.title + ' on Nobody FM, opens in a new tab'); li.appendChild(ap);
+    var ok = albumOk(al);
+    if (ok) { var ap = ext(h('a', 'album-play')); ap.href = A.albumUrl(al); ap.dataset.album = al.slug; ap.setAttribute('aria-label', 'Play ' + al.title + ' on Nobody FM, opens in a new tab'); li.appendChild(ap); }
     li.appendChild(h('h3', 'an', al.title));
-    var acts = h('div', 'acts'), n = al.items ? al.items.length : (al.tracks || []).length;
+    var acts = h('div', 'acts'), n = al.items ? al.items.length : 0;
+    if (!n) { li.classList.add('empty'); var em = h('span', 'none', 'No tracks yet'); acts.appendChild(em); li.appendChild(acts); return li; }
     var tb = h('button', 'tr'); tb.type = 'button'; tb.id = 'tr-' + al.slug; tb.setAttribute('aria-expanded', 'false'); tb.setAttribute('aria-controls', 'panel-' + al.slug);
     tb.setAttribute('aria-label', n + ' tracks, ' + al.title + (vf ? ', has a full film' : '') + (al.items && al.items.length ? ', ' + my(al) : ''));
-    tb.appendChild(h('span', null, n + ' tracks')); tb.appendChild(h('span', 'pl')); tb.addEventListener('click', function () { toggleAlbum(al, li, tb); });
-    acts.appendChild(tb); var pp = h('span', 'pp'); pp.setAttribute('aria-hidden', 'true'); pp.appendChild(document.createTextNode('Play')); pp.appendChild(icon('out')); acts.appendChild(pp); li.appendChild(acts);
+    var cs = h('span', null, String(n)); cs.appendChild(h('span', 'w', ' tracks')); tb.appendChild(cs); tb.appendChild(h('span', 'pl')); tb.addEventListener('click', function () { toggleAlbum(al, li, tb); });
+    acts.appendChild(tb); if (ok) { var pp = h('span', 'pp'); pp.setAttribute('aria-hidden', 'true'); pp.appendChild(document.createTextNode('Play')); pp.appendChild(icon('out')); acts.appendChild(pp); } li.appendChild(acts);
     return li;
+  }
+  function albumOk(al) { return !!(al && al.tracks && al.tracks.length && al.items && al.items.length && al.items[0] && al.items[0].slug === al.tracks[0]); }
+  function focusSafe(el) {
+    if (!el) return; el.focus({ preventScroll: true });
+    var r = el.getBoundingClientRect(), bar = isPhone() ? 56 : 72;
+    if (r.top < bar + 8 || r.bottom > innerHeight - 8) scrollTo({ top: Math.max(0, scrollY + r.top - Math.max(bar + 16, (innerHeight - r.height) / 2)), behavior: 'instant' });
   }
   function my(al) { var m = al.items && al.items.length ? al.items[0].date : ''; var p = String(m || '').split('-'); return p.length === 3 && MONTHS[+p[1] - 1] ? 'released ' + MONTHS[+p[1] - 1] + ' ' + p[0] : ''; }
   var openPanel = null;
@@ -476,9 +486,13 @@
   }
   function lastInRow(li) { var grid = $('album-grid'), items = Array.prototype.filter.call(grid.children, function (e) { return !e.classList.contains('spread'); }), top = li.offsetTop, last = li; items.forEach(function (e) { if (e.offsetTop === top) last = e; }); return last; }
   function placePanel(li, panel) { var last = lastInRow(li); if (last.nextSibling !== panel) last.parentNode.insertBefore(panel, last.nextSibling); sizePanel(panel); }
-  function sizePanel(panel) { panel.classList.toggle('two', panel.dataset.n > 8 && innerWidth >= 1280); panel.style.setProperty('--half', Math.ceil(panel.dataset.n / 2)); }
+  function sizePanel(panel) {
+    var sr = panel.querySelector('.sr'), w = sr ? sr.clientWidth : 0, n = +panel.dataset.n, two = n > 8 && w >= 980;
+    panel.classList.toggle('two', two); panel.classList.toggle('cmp', !!w && (two ? (w - 46) / 2 : w) < 460);
+    panel.style.setProperty('--half', Math.ceil(n / 2));
+  }
   function closeAlbum(restore) {
-    if (!openPanel) return; var p = openPanel; openPanel = null; p.btn.setAttribute('aria-expanded', 'false'); p.panel.remove(); if (restore) p.btn.focus({ preventScroll: true });
+    if (!openPanel) return; var p = openPanel; openPanel = null; p.btn.setAttribute('aria-expanded', 'false'); p.panel.remove(); if (restore) focusSafe(p.btn);
   }
   function toggleAlbum(al, li, btn) {
     if (openPanel && openPanel.al === al) { closeAlbum(true); return; }
@@ -487,7 +501,7 @@
     placePanel(li, panel);
     var top = panel.getBoundingClientRect().top + scrollY - (isPhone() ? 56 : 72); scrollTo({ top: top, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
     var hd = panel.querySelector('h3'); hd.focus({ preventScroll: true });
-    if (!reduceMQ.matches && panel.animate) panel.animate([{ clipPath: 'inset(0 0 8% 0)', opacity: 0.75 }, { clipPath: 'inset(0 0 0% 0)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.75,.25,1)' });
+    if (!reduceMQ.matches && panel.animate) track(panel.animate([{ clipPath: 'inset(0 0 8% 0)', opacity: 0.75 }, { clipPath: 'inset(0 0 0% 0)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.75,.25,1)' }));
   }
   function buildPanel(al) {
     var idx = D.albums.indexOf(al), items = al.items || [], panel = h('li', 'spread'); panel.id = 'panel-' + al.slug; panel.dataset.album = al.slug; panel.dataset.n = items.length;
@@ -497,7 +511,7 @@
     var sp = h('div', 'sp'), sl = h('div', 'sl'), sr = h('div', 'sr');
     var big = h('div', 'big'); big.setAttribute('aria-hidden', 'true'); big.appendChild(artEl({ slug: al.slug, idx: idx, title: al.title, letters: true, ord: idx + 1 }, 560, al.cover_1400 || al.cover_400 || null)); sl.appendChild(big);
     var sb = h('div', 'sbtn'), first = items[0] || null;
-    if (first || (al.tracks && al.tracks.length)) { var pa2 = ext(h('a', 'btn amb')); pa2.href = A.albumUrl(al); pa2.setAttribute('aria-label', 'Play the album ' + al.title + ' on Nobody FM, opens in a new tab'); pa2.appendChild(icon('tri')); pa2.appendChild(h('span', null, 'Play album')); pa2.appendChild(icon('out')); pa2.dataset.album = al.slug; sb.appendChild(pa2); }
+    if (albumOk(al)) { var pa2 = ext(h('a', 'btn amb')); pa2.href = A.albumUrl(al); pa2.setAttribute('aria-label', 'Play the album ' + al.title + ' on Nobody FM, opens in a new tab'); pa2.appendChild(icon('tri')); pa2.appendChild(h('span', null, 'Play album')); pa2.appendChild(icon('out')); pa2.dataset.album = al.slug; sb.appendChild(pa2); }
     var vf = D.byAlbum.get(al.slug);
     if (vf) { var f = h('a', 'btn pk chip-film-p'); f.href = A.videoUrl(vf.id); f.dataset.video = vf.id; f.setAttribute('aria-label', 'Watch the full film for ' + al.title); f.appendChild(icon('tri')); f.appendChild(h('span', null, 'Full film')); sb.appendChild(f); }
     var hd = h('div', 'hd'); var eb = h('p', 'eyebrow vt'); eb.appendChild(document.createTextNode('Album')); eb.appendChild(h('i', null, '/')); eb.appendChild(document.createTextNode(items.length + ' tracks')); hd.appendChild(eb);
@@ -507,12 +521,12 @@
     var ol = h('ol');
     items.forEach(function (t, j) {
       var r = h('li', 'trk'); r.dataset.slug = t.slug; var a = ext(h('a', 'row-play')); a.href = A.trackUrl(t.slug); a.dataset.slug = t.slug; a.setAttribute('aria-label', 'Play ' + t.title + ' on Nobody FM, track ' + (j + 1) + ', opens in a new tab'); r.appendChild(a);
-      var n = h('span', 'n', pad(j + 1)); n.style.gridColumn = '1'; r.appendChild(n);
-      var tx = h('span', 'tx'); tx.style.gridColumn = '2'; tx.appendChild(h('span', 't', t.title)); tx.appendChild(h('span', 'bd', (num(t.bpm, 0) ? t.bpm + ' BPM · ' : '') + clock(t.duration))); r.appendChild(tx);
-      var d = h('span', 'd', clock(t.duration)); d.style.gridColumn = '3'; r.appendChild(d);
+      var n = h('span', 'n', pad(j + 1)); r.appendChild(n);
+      var tx = h('span', 'tx'); tx.appendChild(h('span', 't', t.title)); tx.appendChild(h('span', 'bd', (num(t.bpm, 0) ? t.bpm + ' BPM · ' : '') + clock(t.duration))); r.appendChild(tx);
+      var d = h('span', 'd', clock(t.duration)); r.appendChild(d);
       var v = D.byTrack.get(t.slug);
-      if (v) { var tv = h('a', 'tv chip-video'); tv.href = A.videoUrl(v.id); tv.dataset.video = v.id; tv.setAttribute('aria-label', 'Watch the video for ' + t.title); tv.style.gridColumn = '4'; tv.appendChild(icon('tri')); tv.appendChild(document.createTextNode('Video')); r.appendChild(tv); }
-      var go = h('span', 'go'); go.style.gridColumn = '5'; go.setAttribute('aria-hidden', 'true'); go.appendChild(icon('out')); r.appendChild(go);
+      if (v) { var tv = h('a', 'tv chip-video'); tv.href = A.videoUrl(v.id); tv.dataset.video = v.id; tv.setAttribute('aria-label', 'Watch the video for ' + t.title); tv.appendChild(icon('tri')); tv.appendChild(document.createTextNode('Video')); r.appendChild(tv); }
+      var go = h('span', 'go'); go.setAttribute('aria-hidden', 'true'); go.appendChild(icon('out')); r.appendChild(go);
       ol.appendChild(r);
     });
     sr.appendChild(hd); if (desc) sr.appendChild(desc); sr.appendChild(ol);
@@ -567,8 +581,7 @@
   }
   function radioLinkFor(v) {
     var m = v.match; if (!m) return null;
-    var isA = m.type === 'album', href = isA ? A.albumUrl(m.album) : A.trackUrl(m.track.slug), a = ext(h('a', 'chip-radio')); a.href = href; a.dataset.video = v.id; a.dataset.radio = isA ? m.album.slug : m.track.slug;
-    if (isA && !(m.album.tracks && m.album.tracks.length)) return null;
+    var isA = m.type === 'album'; if (isA && !albumOk(m.album)) return null; var href = isA ? A.albumUrl(m.album) : A.trackUrl(m.track.slug), a = ext(h('a', 'chip-radio')); a.href = href; a.dataset.video = v.id; a.dataset.radio = isA ? m.album.slug : m.track.slug;
     a.setAttribute('aria-label', (isA ? 'Play the album for ' : 'Play ') + v.title + ' on Nobody FM, opens in a new tab'); return a;
   }
   function bigCard(v) {
@@ -589,7 +602,7 @@
   function smallCard(v) {
     var li = h('li', 'vcard'); li.dataset.video = v.id; var fr = h('div', 'fr'), img = h('div', 'img'); img.setAttribute('aria-hidden', 'true'); posterImg(v, img, false); fr.appendChild(img);
     fr.appendChild(h('span', 'tab', 'CH ' + pad(v.num)));
-    var a = h('a', 'open vcard-open'); a.href = A.videoUrl(v.id); a.dataset.video = v.id; a.setAttribute('aria-label', vlabel(v)); fr.appendChild(a); li.appendChild(fr);
+    var a = h('a', 'open vcard-open'); a.href = A.videoUrl(v.id); a.dataset.video = v.id; a.setAttribute('aria-label', vlabel(v)); li.appendChild(fr); li.appendChild(a);
     var ttl = h('h3', 'ttl'); ttl.setAttribute('aria-hidden', 'true'); if (v.warning) ttl.appendChild(h('span', 'warn', String(v.warning))); ttl.appendChild(document.createTextNode(String(v.title).replace(/\s+\(/, '\n('))); li.appendChild(ttl);
     var ft = h('div', 'ft'); ft.appendChild(h('span', null, v.duration ? clock(v.duration) : '')); var rl = radioLinkFor(v); if (rl) { rl.appendChild(document.createTextNode('Radio')); rl.appendChild(icon('out')); ft.appendChild(rl); } li.appendChild(ft);
     return li;
@@ -611,6 +624,8 @@
   var pairsOpen = false;
   function pairList() { return D ? D.videos.filter(function (v) { return v.match && v.match.type === 'track'; }) : []; }
   function setPairS() { Array.prototype.forEach.call($('pair-list').children, function (li) { li.style.setProperty('--s', li.clientWidth + 'px'); }); }
+  var ANIMS = [];
+  function track(a) { if (a) { ANIMS.push(a); a.onfinish = a.oncancel = function () { var k = ANIMS.indexOf(a); if (k >= 0) ANIMS.splice(k, 1); }; } return a; }
   function pairItem(v, i) {
     var t = v.match.track, li = h('li', 'pair pre'); li.dataset.video = v.id; li.dataset.slug = t.slug;
     var stage = h('div', 'stage'), rec = h('div', 'rec'), disc = h('div', 'disc'); disc.setAttribute('aria-hidden', 'true'); var lbl = h('div', 'lbl'); var al = v.match.album, ai = al ? D.albums.indexOf(al) : -1;
@@ -630,7 +645,7 @@
     var box = clear($('pairs-more'));
     if (ph && !pairsOpen && n > 8) {
       var b = h('button', 'more-row'); b.type = 'button'; b.id = 'more-pairs'; b.appendChild(h('span', null, 'Show all ' + n)); b.insertAdjacentHTML('beforeend', '<svg class="ic" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16"/></svg>');
-      b.addEventListener('click', function () { pairsOpen = true; pairVis(); say('All ' + n + ' pairs shown'); var l = items[8] && items[8].querySelector('a'); if (l) l.focus({ preventScroll: true }); }); box.appendChild(b);
+      b.addEventListener('click', function () { pairsOpen = true; pairVis(); say('All ' + n + ' pairs shown'); var l = items[8] && items[8].querySelector('a'); focusSafe(l); }); box.appendChild(b);
     }
     setPairS();
   }
@@ -641,7 +656,7 @@
     var L = pairList(); if (!L.length) { secNote(ol, 'No pairs yet'); return; }
     var f = document.createDocumentFragment(); L.forEach(function (v, i) { f.appendChild(pairItem(v, i)); }); ol.appendChild(f); pairVis();
     if (pairIO) pairIO.disconnect();
-    var go = function (li) { li.classList.remove('pre'); var rec = li.querySelector('.rec'), s = li.clientWidth; if (reduceMQ.matches || !rec.animate) return; rec.animate([{ transform: 'translateX(' + (-0.238 * s) + 'px)' }, { transform: 'translateX(' + (-0.119 * s) + 'px)', offset: 0.5 }, { transform: 'translateX(0)' }], { duration: 480, easing: 'ease-in-out' }); };
+    var go = function (li) { li.classList.remove('pre'); var rec = li.querySelector('.rec'), s = li.clientWidth; if (reduceMQ.matches || !rec.animate) return; track(rec.animate([{ transform: 'translateX(' + (-0.238 * s) + 'px)' }, { transform: 'translateX(' + (-0.119 * s) + 'px)', offset: 0.5 }, { transform: 'translateX(0)' }], { duration: 480, easing: 'ease-in-out' })); };
     if (reduceMQ.matches || !('IntersectionObserver' in window)) { Array.prototype.forEach.call(ol.children, function (li) { li.classList.remove('pre'); }); }
     else { pairIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { pairIO.unobserve(e.target); go(e.target); } }); }, { threshold: 0.25 }); Array.prototype.forEach.call(ol.children, function (li) { pairIO.observe(li); }); }
   }
@@ -652,15 +667,16 @@
     var sh = clear($('game-shelf'));
     if (!idxOk) { $('g-n').textContent = ''; $('g-na').textContent = ''; var f = failBlock("The radio's catalogue did not load."); f.setAttribute('data-f', '1'); f.style.cssText = 'position:absolute;left:0;top:calc(526px*var(--k) + 93px);color:var(--bone);padding:0'; sh.style.display = 'none'; sh.parentNode.insertBefore(f, sh); return; }
     var G = D.game; $('g-n').textContent = G.tracks.length; $('g-na').textContent = G.albums.length + ' albums';
+    if (!G.albums.length) { var ge = h('li', 'gempty', 'No game music yet'); sh.appendChild(ge); $('g-bg').style.backgroundImage = 'none'; fitShelf(); return; }
     var covered = G.albums.filter(function (a) { return a.cover_1400 || a.cover_400; }), last = covered[covered.length - 1];
     $('g-bg').style.backgroundImage = last ? 'url("' + A.coverUrl(last.cover_1400 || last.cover_400) + '")' : 'none';
     G.albums.forEach(function (al, i) {
-      var li = h('li'), n = al.items ? al.items.length : (al.tracks || []).length, playable = al.tracks && al.tracks.length, a = playable ? ext(h('a', 'sl')) : h('div', 'sl');
+      var li = h('li'), n = al.items ? al.items.length : 0, playable = albumOk(al), a = playable ? ext(h('a', 'sl')) : h('div', 'sl');
       if (playable) { a.href = A.albumUrl(al); a.dataset.album = al.slug; }
       a.setAttribute('aria-label', (playable ? 'Play ' : '') + al.title + ' on Nobody FM, ' + n + ' tracks' + (playable ? ', opens in a new tab' : ''));
       var cov = h('div', 'cov'); cov.setAttribute('aria-hidden', 'true'); cov.appendChild(artEl({ slug: al.slug, idx: i, title: al.title, letters: true, game: true, ord: i + 1 }, 237, al.cover_400 || null)); a.appendChild(cov);
       var st = h('div', 'st'); st.setAttribute('aria-hidden', 'true'); st.appendChild(h('span', null, shortTitle(al.title))); if (playable) st.appendChild(icon('out')); a.appendChild(st);
-      var c2 = h('div', 'cn2', n + ' tracks'); c2.setAttribute('aria-hidden', 'true'); a.appendChild(c2); li.appendChild(a); sh.appendChild(li);
+      var c2 = h('div', 'cn2', n ? n + ' tracks' : 'No tracks yet'); c2.setAttribute('aria-hidden', 'true'); a.appendChild(c2); li.appendChild(a); sh.appendChild(li);
     });
     fitShelf();
   }
@@ -668,6 +684,9 @@
     var sh = $('game-shelf'), pv = $('g-prev'), nx = $('g-next'), fd = $('g-fade'); if (!sh) return;
     var upd = function () { var max = sh.scrollWidth - sh.clientWidth - 1; pv.disabled = sh.scrollLeft <= 1; nx.disabled = sh.scrollLeft >= max; fd.style.opacity = sh.scrollLeft >= max ? '0' : '1'; };
     sh._upd = upd; upd();
+    var gm = $('game-music'); gm.style.height = ''; var need = sh.offsetTop + sh.offsetHeight + 44;
+    if (need > gm.clientHeight) gm.style.height = need + 'px';
+    fd.style.height = sh.offsetHeight + 'px';
   }
   function shelfStep(dir) {
     var sh = $('game-shelf'), li = sh.querySelector('li'); if (!li) return; var w = li.offsetWidth + parseFloat(getComputedStyle(sh).columnGap || 21), vis = Math.floor((sh.querySelector('li').parentNode.clientWidth - parseFloat(getComputedStyle(sh).paddingRight)) / w) || 1;
@@ -681,7 +700,7 @@
     var box = document.querySelector('.dfin'), cv = $('cv-fin'); if (!box) return;
     var W = box.clientWidth, H = box.clientHeight, phone = W <= 760, kk = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')) || 1;
     var g = { W: W, H: H, phone: phone, sy: kk, cx: W / 2, Y: (phone ? 181 : 231) * kk, S: (phone ? 91 : 141) * kk, mb: ((phone ? 181 : 231) + 9) * kk, mh: (phone ? 79 : 115) * kk, fade: (phone ? 115 : 170) * kk, fin: true };
-    finG = g; paintTerrain(g, cv);
+    finG = g; paintTerrain(g, cv); var bc = $('fin-beacon'); if (bc) { bc.style.left = g.cx + 'px'; bc.style.top = (g.mb - g.mh) + 'px'; }
   }
 
   // ---------- footer ----------
@@ -723,16 +742,19 @@
     var a = e.target.closest && e.target.closest('#to-top'); if (a) { e.preventDefault(); scrollTo({ top: 0, behavior: reduceMQ.matches ? 'auto' : 'smooth' }); var s = document.querySelector('.skip'); if (s) { s.focus({ preventScroll: true }); s.blur(); } }
   });
   addEventListener('resize', function () { clearTimeout(heroTimer); heroTimer = setTimeout(function () { heroAll(); relayAlbums(); fitShelf(); finPaint(); repaintTraces(); setPairS(); pairVis(); mastCounts(); if (D && idxOk) fitLatestTitle(); }, 140); });
-  reduceMQ.addEventListener && reduceMQ.addEventListener('change', function () { pulseSync(); });
+  reduceMQ.addEventListener && reduceMQ.addEventListener('change', function () { if (reduceMQ.matches) { ANIMS.slice().forEach(function (a) { try { a.cancel(); } catch (e) { } }); ANIMS.length = 0; Array.prototype.forEach.call(document.querySelectorAll('.pair.pre'), function (li) { li.classList.remove('pre'); }); } pulseSync(); });
   document.addEventListener('visibilitychange', pulseSync);
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { PL.vis = es[0].isIntersecting; pulseSync(); }).observe($('hero'));
   $('g-prev').addEventListener('click', function () { shelfStep(-1); });
   $('g-next').addEventListener('click', function () { shelfStep(1); });
   $('game-shelf').addEventListener('scroll', function () { if (this._upd) this._upd(); }, { passive: true });
-  (function () { var fin = document.querySelector('.dfin'); if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); finPaint(); beaconSwell(); } }, { rootMargin: '500px 0px' }); io.observe(fin); } else finPaint(); })();
+  (function () { var fin = document.querySelector('.dfin'); if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) finPaint(); }, { rootMargin: '500px 0px' }).observe(fin);
+    var inView = false; new IntersectionObserver(function (es) { var on = es[0].isIntersecting; if (on && !inView) beaconSwell(); inView = on; }, { threshold: 0.35 }).observe(fin);
+  } else finPaint(); })();
   function beaconSwell() {
     if (reduceMQ.matches || !finG) return; var sw = document.getElementById('fin-beacon'); if (!sw || !sw.animate) return;
-    sw.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(-50%,-50%) scale(1.3)', offset: 0.5 }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: 900, easing: 'ease-in-out' });
+    track(sw.animate([{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(-50%,-50%) scale(1.3)', offset: 0.5 }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: 900, easing: 'ease-in-out' }));
   }
 
   // ---------- go ----------
