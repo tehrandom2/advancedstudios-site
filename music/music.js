@@ -65,8 +65,10 @@
     svg.innerHTML = '<rect width="400" height="400" fill="' + bg + '"/>' + g + tx;
     return svg;
   }
-  function sleeve(album, track, size, eager) {
-    var seed = album ? album.slug : track.slug, title = album ? album.title : track.title;
+  function sleeve(album, track, size, eager, byTrack) {
+    // byTrack: a song row whose album has no real cover gets its own generated sleeve, seeded by the track
+    var own = byTrack && !(album && album.cover_400);
+    var seed = own || !album ? track.slug : album.slug, title = own || !album ? track.title : album.title;
     if (album && album.cover_400) {
       var img = new Image(); img.className = 'sleeve'; img.loading = eager ? 'eager' : 'lazy'; img.decoding = 'async'; img.width = 400; img.height = 400; img.alt = '';
       img.onerror = function () { var s = gen(seed, title, size >= 160); img.replaceWith(s); fitSleeves(); };
@@ -119,18 +121,21 @@
   function songRow(t, o) {
     o = o || {};
     var li = h('li', 'row rv'); li.dataset.slug = t.slug;
-    li.appendChild(o.num ? h('span', 'num vt', String(o.num)) : sleeve(t.album, t, 64));
+    li.appendChild(o.num ? h('span', 'num vt', String(o.num)) : sleeve(t.album, t, 64, false, true));
     var tx = h('div', 'tx');
     var a = ext(h('a', 'row-play', t.title)); a.href = A.trackUrl(t.slug); a.setAttribute('aria-label', 'Play ' + t.title + ' on Nobody FM');
-    var meta = h('div', 'meta vt'), parts = [t.album ? t.album.title : 'Single'];
-    if (t.bpm) parts.push(t.bpm + ' BPM'); if (t.key) parts.push(t.key); if (t.duration) parts.push(clock(t.duration));
-    meta.textContent = parts.join(' · ');
-    if (t.date && !o.num) meta.appendChild(h('span', 'dt-only', ' · ' + dm(t.date)));
+    var meta = h('div', 'meta vt'), parts = [];
+    if (t.bpm) parts.push(t.bpm + ' BPM');
+    if (o.num && t.key) parts.push(t.key);
+    if (t.duration) parts.push(clock(t.duration));
+    if (!o.num) meta.appendChild(h('span', 'ma', (t.album ? t.album.title : 'Single') + (parts.length ? ' · ' : '')));
+    meta.appendChild(document.createTextNode(parts.join(' · ')));
     tx.append(a, meta);
+    var when = (!o.num && t.date) ? h('span', 'when vt', dm(t.date)) : null;
     var acts = h('div', 'acts'), v = D.byTrack.get(t.slug);
     if (v) { var c = h('a', 'chip chip-video', '▶ Video'); c.href = A.videoUrl(v.id); c.dataset.video = v.id; c.setAttribute('aria-label', 'Watch the video for ' + t.title); acts.appendChild(c); }
     var pm = h('span', 'pm', '♪'); pm.setAttribute('aria-hidden', 'true'); acts.appendChild(pm);
-    li.append(tx, acts);
+    if (when) li.append(tx, when, acts); else li.append(tx, acts);
     return li;
   }
 
@@ -175,7 +180,7 @@
     if (film) { var w = h('a', 'btn btn-watch', '▶ Watch the full film'); w.href = A.videoUrl(film.id); w.dataset.video = film.id; pl.appendChild(w); }
     var pr = h('div', 'pr'), t = h('h3', '', al.title); t.tabIndex = -1; pr.appendChild(t);
     if (al.description) pr.appendChild(h('p', 'desc it', al.description));
-    var ol = h('ol', 'rows' + (al.items.length > 8 ? ' two' : ''));
+    var ol = h('ol', 'rows' + (al.items.length > 8 ? ' two' : '')); ol.style.setProperty('--rr', Math.ceil(al.items.length / 2));
     al.items.forEach(function (tr, i) { var r = songRow(tr, { num: i + 1 }); r.classList.remove('rv'); ol.appendChild(r); });
     pr.appendChild(ol);
     var x = h('button', 'panel-close', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Close ' + al.title); x.addEventListener('click', function () { closePanel(true); });
@@ -201,9 +206,9 @@
       if (film) { var c = h('a', 'chip chip-video chip-solid', '▶ Full film'); c.href = A.videoUrl(film.id); c.dataset.video = film.id; c.setAttribute('aria-label', 'Watch the full film for ' + al.title); art.appendChild(c); }
       var ttl = h('h3', '', al.title);
       var meta = h('p', 'meta vt'), newest = al.items.slice().sort(function (x, y) { return y._ts - x._ts; })[0];
-      meta.textContent = al.items.length + ' tracks' + (newest ? ' · ' + my(newest.date) : '');
+      meta.appendChild(h('span', 'mt', al.items.length + ' tracks' + (newest ? ' · ' + my(newest.date) : '')));
       var vk = al.items.filter(function (t) { return D.byTrack.has(t.slug); }).length;
-      if (vk) { var b = h('b', '', ' · ' + vk + (vk === 1 ? ' video' : ' videos')); meta.appendChild(b); }
+      meta.appendChild(h('span', 'vids', vk ? vk + (vk === 1 ? ' video' : ' videos') : ''));
       var open = h('button', 'album-open', 'Tracks ▾'); open.type = 'button'; open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'panel-' + al.slug);
       open.addEventListener('click', function () { if (openPanel && openPanel.card === li) closePanel(true); else openAlbum(al, li); });
       li.append(art, ttl, meta, open); grid.appendChild(li);
@@ -226,23 +231,27 @@
     unfail(ul); clear(ul);
     var chs = []; D.videos.forEach(function (v) { if (chs.indexOf(v.channel) < 0) chs.push(v.channel); });
     $('videos-kick').textContent = 'From Music Video Adventures · ' + D.videos.length + ' videos on ' + chs.length + ' channels';
+    var first = false;
     featured().forEach(function (v) {
-      var li = h('li', 'vcard rv'); li.dataset.video = v.id;
+      var li = h('li', 'vcard rv' + (v.match ? ' has-chip' : '')); li.dataset.video = v.id;
       var a = h('a', 'vcard-open'); a.href = A.videoUrl(v.id); a.setAttribute('aria-label', 'Watch ' + v.title);
       var fr = h('div', 'frame'), img = new Image(); img.loading = 'lazy'; img.alt = ''; img.src = A.posterUrl(v.id); fr.appendChild(img);
-      fr.appendChild(h('span', 'vtag vt', 'CH ' + pad(v.num) + ' · ' + (v.channel.name || '')));
+      var tag = h('span', 'vtag vt', 'CH ' + pad(v.num)); tag.appendChild(h('span', 'cn', ' · ' + (v.channel.name || ''))); fr.appendChild(tag);
       if (v.warning) fr.appendChild(h('span', 'vwarn vt', '⚠ ' + v.warning));
-      var pb = h('span', 'vplay', '▶'); pb.setAttribute('aria-hidden', 'true'); fr.appendChild(pb);
+      if (!first) { first = true; var pb = h('span', 'vplay', '▶'); pb.setAttribute('aria-hidden', 'true'); fr.appendChild(pb); }
       var cap = h('div', 'vcap'); cap.appendChild(h('h3', '', v.title));
-      cap.appendChild(h('p', 'vt', (v.album ? 'On ' + v.album : 'By ' + v.artist) + (v.duration ? ' · ' + clock(v.duration) : '')));
+      var vm = h('p', 'vt'); vm.appendChild(h('span', 'va', (v.album ? 'On ' + v.album : 'By ' + v.artist) + (v.duration ? ' · ' : '')));
+      if (v.duration) vm.appendChild(document.createTextNode(clock(v.duration)));
+      cap.appendChild(vm);
       fr.appendChild(cap); a.appendChild(fr); li.appendChild(a);
       if (v.match) {
         var isA = v.match.type === 'album', slug = isA ? v.match.album.slug : v.match.track.slug;
-        var c = ext(h('a', 'chip chip-radio', isA ? '♪ Album on Nobody FM ↗' : '♪ On Nobody FM ↗')); c.dataset.radio = slug; c.href = isA ? A.albumUrl(slug) : A.trackUrl(slug); li.appendChild(c);
+        var c = ext(h('a', 'chip chip-radio', '♪ Radio ↗')); c.dataset.radio = slug; c.href = isA ? A.albumUrl(slug) : A.trackUrl(slug);
+        c.setAttribute('aria-label', (isA ? 'Play the album for ' : 'Play ') + v.title + ' on Nobody FM'); li.appendChild(c);
       }
       ul.appendChild(li);
     });
-    var all = h('a', 'btn btn-ghost pink', '▶ All ' + D.videos.length + ' videos on Music Video Adventures'); all.href = '/music-videos/'; more.appendChild(all);
+    var all = h('a', 'btn btn-ghost pink'); all.href = '/music-videos/'; all.append('▶ All ' + D.videos.length + ' videos', h('span', 'lg', ' on Music Video Adventures')); more.appendChild(all);
     reveal(ul);
   }
 
@@ -261,7 +270,7 @@
       if (v.ready) { var img = new Image(); img.loading = 'lazy'; img.alt = ''; img.src = A.posterUrl(v.id); im.appendChild(img); }
       var body = h('div', 'pbody'), top = h('div', 'ptop');
       var sl = sleeve(t.album, t, 44); top.appendChild(sl); top.appendChild(h('h3', '', t.title)); body.appendChild(top);
-      body.appendChild(h('p', 'meta vt', (t.album ? t.album.title : 'Single') + (t.bpm ? ' · ' + t.bpm + ' BPM' : '')));
+      body.appendChild(h('p', 'meta vt', t.album ? t.album.title : 'Single'));
       var pa = h('div', 'pa');
       var w = h('a', 'pair-watch', '▶ Watch'); w.href = A.videoUrl(v.id); w.setAttribute('aria-label', 'Watch the video for ' + t.title);
       var p = ext(h('a', 'pair-play', '♪ Play ↗')); p.href = A.trackUrl(t.slug); p.setAttribute('aria-label', 'Play ' + t.title + ' on Nobody FM');
@@ -305,7 +314,7 @@
       tx.appendChild(h('p', 'lk vt', 'Latest song · ' + dmy(t.date)));
       tx.appendChild(h('h3', 'lt an', t.title));
       var m = []; if (t.album) m.push(t.album.title); if (t.bpm) m.push(t.bpm + ' BPM'); if (t.key) m.push(t.key); if (t.duration) m.push(clock(t.duration));
-      tx.appendChild(h('p', 'lm vt', m.join(' · '))); row.appendChild(tx); box.appendChild(row);
+      var lm = h('p', 'lm vt'); m.forEach(function (x, i) { if (i) lm.appendChild(document.createTextNode(' · ')); var sp = h('span', '', x); sp.style.whiteSpace = 'nowrap'; lm.appendChild(sp); }); tx.appendChild(lm); row.appendChild(tx); box.appendChild(row);
       var p = ext(h('a', 'btn btn-play', '♪ Play it on Nobody FM ↗')); p.id = 'latest-play'; p.href = A.trackUrl(t.slug); box.appendChild(p);
       var v = D.byTrack.get(t.slug);
       if (v) { var w = h('a', 'btn btn-watch', '▶ Watch the video'); w.href = A.videoUrl(v.id); w.dataset.video = v.id; box.appendChild(w); }
