@@ -433,6 +433,14 @@
     .pair:has(.watch:hover) .poster, .pair:has(.watch:focus-visible) .poster { transform:none !important; } .pair:has(.pp:hover) .disc .lbl, .pair:has(.pp:focus-visible) .disc .lbl { transform:none !important; }
     .vbig:hover .img img, .vbig:has(a.open:focus-visible) .img img, .vcard:hover .img img, .vcard:has(a.open:focus-visible) .img img { transform:scale(var(--c,1)) !important; }
     .vbig:hover .wm .ic { transform:translateX(3px) !important; } .jumps a:hover .ic, .jumps a:focus-visible .ic, .vend:hover .ic { transform:none !important; } }
+@media (max-width:350px) {
+  #videos .mast .desc i { margin-inline:6px; }
+}
+@media (max-width:379px) {
+  .song:not(.hasv) { grid-template-columns:40px minmax(0,1fr) 56px 36px; column-gap:6px; }
+  .song:not(.hasv) .thumb { width:40px; height:40px; }
+  .song .tt .nm { overflow-wrap:anywhere; }
+}
 </style>
 </head>
 <body id="top">
