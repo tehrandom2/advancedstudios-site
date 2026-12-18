@@ -29,7 +29,8 @@ def article(nid, aid=None, skip_kids=()):
 groups = [
   ('The Studio &middot; the flagship', None, [('studio', 'studio-index', ())]),
   ('Games', 'games', [('ghostline', None, ('downloads',)), ('sick-drop', None, ()), ('the-drift', None, ()), ('greytide', None, ()), ('shoosting', None, ())]),
-  ('Radio', 'radio', [('nobody-fm', None, ())]),
+  ('Radio', 'radio', [('nobody-fm', None, ('music',))]),
+  ('Music', 'music-hub', [('music', None, ())]),
   ('Story', 'story', [('neverending', None, ())]),
   ('Music videos', 'videos', [('music-videos', None, ())]),
   ('Television', 'tv', [('wet-pockets', None, ())]),

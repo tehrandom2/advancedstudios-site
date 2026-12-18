@@ -719,6 +719,29 @@
       }
     },
     {
+      "id": "music",
+      "ring": "seat",
+      "parent": "nobody-fm",
+      "also": "music-videos",
+      "name": "The music page",
+      "short": "Music",
+      "icon": "tape",
+      "tag": "Songs, albums and their videos",
+      "blurb": "Every song on Nobody FM, newest first, each with a link to its music video when it has one.",
+      "actions": [
+        {
+          "verb": "Open",
+          "label": "Open the music page",
+          "href": "music/",
+          "primary": true
+        }
+      ],
+      "source": {
+        "label": "music/",
+        "url": "music/"
+      }
+    },
+    {
       "id": "fastaf",
       "ring": "seat",
       "parent": "ghostline",
@@ -1080,6 +1103,30 @@
       "source": {
         "label": "nobody-fm README",
         "url": "https://github.com/tehrandom2/nobody-fm"
+      }
+    },
+    {
+      "id": "nobody-fm--music",
+      "from": "nobody-fm",
+      "to": "music",
+      "kind": "page",
+      "label": "lists its songs on",
+      "statement": "The music page reads the station's catalogue live and plays any song on the radio in one click.",
+      "source": {
+        "label": "music/",
+        "url": "music/"
+      }
+    },
+    {
+      "id": "music-videos--music",
+      "from": "music-videos",
+      "to": "music",
+      "kind": "music",
+      "label": "has its songs matched on",
+      "statement": "The music page pairs each music video with its song on Nobody FM, by title and project, from the two public data files.",
+      "source": {
+        "label": "music/",
+        "url": "music/"
       }
     },
     {

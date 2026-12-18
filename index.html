@@ -333,6 +333,8 @@
     .hero-copy { max-width: 640px; }
     .hero-grid > .ticket { grid-column: 1; grid-row: auto; max-width: 640px; margin-top: 22px; }
   }
+  /* the bar gained Music: between 701 and 860px Videos steps aside so the bar still fits */
+  @media (max-width: 860px) { .bar nav a.ext.opt { display: none; } }
   @media (max-width: 700px) {
     :root { --bar: 52px; }
     .bar { background: var(--ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -413,7 +415,8 @@
       <a href="#studio" class="opt">Studio</a>
       <a href="#how" class="opt">How</a>
       <a href="#index" class="opt">Index</a>
-      <a href="music-videos/" class="ext">Videos</a>
+      <a href="music/" class="ext">Music</a>
+      <a href="music-videos/" class="ext opt">Videos</a>
       <a href="wet-pockets/" class="ext">Wet Pockets</a>
     </nav>
   </div>
@@ -479,6 +482,7 @@
         <li><a href="#greytide" data-go="greytide" style="--acc:#e9c46a"><span class="th"><img src="img/cover-greytide.webp" alt="" width="560" height="350"></span><span><b>Greytide</b><small>tower defence</small></span></a></li>
         <li><a href="#shoosting" data-go="shoosting" style="--acc:#ff7a3d"><span class="th"><img src="img/atlas/shoosting-420.webp" alt="" width="420" height="420"></span><span><b>Shoosting</b><small>arena duels</small></span></a></li>
         <li><a href="#nobody-fm" data-go="nobody-fm" style="--acc:#f2a65a"><span class="th"><img src="img/atlas/nobodyfm-420.webp" alt="" width="420" height="420"></span><span><b>Nobody FM</b><small>radio, always on</small></span></a></li>
+        <li><a href="#music" data-go="music" style="--acc:#f2a65a"><span class="th inf" aria-hidden="true">&#9835;</span><span><b>Music</b><small>songs and videos</small></span></a></li>
         <li><a href="#neverending" data-go="neverending" style="--acc:#c7b4ff"><span class="th inf" aria-hidden="true">&infin;</span><span><b>The Neverending</b><small>talk-back story</small></span></a></li>
         <li><a href="#music-videos" data-go="music-videos" style="--acc:#f59ac4"><span class="th"><img src="img/atlas/musicvideos-420.webp" alt="" width="420" height="420"></span><span><b>Music Videos</b><small>three channels</small></span></a></li>
         <li><a href="#wet-pockets" data-go="wet-pockets" style="--acc:#ffd84a"><span class="th"><img src="wet-pockets/channel55_ident_1440x1080.png" alt="" width="1440" height="1080"></span><span><b>Wet Pockets</b><small>public-access TV</small></span></a></li>
@@ -612,6 +616,17 @@
 <a class="show" href="#explore" data-go="nobody-fm">Show Nobody FM in the orchestra &rarr;</a>
 </article>
 </section>
+<section id="music-hub"><h3>Music</h3>
+<article id="music">
+<h4>The music page</h4>
+<p class="tag">Songs, albums and their videos</p>
+<p class="d">Every song on Nobody FM, newest first, each with a link to its music video when it has one.</p>
+<ul>
+<li><a href="music/"><span class="v">Open</span><span>Open the music page</span></a></li>
+</ul>
+<a class="show" href="#explore" data-go="music">Show The music page in the orchestra &rarr;</a>
+</article>
+</section>
 <section id="story"><h3>Story</h3>
 <article id="neverending">
 <h4>The Neverending</h4>
@@ -681,6 +696,8 @@
 <li id="line-shoosting--shoosting-cards"><span class="k">Offshoot</span> <b>Shoosting</b> keeps its cards in <b>Card Studio</b>. Shoosting has a Card Studio, the game’s card library in the browser, at its own address under the build archive.<br><a href="https://dev.advancedstudios.net/shoosting-builds/studio/">Source: Shoosting card studio</a> <a class="show" href="#explore" data-go="line/shoosting--shoosting-cards">Show this line &rarr;</a></li>
 <li id="line-shoosting--shoosting-soundtrack"><span class="k">Offshoot</span> <b>Shoosting</b> keeps its music on <b>Shoosting soundtrack</b>. Shoosting has its own soundtrack page: every track in the game, with the prompt and seed that made it.<br><a href="https://dev.advancedstudios.net/shoosting-builds/soundtrack/">Source: Shoosting soundtrack page</a> <a class="show" href="#explore" data-go="line/shoosting--shoosting-soundtrack">Show this line &rarr;</a></li>
 <li id="line-nobody-fm--nobody-fm-source"><span class="k">Offshoot</span> <b>Nobody FM</b> shows its workings in <b>How Nobody FM works</b>. The whole station is in the open on GitHub: the generator, the site and the request line.<br><a href="https://github.com/tehrandom2/nobody-fm">Source: nobody-fm README</a> <a class="show" href="#explore" data-go="line/nobody-fm--nobody-fm-source">Show this line &rarr;</a></li>
+<li id="line-nobody-fm--music"><span class="k">Offshoot</span> <b>Nobody FM</b> lists its songs on <b>The music page</b>. The music page reads the station&#x27;s catalogue live and plays any song on the radio in one click.<br><a href="music/">Source: music/</a> <a class="show" href="#explore" data-go="line/nobody-fm--music">Show this line &rarr;</a></li>
+<li id="line-music-videos--music"><span class="k">Music</span> <b>Music Video Adventures</b> has its songs matched on <b>The music page</b>. The music page pairs each music video with its song on Nobody FM, by title and project, from the two public data files.<br><a href="music/">Source: music/</a> <a class="show" href="#explore" data-go="line/music-videos--music">Show this line &rarr;</a></li>
 <li id="line-ghostline--downloads"><span class="k">Offshoot</span> <b>Ghostline</b> ships from <b>The downloads shelf</b>. Ghostline builds are free releases on the downloads shelf on GitHub, with checksums.<br><a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/ghostline-9.6">Source: Ghostline 9.6 release on GitHub</a> <a class="show" href="#explore" data-go="line/ghostline--downloads">Show this line &rarr;</a></li>
 <li id="line-sick-drop--downloads"><span class="k">Offshoot</span> <b>Sick Drop</b> ships from <b>The downloads shelf</b>. Sick Drop builds are free releases on the same downloads shelf on GitHub, with checksums.<br><a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/sick-drop-c19-2026-11-03">Source: Sick Drop c19 release on GitHub</a> <a class="show" href="#explore" data-go="line/sick-drop--downloads">Show this line &rarr;</a></li>
 <li id="line-the-drift--downloads"><span class="k">Offshoot</span> <b>The Drift</b> ships from <b>The downloads shelf</b>. The Drift builds are free releases on the same downloads shelf on GitHub, with checksums.<br><a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/the-drift-r7.1-2026-12-14">Source: The Drift r7.1 release on GitHub</a> <a class="show" href="#explore" data-go="line/the-drift--downloads">Show this line &rarr;</a></li>
@@ -704,7 +721,7 @@
   </div>
 </footer>
 
-<script src="js/atlas.js?v=0415d6736f" defer></script>
+<script src="js/atlas.js?v=cec10a2da0" defer></script>
 <script src="/callin/callin.js?v=abc8b56019" defer></script>
 </body>
 </html>
