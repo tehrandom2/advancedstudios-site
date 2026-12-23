@@ -1,5 +1,5 @@
 .hero{background:var(--yellow);color:var(--ink);position:relative;overflow:hidden}
-.poster{position:absolute;inset:0 0 0 43%;background:url(railbreak.jpg) right bottom/cover no-repeat;clip-path:polygon(19% 0,100% 0,100% 100%,0 100%)}
+.poster{position:absolute;inset:0 0 0 43%;background:url(railbreak-scene.jpg) right bottom/cover no-repeat;clip-path:polygon(19% 0,100% 0,100% 100%,0 100%)}
 .hero .wrap{position:relative}
 .intro{width:46%;padding:clamp(52px,5vw,86px) 0;display:flex;flex-direction:column;align-items:flex-start}
 .kicker{display:flex;align-items:center;gap:14px}
@@ -80,3 +80,13 @@ footer{padding:28px 0;font-size:15px}
  .board li em{min-width:62px}
 }
 @media(max-width:360px){.downloads svg{display:none}.pitch{font-size:17px}.board b{font-size:15px}}
+
+.listen{display:flex;align-items:center;gap:14px;margin-top:18px;padding:8px 18px 8px 8px;background:var(--ink);color:var(--yellow);text-decoration:none;max-width:490px;width:92%}
+.listen img{width:56px;height:56px;flex:none}
+.listen b{display:block;font:700 17px/1.25 Arial,sans-serif}
+.listen small{display:block;font:700 12px/1.4 Mono,monospace;letter-spacing:.04em;text-transform:uppercase;color:#f4efe2;margin-top:3px}
+.listen:hover b,.listen:focus-visible b{text-decoration:underline}
+.cover{position:relative;display:block}
+.cover .play{position:absolute;left:16px;bottom:16px;background:var(--yellow);color:var(--ink);font:700 18px/1 Arial,sans-serif;padding:14px 18px}
+.cover:hover .play,.cover:focus-visible .play{background:#fff}
+@media (max-width:600px){.listen{width:100%}.cover .play{font-size:15px;padding:11px 14px}}
