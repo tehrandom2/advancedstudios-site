@@ -103,3 +103,4 @@ footer{padding:28px 0;font-size:15px}
 .sums summary{cursor:pointer}
 .sums p{margin-top:6px}
 .sums code{font:inherit;word-break:break-all}
+.downloads{flex-wrap:wrap}.downloads>*{flex:1 1 42%}
