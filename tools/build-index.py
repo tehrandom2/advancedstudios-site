@@ -28,7 +28,7 @@ def article(nid, aid=None, skip_kids=()):
     return '\n'.join(out)
 groups = [
   ('The Studio &middot; the flagship', None, [('studio', 'studio-index', ())]),
-  ('Games', 'games', [('ghostline', None, ('downloads',)), ('sick-drop', None, ()), ('the-drift', None, ()), ('greytide', None, ()), ('shoosting', None, ())]),
+  ('<a href="/games/">Games</a>', 'games', [('ghostline', None, ('downloads',)), ('sick-drop', None, ()), ('the-drift', None, ()), ('greytide', None, ()), ('shoosting', None, ())]),
   ('Radio', 'radio', [('nobody-fm', None, ('music',))]),
   ('Music', 'music-hub', [('music', None, ())]),
   ('Story', 'story', [('neverending', None, ())]),
@@ -39,6 +39,10 @@ groups = [
 out = ['<div class="idx">']
 for title, gid, arts in groups:
     out.append(f'<section{f" id={chr(34)}{gid}{chr(34)}" if gid else ""}><h3>{title}</h3>')
+    if gid == 'games':
+        out.append('<article id="slinger"><h4>Slinger</h4><p class="tag">PC game · online arena</p>'
+                   '<ul><li><a href="/games/slinger/"><span class="v">Play</span>'
+                   '<span>Get Slinger <small>downloads &amp; live lobbies</small></span></a></li></ul></article>')
     for nid, aid, skip in arts: out.append(article(nid, aid, skip))
     out.append('</section>')
 out.append('</div>')

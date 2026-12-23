@@ -8,7 +8,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const lan = /^(localhost|127\.)/.test(location.hostname);
   const HOST = lan ? '/_showmedia' : 'https://shows.advancedstudios.net';
-  const HLS_JS = '../music-videos/vendor/hls.light.min.js';   // hls.js 1.6.13, vendored with the music videos page
+  const HLS_JS = '/music-videos/vendor/hls.light.min.js';   // hls.js 1.6.13, vendored with the music videos page
   const SPEED = { 1080: 'SP', 720: 'LP', 480: 'EP' };          // tape speeds, by picture height
 
   let show = null, hls = null, started = false, ready = false, pending = 0, wantPlay = false, failed = false, osdT = 0, trkT = 0, dragging = false;

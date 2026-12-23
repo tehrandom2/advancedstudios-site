@@ -359,7 +359,7 @@
           "verb": "Download",
           "label": "Get Ghostline",
           "sub": "downloads & install notes",
-          "href": "ghostline/",
+          "href": "/games/ghostline/",
           "primary": true
         },
         {
@@ -369,14 +369,14 @@
         }
       ],
       "source": {
-        "label": "ghostline/",
-        "url": "ghostline/"
+        "label": "/games/ghostline/",
+        "url": "/games/ghostline/"
       },
       "cites": [
         {
           "claim": "blurb, build 9.6 of 1 Nov 2026, three platforms, FastAF launch files",
           "quote": "You are the signal. Race a tube built from the song itself … Build 9.6, released 1 November 2026 … run FastAF.exe",
-          "url": "ghostline/"
+          "url": "/games/ghostline/"
         }
       ]
     },
@@ -405,7 +405,7 @@
           "verb": "Download",
           "label": "Get Sick Drop",
           "sub": "downloads & install notes",
-          "href": "sick-drop/",
+          "href": "/games/sick-drop/",
           "primary": true
         },
         {
@@ -415,14 +415,14 @@
         }
       ],
       "source": {
-        "label": "sick-drop/",
-        "url": "sick-drop/"
+        "label": "/games/sick-drop/",
+        "url": "/games/sick-drop/"
       },
       "cites": [
         {
           "claim": "blurb, build c19 of 3 Nov 2026, three platforms, ten locally generated songs",
           "quote": "Sick Drop is a snowboarding rhythm game. The mountain is built to the beat … Build c19, released 3 November 2026 … Ten original songs by Advanced Studios, AI-generated locally with ACE-Step 1.5 from text prompts written for the game",
-          "url": "sick-drop/"
+          "url": "/games/sick-drop/"
         }
       ]
     },
@@ -451,7 +451,7 @@
           "verb": "Download",
           "label": "Get The Drift",
           "sub": "download & install notes",
-          "href": "the-drift/",
+          "href": "/games/the-drift/",
           "primary": true
         },
         {
@@ -461,14 +461,14 @@
         }
       ],
       "source": {
-        "label": "the-drift/",
-        "url": "the-drift/"
+        "label": "/games/the-drift/",
+        "url": "/games/the-drift/"
       },
       "cites": [
         {
           "claim": "blurb, build r7.1 of 14 Dec 2026, Windows and Linux now with macOS coming, the Drift on the horizon, no music yet",
           "quote": "Deep snow, a shovel, and a town that needs digging out … Build r7.1, released 14 December 2026. Windows and Linux today; the Mac zip joins the same release when it’s ready … out past the last street stands the Drift: a wall of snow on the horizon, a few streets off … sound effects, no music yet",
-          "url": "the-drift/"
+          "url": "/games/the-drift/"
         }
       ]
     },
@@ -526,10 +526,10 @@
       "short": "Wet Pockets",
       "tag": "Public-access TV · Episode 1",
       "accent": "#ffd84a",
-      "art": "wet-pockets/channel55_ident_1440x1080.png",
+      "art": "/games/wet-pockets/channel55_ident_1440x1080.png",
       "artW": 1440,
       "artH": 1080,
-      "wedge": "wet-pockets/channel55_ident_1440x1080.png",
+      "wedge": "/games/wet-pockets/channel55_ident_1440x1080.png",
       "blurb": "The late-night call-in show on CHANNEL 55 COMMUNITY ACCESS. Episode 1. Taped, so please don't shout at it.",
       "facts": [
         "Episode 1",
@@ -542,19 +542,19 @@
           "verb": "Watch",
           "label": "Watch Wet Pockets",
           "sub": "Episode 1 on CHANNEL 55",
-          "href": "wet-pockets/",
+          "href": "/games/wet-pockets/",
           "primary": true
         }
       ],
       "source": {
-        "label": "wet-pockets/",
-        "url": "wet-pockets/"
+        "label": "/games/wet-pockets/",
+        "url": "/games/wet-pockets/"
       },
       "cites": [
         {
           "claim": "blurb",
           "quote": "Wet Pockets The late-night call-in show. Episode 1. Taped, so please don't shout at it.",
-          "url": "wet-pockets/"
+          "url": "/games/wet-pockets/"
         }
       ]
     },
@@ -755,13 +755,13 @@
           "verb": "Download",
           "label": "Get Ghostline",
           "sub": "the game it became",
-          "href": "ghostline/",
+          "href": "/games/ghostline/",
           "primary": true
         }
       ],
       "source": {
-        "label": "ghostline/ (First launch)",
-        "url": "ghostline/"
+        "label": "/games/ghostline/ (First launch)",
+        "url": "/games/ghostline/"
       }
     },
     {
@@ -965,8 +965,8 @@
       "label": "renamed to",
       "statement": "One game, two names. Fast AF became Ghostline; the 9.6 builds still start from FastAF.exe and FastAF.sh.",
       "source": {
-        "label": "ghostline/ (First launch)",
-        "url": "ghostline/"
+        "label": "/games/ghostline/ (First launch)",
+        "url": "/games/ghostline/"
       }
     },
     {
@@ -1005,8 +1005,8 @@
       "label": "is credited for the music of",
       "statement": "Ghostline’s credits name its music’s maker as musiquenonstop, the machine behind Nobody FM. Careful: the radio album called Transmissions on a Ghostline is its own record, not the game’s score, and Ghostline has no public soundtrack page.",
       "source": {
-        "label": "ghostline/ (Credits)",
-        "url": "ghostline/"
+        "label": "/games/ghostline/ (Credits)",
+        "url": "/games/ghostline/"
       }
     },
     {
@@ -1185,8 +1185,8 @@
       "label": "shows the crew behind",
       "statement": "The Studio is a live window into the AI crew behind Advanced Studios; Wet Pockets says it is made by Advanced Studios.",
       "source": {
-        "label": "wet-pockets/ (footer)",
-        "url": "wet-pockets/"
+        "label": "/games/wet-pockets/ (footer)",
+        "url": "/games/wet-pockets/"
       }
     },
     {
@@ -1197,8 +1197,8 @@
       "label": "has its musical guest on",
       "statement": "Wet Pockets’ musical guest, The Damp Archive, plays “Your Call Is Important”; the song’s video is on the Studio channel.",
       "source": {
-        "label": "wet-pockets/show.json (musical guest)",
-        "url": "wet-pockets/show.json"
+        "label": "/games/wet-pockets/show.json (musical guest)",
+        "url": "/games/wet-pockets/show.json"
       }
     },
     {
