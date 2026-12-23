@@ -90,3 +90,9 @@ footer{padding:28px 0;font-size:15px}
 .cover .play{position:absolute;left:16px;bottom:16px;background:var(--yellow);color:var(--ink);font:700 18px/1 Arial,sans-serif;padding:14px 18px}
 .cover:hover .play,.cover:focus-visible .play{background:#fff}
 @media (max-width:600px){.listen{width:100%}.cover .play{font-size:15px;padding:11px 14px}}
+.downloads .linux{text-decoration:none}
+.downloads .linux:hover{background:var(--ink);border-color:var(--ink)}
+.downloads .linux:focus-visible{outline-color:var(--ink)}
+.checksum{display:flex;gap:12px;margin-top:10px;font:700 13px/1.35 Mono,monospace}
+.checksum code{width:32ch;word-break:break-all;font:inherit}
+@media (max-width:600px){.checksum{font-size:12px;gap:6px}}
