@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Slinger · Advanced Studios</title>
-<meta name="description" content="Swing through the waterfront, pick a weapon and knock the other team out of the sky. Get Slinger and find a lobby for your friends.">
+<meta name="description" content="Swing through the city, hook the other riders, reel them in and slash. Get Slinger and find a lobby for your friends.">
 <link rel="canonical" href="https://advancedstudios.net/games/slinger/">
 <meta property="og:image" content="https://advancedstudios.net/games/slinger/railbreak.jpg">
 <meta name="theme-color" content="#0a0b10">
@@ -25,19 +25,22 @@
     <div class="intro">
       <p class="label kicker">Online arena <span>/</span> Up to 6 riders</p>
       <h1 id="title"><img src="railbreak.jpg" alt="Slinger" width="1200" height="1200" fetchpriority="high"></h1>
-      <p class="pitch">Swing between rooftops.<br>Upgrade your Switchpin.<br>Knock your friends out of the sky.</p>
+      <p class="pitch">Swing between rooftops.<br>Hook the other riders.<br>Knock your friends out of the sky.</p>
       <div class="downloads">
-        <a class="linux" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/slinger-linux-35772c3c/slinger-linux-x86_64-35772c3c.tar.zst">
+        <a class="linux" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/slinger-native-df21104/slinger-native-linux-x86_64.tar.zst">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13M6 9l6 6 6-6M3 15v6h18v-6"/></svg>
-          <span>Download Linux<small>x86_64 · 1.13 GB</small></span>
+          <span>Download Linux<small>x86_64 · 97 MB</small></span>
         </a>
-        <button disabled>
+        <a class="linux" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/slinger-native-df21104/slinger-native-windows-x86_64.zip">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4l9-1v8H1zm11-1.4L23 1v10H12zM1 13h9v8l-9-1zm11 0h11v10l-11-1.6z"/></svg>
-          <span>Windows 64-bit<small>Coming</small></span>
-        </button>
+          <span>Download Windows<small>64-bit · 97 MB</small></span>
+        </a>
       </div>
-      <p class="launch">Unsigned Linux build. Extract the archive and run <code>./Slinger.sh</code>.</p>
-      <p class="checksum">SHA-256 <code>e967848f205d0f0113b4773db263dcc5a4b88debe2e751a98010af3422677d25</code></p>
+      <p class="launch">Extract it, open the folder and run <code>./slinger</code> on Linux or <code>slinger.exe</code> on Windows. The builds are unsigned, so Windows may warn you first. The Windows version hasn't been tried on a real Windows PC yet. A Mac version is being built.</p>
+      <details class="sums"><summary>SHA-256 checksums</summary>
+        <p>Linux <code>309449e21fb56199ac40086fe24eefd518d07e3668fc964b92ca09ec2f393346</code></p>
+        <p>Windows <code>6f14aa66479eb7c67069c000452ccae273a9d75065ab1212dc82f2b683ffc3de</code></p>
+      </details>
       <a class="listen" href="https://radio.advancedstudios.net/site/?play=slinger-cold-rivet" target="_blank" rel="noopener">
         <img src="cold-rivet.jpg" alt="" width="64" height="64">
         <span><b>&#9654; Listen to the soundtrack now</b><small>Slinger &middot; 19 tracks &middot; free on Nobody FM</small></span>
@@ -47,8 +50,8 @@
 </section>
 
 <section class="film wrap" aria-labelledby="film-title">
-  <h2 id="film-title">Next build</h2>
-  <p>Hook the other rider, reel them in, block, parry and slash. This is the version we're building now. The download above is an earlier one.</p>
+  <h2 id="film-title">Gameplay</h2>
+  <p>Hook the other rider, reel them in, block, parry and slash. Go fast enough and one hit is a knockout.</p>
   <video controls playsinline preload="metadata" poster="gameplay.jpg" width="1280" height="720" aria-label="26 seconds of Slinger gameplay against a bot"><source src="gameplay.mp4" type="video/mp4"></video>
 </section>
 
@@ -56,40 +59,41 @@
   <div class="guide">
     <h2 id="rooms-title">Lobbies</h2>
     <p>Choose <strong>Go Online</strong> in the main menu, then pick the same lobby as your friends.</p>
-    <p>Each free-for-all has six rider slots and two spectator seats. The first player in hosts. If the host leaves, pick a lobby again.</p>
+    <p>Each room has six seats, and bots fill the empty ones. The first player in hosts. If the host leaves, pick a lobby again. Everyone needs this new build.</p>
   </div>
   <div class="board">
     <div class="board-head"><span class="label">Room status</span><span id="fresh" role="status">Checking…</span></div>
     <ul id="rooms">
-      <li data-room="e1"><b>Rivet Rain</b><span>US East</span><span>— / 8</span><em>Unknown</em></li>
-      <li data-room="e2"><b>Kite Foundry</b><span>US East</span><span>— / 8</span><em>Unknown</em></li>
-      <li data-room="e3"><b>Switchyard Moon</b><span>US East</span><span>— / 8</span><em>Unknown</em></li>
-      <li data-room="w1"><b>Copper Undertow</b><span>US West</span><span>— / 8</span><em>Unknown</em></li>
+      <li data-room="e1"><b>Rivet Rain</b><span>US East</span><span>— / 6</span><em>Unknown</em></li>
+      <li data-room="e2"><b>Kite Foundry</b><span>US East</span><span>— / 6</span><em>Unknown</em></li>
+      <li data-room="e3"><b>Switchyard Moon</b><span>US East</span><span>— / 6</span><em>Unknown</em></li>
+      <li data-room="w1"><b>Copper Undertow</b><span>US West</span><span>— / 6</span><em>Unknown</em></li>
     </ul>
     <noscript>Enable JavaScript for live counts or check Go Online in the game.</noscript>
   </div>
-  <!-- Enable when the direct-play build ships.
-  <p class="privacy"><strong>Direct connection</strong> is on by default and shares your IP with the other player. Turn it off in Settings for relay-only play.</p>
-  -->
+  <p class="privacy"><strong>Direct connection</strong> is on by default and shares your IP address with the other players in the room. Turn it off under Settings, Online to play through our server only.</p>
 </section>
 
 <section class="manual" aria-labelledby="controls">
   <div class="wrap">
     <div class="keys">
       <h2 id="controls">Controls</h2>
-      <p>Rebind movement, swing, jump and fire in Settings.</p>
+      <p>Everything can be rebound in Settings. Gamepads work too.</p>
       <dl>
         <div><dt>Move / aim</dt><dd>W A S D / Mouse</dd></div>
         <div><dt>Swing line</dt><dd>Hold right mouse</dd></div>
+        <div><dt>Hook a rider</dt><dd>Right mouse on them</dd></div>
         <div><dt>Jump / zip</dt><dd>Space</dd></div>
-        <div><dt>Fire Switchpin</dt><dd>Left mouse</dd></div>
-        <div><dt>Pick a card to respawn</dt><dd>1, 2, 3 or click</dd></div>
-        <div><dt>Browse / confirm card</dt><dd>← → / Enter</dd></div>
-        <div><dt>Next rider while spectating</dt><dd>Space / Wheel down</dd></div>
+        <div><dt>Slash, block, parry</dt><dd>E</dd></div>
+        <div><dt>Fire</dt><dd>Left mouse</dd></div>
+        <div><dt>Change gun</dt><dd>1, 2, 3 or wheel</dd></div>
+        <div><dt>Sticky bomb in practice</dt><dd>Left Shift or 4</dd></div>
+        <div><dt>Restart practice</dt><dd>R</dd></div>
         <div><dt>Open menu</dt><dd>Esc</dd></div>
       </dl>
       <h3>System requirements</h3>
-      <p>64-bit Linux on x86_64, a Vulkan GPU with Shader Model 6 support, and an internet connection for online play.</p>
+      <p>A 64-bit x86 PC, a graphics card with a Vulkan driver and about 100 MB of disk. Linux needs glibc 2.35 or newer, for example Ubuntu 22.04. You only need the internet for online play.</p>
+      <p>On Windows, tapping Shift five times opens the Sticky Keys question. Turn that shortcut off in the accessibility settings, or throw with 4.</p>
     </div>
     <figure>
       <a class="cover" href="https://radio.advancedstudios.net/site/?play=slinger-cold-rivet" target="_blank" rel="noopener" aria-label="Play the Slinger soundtrack on Nobody FM">

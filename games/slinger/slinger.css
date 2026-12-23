@@ -99,3 +99,7 @@ footer{padding:28px 0;font-size:15px}
 .film{padding:clamp(48px,5.5vw,86px) 0 0}
 .film p{max-width:62ch;margin:16px 0 24px;color:var(--grey)}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.sums{margin-top:10px;font:700 13px/1.35 Mono,monospace}
+.sums summary{cursor:pointer}
+.sums p{margin-top:6px}
+.sums code{font:inherit;word-break:break-all}
