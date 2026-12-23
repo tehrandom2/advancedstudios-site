@@ -1,6 +1,6 @@
 # Wet Pockets, on CHANNEL 55 COMMUNITY ACCESS
 
-The page at https://advancedstudios.net/wet-pockets/: one show, one tape, a programme schedule whose lines move the tape.
+The page at https://advancedstudios.net/games/wet-pockets/: one show, one tape, a programme schedule whose lines move the tape.
 
 - `show.json` is the one data file: the media folder's name, the length, the picture shape, and the segments (title, start in seconds, listing line). The page reads nothing else. A segment with `"start": null` is not on this cut and is a plain link instead.
 - `app.js` plays HLS: hls.js (the copy in `music-videos/vendor`) where MediaSource exists, the phone's own HLS where it does not (iPhone).
@@ -10,10 +10,10 @@ The page at https://advancedstudios.net/wet-pockets/: one show, one tape, a prog
 ## A new cut
 
 1. In `show.json`: a new `media` name (a name is never reused), `duration`, `poster_at`, the segment starts, and `"standin": false`.
-2. `wet-pockets/tools/wp-publish encode <file>` (one ffmpeg, under nice; it refuses if the length in `show.json` does not match the file or the picture is not the declared shape).
-3. `wet-pockets/tools/wp-publish preview` and look at http://127.0.0.1:8840/wet-pockets/.
-4. `wet-pockets/tools/wp-publish deploy`, then merge the page. A stand-in is refused.
+2. `games/wet-pockets/tools/wp-publish encode <file>` (one ffmpeg, under nice; it refuses if the length in `show.json` does not match the file or the picture is not the declared shape).
+3. `games/wet-pockets/tools/wp-publish preview` and look at http://127.0.0.1:8840/games/wet-pockets/.
+4. `games/wet-pockets/tools/wp-publish deploy`, then merge the page. A stand-in is refused.
 
-`PW=<folder with playwright-core> node wet-pockets/tools/check-standby.mjs <page url>` checks that the set stands by when `app.js` or `show.json` does not arrive.
+`PW=<folder with playwright-core> node games/wet-pockets/tools/check-standby.mjs <page url>` checks that the set stands by when `app.js` or `show.json` does not arrive.
 
 The deploy takes its Cloudflare token through `op run` from `~/Services/shows-media/deploy.env`. That file is local; no vault path belongs in this repo.

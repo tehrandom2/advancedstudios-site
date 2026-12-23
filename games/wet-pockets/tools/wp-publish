@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """wp-publish: encode, stage, check and (only when told) deploy the Wet Pockets episode.
 
-The one data file is wet-pockets/show.json in this repo: the media folder name, the length, the segment
+The one data file is games/wet-pockets/show.json in this repo: the media folder name, the length, the segment
 times. The source file is an argument, so no local path is ever in the repo. The video itself is never
 in git. Media lives in $SHOWS_MEDIA (~/Services/shows-media):
   encodes/wet-pockets/<media>/   made by this script, not deployed
@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PAGE = HERE.parent                      # wet-pockets/
-SITE = PAGE.parent                      # repo root
+SITE = PAGE.parent.parent                      # repo root
 DATA = PAGE / "show.json"
 MEDIA = Path(os.environ.get("SHOWS_MEDIA", Path.home() / "Services/shows-media"))
 ENC, PUB, RET, LOGS = (MEDIA / n for n in ("encodes", "public", "retired", "logs"))
@@ -240,7 +240,7 @@ def preview(port):
         def log_message(self, fmt, *a):
             sys.stderr.write(time.strftime("%H:%M:%S ") + fmt % a + "\n")
 
-    say(f"loopback preview: http://127.0.0.1:{port}/wet-pockets/")
+    say(f"loopback preview: http://127.0.0.1:{port}/games/wet-pockets/")
     http.server.ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
 
 

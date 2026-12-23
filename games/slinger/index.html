@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slinger · Advanced Studios</title>
+<meta name="description" content="Swing through the waterfront, pick a weapon and knock the other team out of the sky. Get Slinger and find a lobby for your friends.">
+<link rel="canonical" href="https://advancedstudios.net/games/slinger/">
+<meta property="og:image" content="https://advancedstudios.net/games/slinger/railbreak.jpg">
+<meta name="theme-color" content="#0a0b10">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="slinger.css">
+<script src="lobbies.js" defer></script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/">advanced studios</a>
+<nav aria-label="Main"><a href="/games/" aria-current="location">Games</a><a href="/music/">Music</a><a href="/music-videos/">Videos</a></nav>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <div class="poster" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro">
+      <p class="label kicker">Online arena <span>/</span> Up to 6 riders</p>
+      <h1 id="title"><img src="railbreak.jpg" alt="Slinger" width="1200" height="1200" fetchpriority="high"></h1>
+      <p class="pitch">Swing between rooftops.<br>Upgrade your Switchpin.<br>Knock your friends out of the sky.</p>
+      <div class="downloads">
+        <button class="linux" disabled>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13M6 9l6 6 6-6M3 15v6h18v-6"/></svg>
+          <span>Linux x86_64<small>Coming tonight</small></span>
+        </button>
+        <button disabled>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4l9-1v8H1zm11-1.4L23 1v10H12zM1 13h9v8l-9-1zm11 0h11v10l-11-1.6z"/></svg>
+          <span>Windows 64-bit<small>Coming</small></span>
+        </button>
+      </div>
+      <p class="launch">Unsigned Linux build. Extract the archive and run <code>./Slinger.sh</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rooms wrap" aria-labelledby="rooms-title">
+  <div class="guide">
+    <h2 id="rooms-title">Lobbies</h2>
+    <p>Choose <strong>Go Online</strong> in the main menu, then pick the same lobby as your friends.</p>
+    <p>Each free-for-all has six rider slots and two spectator seats. The first player in hosts. If the host leaves, pick a lobby again.</p>
+  </div>
+  <div class="board">
+    <div class="board-head"><span class="label">Room status</span><span id="fresh" role="status">Checking…</span></div>
+    <ul id="rooms">
+      <li data-room="e1"><b>Rivet Rain</b><span>US East</span><span>— / 8</span><em>Unknown</em></li>
+      <li data-room="e2"><b>Kite Foundry</b><span>US East</span><span>— / 8</span><em>Unknown</em></li>
+      <li data-room="e3"><b>Switchyard Moon</b><span>US East</span><span>— / 8</span><em>Unknown</em></li>
+      <li data-room="w1"><b>Copper Undertow</b><span>US West</span><span>— / 8</span><em>Unknown</em></li>
+    </ul>
+    <noscript>Enable JavaScript for live counts or check Go Online in the game.</noscript>
+  </div>
+  <!-- Enable when the direct-play build ships.
+  <p class="privacy"><strong>Direct connection</strong> is on by default and shares your IP with the other player. Turn it off in Settings for relay-only play.</p>
+  -->
+</section>
+
+<section class="manual" aria-labelledby="controls">
+  <div class="wrap">
+    <div class="keys">
+      <h2 id="controls">Controls</h2>
+      <p>Rebind movement, swing, jump and fire in Settings.</p>
+      <dl>
+        <div><dt>Move / aim</dt><dd>W A S D / Mouse</dd></div>
+        <div><dt>Swing line</dt><dd>Hold right mouse</dd></div>
+        <div><dt>Jump / zip</dt><dd>Space</dd></div>
+        <div><dt>Fire Switchpin</dt><dd>Left mouse</dd></div>
+        <div><dt>Pick a card to respawn</dt><dd>1, 2, 3 or click</dd></div>
+        <div><dt>Browse / confirm card</dt><dd>← → / Enter</dd></div>
+        <div><dt>Next rider while spectating</dt><dd>Space / Wheel down</dd></div>
+        <div><dt>Open menu</dt><dd>Esc</dd></div>
+      </dl>
+      <h3>System requirements</h3>
+      <p>64-bit Linux on x86_64, a Vulkan GPU with Shader Model 6 support, and an internet connection for online play.</p>
+    </div>
+    <figure>
+      <img src="cold-rivet.jpg" alt="A blue-scarved rider under the elevated tracks in the rain" width="1200" height="1200" loading="lazy">
+      <figcaption class="label">Cold Rivet <span>/</span> Cover art by Kiki</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a href="/games/">← All games</a><a href="/">Advanced Studios</a></footer>
+</body>
+</html>
