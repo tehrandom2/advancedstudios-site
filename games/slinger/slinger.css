@@ -11,6 +11,10 @@ h1 img{width:100%;height:auto;transform:translateY(-2%);filter:grayscale(1) cont
 .downloads{width:92%;display:flex;gap:12px;margin:32px 0 12px;max-width:490px}
 .downloads>*{border:2px solid var(--ink);color:var(--ink);padding:14px 6px;display:flex;align-items:center;justify-content:center;gap:14px;flex:1;text-align:left;background:none;opacity:1;font:700 17px/1.3 Arial,sans-serif}
 .downloads .linux{background:var(--blue);border-color:var(--blue);color:white}
+.downloads .linux:hover{background:var(--ink);border-color:var(--ink)}
+.downloads .linux:focus-visible{outline-color:var(--ink)}
+.checksum{display:flex;gap:12px;margin-top:10px;font:700 13px/1.35 Mono,monospace}
+.checksum code{width:32ch;word-break:break-all;font:inherit}
 .downloads small{display:block;font:700 12px/1.4 Mono,monospace;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
 .launch{max-width:88%;font-size:14px;line-height:1.4}
 .rooms,.manual .wrap{display:grid;grid-template-columns:35% 1fr;gap:28px 8%;padding:clamp(48px,5.5vw,86px) 0}
@@ -43,6 +47,7 @@ figure .label{font-size:12px;color:var(--grey);padding-top:12px}
 figcaption span{flex:1;height:1px;background:#555962;font-size:0}
 footer{padding:28px 0;font-size:15px}
 @media(min-width:1600px){.poster{background-size:cover;background-position:center 85%}}
+@media(min-width:1200px) and (max-width:1370px){.poster{background-size:auto 135%}}
 @media(max-width:1199px){
  .downloads>*{gap:8px;font-size:15px}.downloads svg{width:19px}
  .poster{background-size:auto 132%;background-position:58% bottom}
@@ -75,6 +80,7 @@ footer{padding:28px 0;font-size:15px}
  .manual figure{margin-top:12px}
 }
 @media(max-width:410px){
+ .checksum{font-size:12px;gap:6px}
  .downloads{gap:8px}.downloads>*{font-size:14px}.downloads svg{width:17px}
  .board li{column-gap:10px}.board li em,.board li span{font-size:12px}
  .board li em{min-width:62px}
