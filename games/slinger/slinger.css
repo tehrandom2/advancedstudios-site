@@ -60,7 +60,7 @@ footer{padding:28px 0;font-size:15px}
  .hero{display:flex;flex-direction:column-reverse}
  .intro{padding:35px 0 22px;width:100%}
  .poster{position:static;aspect-ratio:1.36;clip-path:none;background-position:center bottom;background-size:100% auto}
- .pitch{font-size:20px}.launch{max-width:none;font-size:13px}
+ .pitch{font-size:clamp(17px,5vw,20px)}.launch{max-width:none;font-size:13px}
  h1{width:110%;margin:13px 0 13px -5%}
  .downloads{width:100%;flex-direction:row;margin:22px 0 10px}
  .downloads>*{justify-content:center;gap:8px;padding:12px 4px;font-size:15px}

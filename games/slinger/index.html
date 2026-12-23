@@ -23,9 +23,9 @@
   <div class="poster" aria-hidden="true"></div>
   <div class="wrap">
     <div class="intro">
-      <p class="label kicker">Online arena <span>/</span> Up to 3 vs 3</p>
+      <p class="label kicker">Online arena <span>/</span> Up to 6 riders</p>
       <h1 id="title"><img src="railbreak.jpg" alt="Slinger" width="1200" height="1200" fetchpriority="high"></h1>
-      <p class="pitch">Swing between rooftops.<br>Pick a weapon mid-flight.<br>Knock the other team out of the sky.</p>
+      <p class="pitch">Swing between rooftops.<br>Upgrade your Switchpin.<br>Knock your friends out of the sky.</p>
       <div class="downloads">
         <button class="linux" disabled>
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13M6 9l6 6 6-6M3 15v6h18v-6"/></svg>
@@ -36,7 +36,7 @@
           <span>Windows 64-bit<small>Coming</small></span>
         </button>
       </div>
-      <p class="launch">Unsigned Linux build. Extract the archive and run the included launcher.</p>
+      <p class="launch">Unsigned Linux build. Extract the archive and run <code>./Slinger.sh</code>.</p>
     </div>
   </div>
 </section>
@@ -45,7 +45,7 @@
   <div class="guide">
     <h2 id="rooms-title">Lobbies</h2>
     <p>Choose <strong>Go Online</strong> in the main menu, then pick the same lobby as your friends.</p>
-    <p>The first player in hosts. If the host leaves, pick a lobby again.</p>
+    <p>Each free-for-all has six rider slots and two spectator seats. The first player in hosts. If the host leaves, pick a lobby again.</p>
   </div>
   <div class="board">
     <div class="board-head"><span class="label">Room status</span><span id="fresh" role="status">Checking…</span></div>
@@ -57,22 +57,25 @@
     </ul>
     <noscript>Enable JavaScript for live counts or check Go Online in the game.</noscript>
   </div>
+  <!-- Enable when the direct-play build ships.
   <p class="privacy"><strong>Direct connection</strong> is on by default and shares your IP with the other player. Turn it off in Settings for relay-only play.</p>
+  -->
 </section>
 
 <section class="manual" aria-labelledby="controls">
   <div class="wrap">
     <div class="keys">
       <h2 id="controls">Controls</h2>
-      <p>Rebind any key in Settings.</p>
+      <p>Rebind movement, swing, jump and fire in Settings.</p>
       <dl>
         <div><dt>Move / aim</dt><dd>W A S D / Mouse</dd></div>
         <div><dt>Swing line</dt><dd>Hold right mouse</dd></div>
         <div><dt>Jump / zip</dt><dd>Space</dd></div>
-        <div><dt>Fire / detonate</dt><dd>Left mouse / Q</dd></div>
-        <div><dt>Previous / next weapon</dt><dd>Wheel up / down</dd></div>
-        <div><dt>Impulse, Sledge, Scatter, Rocket, Sticky</dt><dd>1 – 5</dd></div>
-        <div><dt>Restart / pause</dt><dd>R / Esc</dd></div>
+        <div><dt>Fire Switchpin</dt><dd>Left mouse</dd></div>
+        <div><dt>Pick a card to respawn</dt><dd>1, 2, 3 or click</dd></div>
+        <div><dt>Browse / confirm card</dt><dd>← → / Enter</dd></div>
+        <div><dt>Next rider while spectating</dt><dd>Space / Wheel down</dd></div>
+        <div><dt>Open menu</dt><dd>Esc</dd></div>
       </dl>
       <h3>System requirements</h3>
       <p>64-bit Linux on x86_64, a Vulkan GPU with Shader Model 6 support, and an internet connection for online play.</p>
