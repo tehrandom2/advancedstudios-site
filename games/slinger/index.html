@@ -27,36 +27,42 @@
       <h1 id="title"><img src="railbreak.jpg" alt="Slinger" width="1200" height="1200" fetchpriority="high"></h1>
       <p class="pitch">Swing between rooftops.<br>Hook the other slingers.<br>Knock your friends out of the sky.</p>
       <div class="downloads">
-        <a class="linux" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/slinger-native-8b2b04b/slinger-native-linux-x86_64.tar.zst">
+        <a class="linux" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/slinger-native-5027614/slinger-native-linux-x86_64.tar.zst">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13M6 9l6 6 6-6M3 15v6h18v-6"/></svg>
-          <span>Download Linux<small>x86_64 · 97 MB</small></span>
+          <span>Download Linux<small>x86_64 · 106 MB</small></span>
         </a>
-        <a class="linux" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/slinger-native-8b2b04b/slinger-native-windows-x86_64.zip">
+        <a class="linux" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/slinger-native-5027614/slinger-native-windows-x86_64.zip">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4l9-1v8H1zm11-1.4L23 1v10H12zM1 13h9v8l-9-1zm11 0h11v10l-11-1.6z"/></svg>
-          <span>Download Windows<small>64-bit · 98 MB</small></span>
+          <span>Download Windows<small>64-bit · 107 MB</small></span>
         </a>
-        <a class="linux" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/slinger-native-8b2b04b/slinger-native-macos-arm64.zip">
+        <a class="linux" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/slinger-native-5027614/slinger-native-macos-arm64-1824.zip">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13M6 9l6 6 6-6M3 15v6h18v-6"/></svg>
-          <span>Download Mac<small>Apple silicon · 98 MB</small></span>
+          <span>Download Mac<small>Apple silicon · 104 MB</small></span>
         </a>
       </div>
       <p class="launch"><b>Windows will tell you not to run it.</b> When &ldquo;Windows protected your PC&rdquo; comes up, click <b>More info</b>, then <b>Run anyway</b>.</p>
-      <p class="launch"><b>New version, December 24.</b> Old and new versions can&rsquo;t share a room, so everyone needs this download.</p>
+      <p class="launch"><b>New version, December 24: ten new stages.</b> Old and new versions can&rsquo;t share a room, so everyone needs this download. It also fixes a crash that could close the game, or the whole room, when somebody aimed at a player beside an edge.</p>
       <details class="sums"><summary>How to start it</summary>
         <p>Linux, in a terminal in your download folder:<br><code>tar -xf slinger-native-linux-x86_64.tar.zst</code><br><code>cd slinger-native</code><br><code>./slinger</code></p>
         <p>If tar can't open the file, install zstd first.</p>
         <p>Windows: right-click the zip, choose Extract All, open the new folder and run <code>slinger.exe</code>. Don't start it from inside the zip.</p>
+        <figure class="first"><img src="first-win-1.jpg" alt="The blue Windows box, with More info marked" loading="lazy"><img src="first-win-2.jpg" alt="The same box after More info, with Run anyway marked" loading="lazy"><figcaption>Drawing. On your computer it may look slightly different.</figcaption></figure>
+        <p>No Run anyway button? Then your Windows only allows signed programs (Smart App Control). Leave that on and play on another computer.</p>
+        <p>Linux on an ARM computer: <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/slinger-native-5027614/slinger-native-linux-aarch64.tar.zst">download the ARM version</a> (104 MB). We haven't tried it on a real ARM computer, so tell us if it doesn't start.</p>
       </details>
       <details class="sums"><summary>First start on a Mac</summary>
         <p>1. Double-click the zip, open the Slinger folder and drag the Slinger app into Applications.</p>
         <p>2. Double-click Slinger. macOS says it couldn't check it. Click Done, not Move to Trash.</p>
         <p>3. Within an hour, open System Settings, Privacy &amp; Security, scroll to Security and click Open Anyway next to Slinger.</p>
         <p>4. Enter your password if asked, then click Open.</p>
+        <figure class="first"><img src="first-mac-1.jpg" alt="The first Mac warning, with Done marked" loading="lazy"><img src="first-mac-2.jpg" alt="Privacy and Security, with Open Anyway marked" loading="lazy"><figcaption>Drawing. On your computer it may look slightly different.</figcaption></figure>
       </details>
       <details class="sums"><summary>SHA-256 checksums</summary>
-        <p>Linux <code>754bbd3a2128407ac8b20f281b6663562a06be772159d7c6f629e26142464038</code></p>
-        <p>Windows <code>7aded0eb89b5d7e01e6de8f0473ff5eaf9e16a7345052ae22a47f3b404ebc38c</code></p>
-        <p>Mac <code>c692a157844498b6ef6d7a936174ca56ad455078d82fd32319539731ed027274</code></p>
+        <p>Linux <code>d4ac6ca3df2de6343e0981c209c76fecdd8c787c26ac69ede3b7fabfd81b3089</code></p>
+        <p>Windows <code>6b7139bb20eb78553601b54887f30cf2b6631f4752931e224990e5c6cf6df1e0</code></p>
+        <p>Mac <code>fb56f581df894cb33e6dd4041802948a7fc7b177a88354f1f609d8efd2beb9f0</code></p>
+        <p>Linux on ARM <code>481aaeda5d4171af99febd5650cc7632d840b3b3c49b009b098f1e736c213008</code></p>
+        <p>Windows and Linux are version 1825, the Mac is 1824. They play together.</p>
       </details>
       <a class="listen" href="https://radio.advancedstudios.net/site/?play=slinger-cold-rivet" target="_blank" rel="noopener">
         <img src="cold-rivet.jpg" alt="" width="64" height="64">
@@ -64,6 +70,22 @@
       </a>
     </div>
   </div>
+</section>
+
+<section class="film news wrap" aria-labelledby="news-title">
+  <h2 id="news-title">New in this version</h2>
+  <ul>
+    <li><b>Ten new stages to play with friends:</b> Red Canyon, Ink, Storm Rig, Last Night of the Fair, Toy Store, Zeppelins, Icebreaker, Giant Forest, The Foundry and Orbit. Circuit and District are still there.</li>
+    <li><b>Change the stage from the room.</b> Whoever hosts picks the next one and everybody stays together.</li>
+    <li><b>Come in late.</b> A friend can join while a match is running.</li>
+    <li><b>Calmer online.</b> Your own slash no longer throws you about, and being pulled by a hook is a little calmer.</li>
+    <li><b>It updates itself on Windows and Linux.</b> When a new version is out, the title page shows Update Ready. Nothing downloads until you press it, and your old version is kept. On a Mac, get new versions here.</li>
+  </ul>
+  <details class="sums"><summary>What we know isn&rsquo;t right yet</summary>
+    <p>The Mac version can still send a few leftover bytes of its memory to the others in the room. The next update stops that; the other versions already have.</p>
+    <p>We tested online play on the Mac only without its picture. Tell us if something looks wrong.</p>
+    <p>On a slow connection, a hook and a slash pressed at the very same moment can still move you.</p>
+  </details>
 </section>
 
 <section class="film wrap" aria-labelledby="film-title">
@@ -110,7 +132,7 @@
       </dl>
       <h3>System requirements</h3>
       <p>On a Mac: Apple silicon (M1 or later) and macOS 11 or later. We only tested it on macOS 27.</p>
-      <p>On Linux and Windows: a 64-bit x86 PC, a graphics card with a Vulkan driver and about 100 MB of disk. Linux needs glibc 2.35 or newer, for example Ubuntu 22.04. You only need the internet for online play.</p>
+      <p>On Linux and Windows: a 64-bit x86 PC, a graphics card with a Vulkan driver and about 120 MB of disk. Linux needs glibc 2.35 or newer, for example Ubuntu 22.04. You only need the internet for online play.</p>
       <p>On Windows, tapping Shift five times opens the Sticky Keys question. Turn that shortcut off in the accessibility settings, or throw with 4.</p>
     </div>
     <figure>

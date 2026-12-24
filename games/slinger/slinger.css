@@ -104,3 +104,9 @@ footer{padding:28px 0;font-size:15px}
 .sums p{margin-top:6px}
 .sums code{font:inherit;word-break:break-all}
 .downloads{flex-wrap:wrap}.downloads>*{flex:1 1 42%}
+
+.first{margin:14px 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.first img{width:100%;height:auto;display:block;border-radius:6px}
+.first figcaption{grid-column:1/-1;font-size:.85em;opacity:.75}
+.news ul{margin:16px 0 18px;padding-left:1.1em;max-width:62ch}
+.news li{margin:0 0 10px;line-height:1.5}
