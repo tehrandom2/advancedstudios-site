@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* EVERYTHING THAT IS STILL TO COME GOES HERE, nothing else on the page needs an edit.
+   Files can sit next to this page ("film.mp4") or be full addresses.
+   An empty download address shows that button as "coming"; fill it in and the button works. */
+const CLAW = {
+  linux:   { url: "", note: "" },          // note: small print on the button, e.g. "x86_64 · 210 MB"
+  windows: { url: "", note: "" },          // THE WINDOWS SWITCH: empty = coming, address = on
+  film:    "",                             // mp4, 16:9, plays silent and looped
+  poster:  "",                             // still of the film; all that people with reduced motion get
+  stills:  [                               // three, 16:9; alt says what is in the picture
+    { src: "", alt: "" },
+    { src: "", alt: "" },
+    { src: "", alt: "" }
+  ]
+};
+</script>
+<!-- Link previews can't read the block above. When the poster exists, put its full address here:
+<meta property="og:image" content="https://advancedstudios.net/games/claw/POSTER.jpg"> -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claw Your Heart Out · Advanced Studios</title>
+<meta name="description" content="A crane machine simulator that looks like a camera pointed at a real machine. Early version.">
+<link rel="canonical" href="https://advancedstudios.net/games/claw/">
+<meta name="theme-color" content="#0a0b10">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="claw.css">
+<script src="claw.js" defer></script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/">advanced studios</a>
+<nav aria-label="Main"><a href="/games/" aria-current="location">Games</a><a href="/music/">Music</a><a href="/music-videos/">Videos</a></nav>
+</div></header>
+<main>
+<section class="machine" aria-labelledby="title">
+  <div class="window">
+    <i class="tube pink" aria-hidden="true"></i>
+    <div class="glass" id="glass"></div>
+    <i class="tube white" aria-hidden="true"></i>
+    <h1 id="title">Claw Your Heart Out</h1>
+  </div>
+  <div class="deck">
+    <p class="pitch">A crane machine simulator that looks like a camera pointed at a real machine, with soft toys that really give and a claw that behaves like a real one.</p>
+    <div class="get">
+      <div class="buttons" id="downloads"></div>
+      <p>Early version. <a href="#needs">Check your graphics card first.</a></p>
+      <noscript><p>Turn on JavaScript to see the downloads.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="stills" id="stills" aria-label="Pictures from the game"></section>
+
+<section class="lower">
+  <div class="controls">
+    <h2>Controls</h2>
+    <table>
+      <thead><tr><td></td><th scope="col">Keyboard</th><th scope="col">Gamepad</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Put a coin in</th><td><kbd>C</kbd></td><td><kbd>Select</kbd></td></tr>
+        <tr><th scope="row">Move the claw</th><td><kbd>Arrows</kbd> or <kbd>W A S D</kbd></td><td><kbd>Left stick</kbd> or <kbd>D-pad</kbd></td></tr>
+        <tr><th scope="row">Drop</th><td><kbd>Space</kbd></td><td><kbd>A</kbd></td></tr>
+        <tr><th scope="row">Shove the machine</th><td><kbd>T</kbd></td><td><kbd>X</kbd></td></tr>
+        <tr><th scope="row">Pause</th><td><kbd>Esc</kbd></td><td><kbd>Start</kbd></td></tr>
+        <tr><th scope="row">Service door</th><td><kbd>F2</kbd></td><td></td></tr>
+      </tbody>
+    </table>
+    <p>Behind the service door are the settings the operator of a real machine has.</p>
+  </div>
+  <div class="needs" id="needs">
+    <h2>What it needs</h2>
+    <dl>
+      <div><dt>Graphics card</dt><dd>One with hardware ray tracing: NVIDIA RTX 20, AMD RX 6000, Intel Arc, or newer.</dd></div>
+      <div><dt>Processor</dt><dd>One with AVX2, about 2013 or newer.</dd></div>
+      <div><dt>Tested on</dt><dd>One graphics card only, an RTX 4080 SUPER. We don&rsquo;t know yet how it runs on others.</dd></div>
+      <div><dt>System</dt><dd id="system">Linux or Windows, 64-bit.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<a class="closer" href="https://radio.advancedstudios.net/site/?play=closer-through-the-wall" target="_blank" rel="noopener">
+  <img src="closer.webp" alt="" width="400" height="400" loading="lazy">
+  <span><small>Music in the game</small><b>Closer</b><small>nobody fm</small><em>Play the album on the&nbsp;station&nbsp;↗</em></span>
+</a>
+</main>
+<footer class="wrap"><a href="/games/">← All games</a><a href="/">Advanced Studios</a></footer>
+</body>
+</html>
