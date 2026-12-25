@@ -8,7 +8,7 @@
    An empty download address shows that button as "coming"; fill it in and the button works. */
 const CLAW = {
   linux:   { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-55a6681/claw-linux-x86_64.tar.zst", note: "50 MB · updates itself" },          // note: small print on the button, e.g. "x86_64 · 210 MB"
-  windows: { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-55a6681/claw-windows-x86_64.zip", note: "50 MB · updates itself" },          // THE WINDOWS SWITCH: empty = coming, address = on
+  windows: { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-55a6681/claw-windows-x86_64.zip", note: "50 MB" },          // THE WINDOWS SWITCH: empty = coming, address = on
   film:    "film.mp4",                             // mp4, 16:9, plays silent and looped
   poster:  "poster.jpg",                             // still of the film; all that people with reduced motion get
   stills:  [                               // three, 16:9; alt says what is in the picture
@@ -59,7 +59,8 @@ const CLAW = {
 <section class="news" aria-labelledby="new">
   <h2 id="new">New: Little Dudes</h2>
   <p>A second machine, a round glass bell full of small furry dudes. Most of them are asleep. Eight are awake, they look at the claw and hold on when it comes for them. Press Play and choose Little Dudes. It is harder than the normal machine.</p>
-  <p><b>What we know isn&rsquo;t right yet:</b> the dudes that are awake sparkle a little around the edges, and the claw doesn&rsquo;t reach the very back. We&rsquo;re working on both. Three kinds of dude are in, three more are coming. The first time you choose the machine it can take about ten seconds.</p>
+  <p><b>What we know isn&rsquo;t right yet:</b> the dudes that are awake sparkle a little around the edges, and the claw doesn&rsquo;t reach the very back. We&rsquo;re working on both. Three kinds of dude are in, three more are coming. The first time you choose the machine it can take about ten seconds. It needs about 2.2 GB of free memory on the graphics card, otherwise the game closes.</p>
+  <p><b>On Windows:</b> if the update button says the download server could not be trusted, that is our bug. Download the new version here instead, your settings stay. A fix is on its way.</p>
 </section>
 
 <section class="lower">
