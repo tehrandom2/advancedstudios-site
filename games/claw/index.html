@@ -7,7 +7,7 @@
    Files can sit next to this page ("film.mp4") or be full addresses.
    An empty download address shows that button as "coming"; fill it in and the button works. */
 const CLAW = {
-  linux:   { url: "", note: "" },          // note: small print on the button, e.g. "x86_64 · 210 MB"
+  linux:   { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-beta1/claw-linux-x86_64.tar.zst", note: "44 MB · NVIDIA RTX" },          // note: small print on the button, e.g. "x86_64 · 210 MB"
   windows: { url: "", note: "" },          // THE WINDOWS SWITCH: empty = coming, address = on
   film:    "film.mp4",                             // mp4, 16:9, plays silent and looped
   poster:  "poster.jpg",                             // still of the film; all that people with reduced motion get
@@ -48,7 +48,7 @@ const CLAW = {
     <p class="pitch">A crane machine simulator that looks like a camera pointed at a real machine, with soft toys that really give and a claw that behaves like a real one.</p>
     <div class="get">
       <div class="buttons" id="downloads"></div>
-      <p><a href="#needs">Check your graphics card first.</a></p>
+      <p>On Linux: unpack, then run <kbd>./claw</kbd> in a terminal. The first start takes about ten seconds. <a href="#needs">Check your graphics card first.</a></p>
       <noscript><p>Turn on JavaScript to see the downloads.</p></noscript>
     </div>
   </div>
@@ -67,7 +67,7 @@ const CLAW = {
         <tr><th scope="row">Drop</th><td><kbd>Space</kbd></td><td><kbd>A</kbd></td></tr>
         <tr><th scope="row">Shove the machine</th><td><kbd>T</kbd></td><td><kbd>X</kbd></td></tr>
         <tr><th scope="row">Pause</th><td><kbd>Esc</kbd></td><td><kbd>Start</kbd></td></tr>
-        <tr><th scope="row">Service door</th><td><kbd>F2</kbd></td><td></td></tr>
+        <tr><th scope="row">Service door</th><td>Hold <kbd>F2</kbd> three seconds</td><td></td></tr>
       </tbody>
     </table>
     <p>Behind the service door are the settings the operator of a real machine has.</p>
