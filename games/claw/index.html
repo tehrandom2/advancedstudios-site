@@ -7,8 +7,8 @@
    Files can sit next to this page ("film.mp4") or be full addresses.
    An empty download address shows that button as "coming"; fill it in and the button works. */
 const CLAW = {
-  linux:   { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-831cc65/claw-linux-x86_64.tar.zst", note: "45 MB · updates itself" },          // note: small print on the button, e.g. "x86_64 · 210 MB"
-  windows: { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-831cc65/claw-windows-x86_64.zip", note: "45 MB · updates itself" },          // THE WINDOWS SWITCH: empty = coming, address = on
+  linux:   { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-b6af97f/claw-linux-x86_64.tar.zst", note: "45 MB · updates itself" },          // note: small print on the button, e.g. "x86_64 · 210 MB"
+  windows: { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-b6af97f/claw-windows-x86_64.zip", note: "45 MB · updates itself" },          // THE WINDOWS SWITCH: empty = coming, address = on
   film:    "film.mp4",                             // mp4, 16:9, plays silent and looped
   poster:  "poster.jpg",                             // still of the film; all that people with reduced motion get
   stills:  [                               // three, 16:9; alt says what is in the picture
@@ -75,9 +75,9 @@ const CLAW = {
   <div class="needs" id="needs">
     <h2>What it needs</h2>
     <dl>
-      <div><dt>Graphics card</dt><dd>NVIDIA RTX 20 series or newer, but choppy on the 20 series. AMD cards with ray tracing: untested, may not start or look wrong, tell us. Intel graphics built into a laptop: starts, but far too slow to play, about 3 pictures a second. Intel cards: untested.</dd></div>
+      <div><dt>Graphics card</dt><dd>NVIDIA RTX 20 series or newer. On smaller cards the game chooses a lighter picture by itself. AMD cards with ray tracing: untested, may not start or look wrong, tell us. Intel graphics built into a laptop: starts, but far too slow to play, about 3 pictures a second, with specks of wrong colour on the toys. Intel cards: untested.</dd></div>
       <div><dt>Processor</dt><dd>One with AVX2, about 2013 or newer.</dd></div>
-      <div><dt>Tested on</dt><dd>Two graphics cards. Smooth on an RTX 4080 SUPER; choppy on an RTX 2070 SUPER, about 21 pictures a second instead of 30. We don&rsquo;t know yet about the cards in between. The Windows version runs on a real Windows laptop too, but slowly on that one.</dd></div>
+      <div><dt>Tested on</dt><dd>Two graphics cards. Smooth on an RTX 4080 SUPER and, with the lighter picture, on an RTX 2070 SUPER. We don&rsquo;t know yet about the cards in between. The Windows version runs on a real Windows laptop too; the version before this one ran slowly there.</dd></div>
       <div><dt>System</dt><dd id="system">Linux or Windows, 64-bit.</dd></div>
     </dl>
   </div>
