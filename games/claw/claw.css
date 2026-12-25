@@ -24,6 +24,9 @@ h1,h2,.closer b{font-family:Caprasimo,Georgia,serif;font-weight:400;text-transfo
 .stop{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;font:15px Arial,sans-serif;color:#fff;background:#120d14c9;border:1px solid #fff6;border-radius:5px;cursor:pointer}
 .stop:hover{background:#120d14}
 
+.beta{position:absolute;z-index:2;right:clamp(-6px,1vw,14px);top:clamp(14px,3vw,38px);transform:rotate(9deg);padding:.28em .6em .34em;background:#ffe14a;color:#1c1412;
+  font:italic 400 clamp(1.15rem,3.1vw,2.5rem)/1 Caprasimo,Georgia,serif;border-radius:4px;box-shadow:0 0 0 3px #1c1412,0 8px 18px #000a}
+
 /* the shelf with the buttons */
 .deck{display:grid;grid-template-columns:1.1fr 1fr;gap:20px clamp(24px,4vw,56px);align-items:center;padding:clamp(20px,2.6vw,32px) clamp(18px,4vw,52px);
   background:linear-gradient(#0005,#0000 14px),linear-gradient(var(--turq),var(--turq-lo));color:#fff}

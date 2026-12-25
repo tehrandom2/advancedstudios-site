@@ -9,20 +9,20 @@
 const CLAW = {
   linux:   { url: "", note: "" },          // note: small print on the button, e.g. "x86_64 · 210 MB"
   windows: { url: "", note: "" },          // THE WINDOWS SWITCH: empty = coming, address = on
-  film:    "",                             // mp4, 16:9, plays silent and looped
-  poster:  "",                             // still of the film; all that people with reduced motion get
+  film:    "film.mp4",                             // mp4, 16:9, plays silent and looped
+  poster:  "poster.jpg",                             // still of the film; all that people with reduced motion get
   stills:  [                               // three, 16:9; alt says what is in the picture
-    { src: "", alt: "" },
-    { src: "", alt: "" },
-    { src: "", alt: "" }
+    { src: "still-machine.jpg", alt: "The whole machine: a heap of soft toys behind glass, pink tube left, white tube right" },
+    { src: "still-heap.jpg", alt: "The heap of soft toys close up" },
+    { src: "still-claw.jpg", alt: "The claw holding a striped red and white toy" }
   ]
 };
 </script>
-<!-- Link previews can't read the block above. When the poster exists, put its full address here:
-<meta property="og:image" content="https://advancedstudios.net/games/claw/POSTER.jpg"> -->
+<meta property="og:title" content="Claw Your Heart Out">
+<meta property="og:image" content="https://advancedstudios.net/games/claw/poster.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claw Your Heart Out · Advanced Studios</title>
-<meta name="description" content="A crane machine simulator that looks like a camera pointed at a real machine. Early version.">
+<meta name="description" content="A crane machine simulator that looks like a camera pointed at a real machine. BETA AF.">
 <link rel="canonical" href="https://advancedstudios.net/games/claw/">
 <meta name="theme-color" content="#0a0b10">
 <link rel="icon" href="data:,">
@@ -42,12 +42,13 @@ const CLAW = {
     <div class="glass" id="glass"></div>
     <i class="tube white" aria-hidden="true"></i>
     <h1 id="title">Claw Your Heart Out</h1>
+    <strong class="beta">BETA AF</strong>
   </div>
   <div class="deck">
     <p class="pitch">A crane machine simulator that looks like a camera pointed at a real machine, with soft toys that really give and a claw that behaves like a real one.</p>
     <div class="get">
       <div class="buttons" id="downloads"></div>
-      <p>Early version. <a href="#needs">Check your graphics card first.</a></p>
+      <p><a href="#needs">Check your graphics card first.</a></p>
       <noscript><p>Turn on JavaScript to see the downloads.</p></noscript>
     </div>
   </div>
