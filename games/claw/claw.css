@@ -4,7 +4,7 @@ html{scroll-behavior:smooth}
 body{background:
   radial-gradient(circle at 6% 22%,#ff4fb426 0,transparent 26%),
   radial-gradient(circle at 95% 16%,#cfe6ff1c 0,transparent 24%),var(--dark)}
-.machine,.stills,.lower,.closer{width:min(92%,1180px);margin-inline:auto}
+.machine,.stills,.news,.lower,.closer{width:min(92%,1180px);margin-inline:auto}
 
 /* the cabinet: turquoise sides, cream frame, a tube each side of the glass */
 .machine{--w:min(92vw,1180px,calc((100svh - 366px)*1.9));width:max(var(--w),min(92vw,760px));margin-top:clamp(52px,6vw,78px);border-radius:10px 10px 0 0;box-shadow:0 40px 90px #000}
@@ -42,6 +42,9 @@ a.push:active{transform:translateY(4px);box-shadow:0 1px 0 #6d1011}
 .stills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px}
 .stills>*{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
 
+.news{margin-top:64px}
+.news h2{color:var(--cream)}
+.news p{max-width:44em;line-height:1.5;margin-top:10px}
 .lower{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,72px);align-items:start;margin-top:72px}
 h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:18px}
 .controls h2{color:var(--cream)}

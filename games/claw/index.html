@@ -7,13 +7,13 @@
    Files can sit next to this page ("film.mp4") or be full addresses.
    An empty download address shows that button as "coming"; fill it in and the button works. */
 const CLAW = {
-  linux:   { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-b6af97f/claw-linux-x86_64.tar.zst", note: "45 MB · updates itself" },          // note: small print on the button, e.g. "x86_64 · 210 MB"
-  windows: { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-b6af97f/claw-windows-x86_64.zip", note: "45 MB · updates itself" },          // THE WINDOWS SWITCH: empty = coming, address = on
+  linux:   { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-55a6681/claw-linux-x86_64.tar.zst", note: "50 MB · updates itself" },          // note: small print on the button, e.g. "x86_64 · 210 MB"
+  windows: { url: "https://github.com/tehrandom2/advancedstudios-downloads/releases/download/claw-55a6681/claw-windows-x86_64.zip", note: "50 MB · updates itself" },          // THE WINDOWS SWITCH: empty = coming, address = on
   film:    "film.mp4",                             // mp4, 16:9, plays silent and looped
   poster:  "poster.jpg",                             // still of the film; all that people with reduced motion get
   stills:  [                               // three, 16:9; alt says what is in the picture
     { src: "still-machine.jpg", alt: "The whole machine: a heap of soft toys behind glass, pink tube left, white tube right" },
-    { src: "still-heap.jpg", alt: "The heap of soft toys close up" },
+    { src: "still-dudes.jpg", alt: "The Little Dudes machine: a round glass bell full of small furry creatures, the claw reaching for one" },
     { src: "still-claw.jpg", alt: "The claw holding a striped red and white toy" }
   ]
 };
@@ -55,6 +55,12 @@ const CLAW = {
 </section>
 
 <section class="stills" id="stills" aria-label="Pictures from the game"></section>
+
+<section class="news" aria-labelledby="new">
+  <h2 id="new">New: Little Dudes</h2>
+  <p>A second machine, a round glass bell full of small furry dudes. Most of them are asleep. Eight are awake, they look at the claw and hold on when it comes for them. Press Play and choose Little Dudes. It is harder than the normal machine.</p>
+  <p><b>What we know isn&rsquo;t right yet:</b> the dudes that are awake sparkle a little around the edges, and the claw doesn&rsquo;t reach the very back. We&rsquo;re working on both. Three kinds of dude are in, three more are coming. The first time you choose the machine it can take about ten seconds.</p>
+</section>
 
 <section class="lower">
   <div class="controls">
