@@ -406,6 +406,8 @@
   .door:hover, .door:focus-visible { background:currentColor; } .door:hover > *, .door:focus-visible > * { color:var(--ink); }
   .door.r:hover .ar .ic, .door.r:focus-visible .ar .ic { transform:translate(6px,-6px); } .door.v:hover .ar .ic, .door.v:focus-visible .ar .ic { transform:translateX(6px); } .door.h:hover .ar .ic, .door.h:focus-visible .ar .ic { transform:translateX(-6px); }
   .door:focus-visible { outline-offset:-6px; }
+  .door.c { color:#e2b765; height:auto; min-height:calc(131px*var(--k)); padding:14px 0 18px; } .door .nw { min-width:0; } .door .nw .nm { display:block; } .door .ln { display:block; margin-top:4px; font-size:17px; line-height:1.4; }
+  .door.c:hover .ln, .door.c:focus-visible .ln, .door.c:hover .nm, .door.c:focus-visible .nm { color:var(--ink); } .door.c:hover .ar .ic, .door.c:focus-visible .ar .ic { transform:translateX(6px); }
   .dfin { position:relative; height:calc(486px*var(--k)); overflow:hidden; }
   #fin-beacon { position:absolute; width:60px; height:60px; border-radius:50%; background:radial-gradient(circle,rgba(255,80,40,.9) 0,rgba(255,60,20,.35) 30%,transparent 70%); transform:translate(-50%,-50%); pointer-events:none; mix-blend-mode:screen; opacity:.55; z-index:2; }
   .dfin canvas { position:absolute; left:0; top:0; width:100%; height:100%; }
@@ -524,6 +526,7 @@
     <div class="dtop"><p class="k vt">Keep going</p><a href="#top" id="to-top">Back to top <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6"/></svg></a></div>
     <a class="door r" id="door-radio" href="https://radio.advancedstudios.net/site/" target="_blank" rel="noopener" aria-label="Radio: Nobody FM, opens in a new tab"><span class="lb vt">Radio</span><span class="nm">Nobody FM</span><span class="ar"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 48 48 8M18 8h30v30"/></svg></span></a>
     <a class="door v" id="door-videos" href="/music-videos/" aria-label="Videos: Music Video Adventures"><span class="lb vt">Videos</span><span class="nm">Music Video Adventures</span><span class="ar"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 28h44M34 10l18 18-18 18"/></svg></span></a>
+    <a class="door c" id="door-cinema" href="/flooded-cinema/"><span class="lb vt">Visualizer</span><span class="nw"><span class="nm">Flooded Cinema</span><span class="ln">Share a tab that is playing music and watch a flooded theatre move to it. Chrome or Edge on a computer.</span></span><span class="ar"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 28h44M34 10l18 18-18 18"/></svg></span></a>
     <a class="door h" id="door-home" href="/" aria-label="Home: Advanced Studios"><span class="lb vt">Home</span><span class="nm">Advanced Studios</span><span class="ar"><svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><path d="M50 28H6M22 10 4 28l18 18"/></svg></span></a>
   </div>
   <div class="dfin"><canvas id="cv-fin" aria-hidden="true"></canvas><span id="fin-beacon" aria-hidden="true"></span>

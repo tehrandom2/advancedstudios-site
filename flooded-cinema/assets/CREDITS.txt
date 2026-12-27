@@ -1,0 +1,5 @@
+ceiling.jpg
+Painting: Giovanni Battista Tiepolo, Apollo and the Four Continents (1752-53), Wuerzburg Residence (public domain).
+Photograph: Myriam Thyes, https://commons.wikimedia.org/wiki/File:Tiepolo-residenz-wuerzburg_2.jpg
+Changes: cropped and scaled down. This version is under the same licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+The same picture is seen on the ceiling in ../preview.jpg.

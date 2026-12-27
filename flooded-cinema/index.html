@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<script>if(location.protocol==='http:'&&location.hostname==='advancedstudios.net')location.replace('https:'+location.href.slice(5))</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>The Flooded Cinema</title>
+<meta name="description" content="An old movie palace, all to yourself. Your music video plays on the big screen until the song lets go and the film floods the hall.">
+<meta property="og:type" content="website"><meta property="og:title" content="The Flooded Cinema">
+<meta property="og:description" content="An old movie palace, all to yourself. Your music video plays on the big screen until the song lets go and the film floods the hall.">
+<meta property="og:url" content="https://advancedstudios.net/flooded-cinema/"><meta property="og:image" content="https://advancedstudios.net/flooded-cinema/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="An empty old movie palace with its red curtain closed"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  main { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 6vh 2rem 4vh; text-align: center; transition: opacity .9s; color: #f0dcb4;
+    font-family: "Didot", "Bodoni MT", "Playfair Display", "Noto Serif Display", Georgia, serif; background: radial-gradient(ellipse at 50% 55%, #0009 0, #0005 45%, #0000 75%); }
+  h1 { font-weight: 400; font-size: clamp(2rem, 5.2vw, 5rem); letter-spacing: .02em; line-height: 1; margin: 0; text-wrap: balance; text-shadow: 0 .05em .6em #000; }
+  p { margin: 0; font-size: clamp(1rem, 1.25vw, 1.35rem); line-height: 1.5; max-width: 34em; text-shadow: 0 0 .8em #000, 0 0 .3em #000; }
+  button { font: inherit; font-size: clamp(1.05rem, 1.4vw, 1.5rem); color: #1b0905; background: #e2b765; border: 0; border-radius: 3px; padding: .72em 1.7em .8em; cursor: pointer; box-shadow: 0 0 0 1px #0006, 0 .5em 2.5em #0009; transition: background .2s; }
+  button:hover { background: #f3cf85; } button:focus-visible { outline: 2px solid #fff1cf; outline-offset: 4px; } button:disabled { opacity: .5; cursor: default; }
+  form { display: flex; gap: .6rem; width: min(36rem, 88vw); font-size: clamp(1rem, 1.2vw, 1.25rem); }
+  input { flex: 1; min-width: 0; font: inherit; color: #f6e6c6; background: #120705d9; border: 1px solid #b08a4a; border-radius: 3px; padding: .6em .8em; } input::placeholder { color: #c9b084; opacity: 1; } input:focus-visible { outline: 2px solid #fff1cf; outline-offset: 2px; }
+  form button { font-size: inherit; color: #f0dcb4; background: #120705d9; border: 1px solid #b08a4a; padding: .6em 1.2em; box-shadow: none; } form button:hover { background: #3a160d; }
+  footer { position: absolute; inset: auto 1rem 1.1rem; font-size: .85rem; line-height: 1.4; color: #d9c296; text-shadow: 0 0 .5em #000, 0 0 .2em #000; } footer a { color: inherit; }
+  main > * { transition: visibility .9s; } .playing main > :not(#say) { visibility: hidden; }
+  .cannot canvas { display: none; } .cannot { background: #000 url(preview.jpg) center / cover; } .cannot main { background: #0008; } .cannot main > :not(h1, #say, footer) { display: none; }
+  #say { max-width: none; min-height: 1.5em; color: #ffd9a0; }
+  .playing main { opacity: 0; pointer-events: none; } .playing.note main { opacity: 1; background: none; align-content: end; } .playing.note main > :not(#say) { display: none; }
+  .playing { cursor: none; } .playing.awake { cursor: default; }
+</style>
+<canvas></canvas>
+<main>
+  <h1>The Flooded Cinema</h1>
+  <p>Start a music video in another window, then share its tab, sound included.</p>
+  <form id="link" novalidate><input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a link to a video" aria-label="Link to a video"><button>Open</button></form>
+  <button id="go" disabled>Choose the tab</button>
+  <p id="say" role="status"></p>
+  <footer>Ceiling: painting by Giovanni Battista Tiepolo, <a href="https://commons.wikimedia.org/wiki/File:Tiepolo-residenz-wuerzburg_2.jpg" target="_blank" rel="noopener noreferrer">photograph by Myriam Thyes</a>, cropped and scaled down, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></footer>
+</main>
+<script type="module" src="src/door.js"></script>
+</html>
