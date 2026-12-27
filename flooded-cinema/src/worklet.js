@@ -1,4 +1,4 @@
-import { Dsp } from './dsp.js';
+import { Dsp } from './dsp.js?v=1a114aa';
 class Ear extends AudioWorkletProcessor {
   constructor() { super(); this.d = new Dsp(sampleRate); this.mono = new Float32Array(128); this.silent = new Float32Array(128); }
   process(inputs) {

@@ -1,8 +1,8 @@
 import * as THREE from '../vendor/three.module.js';
-import { H, U, COMMON, floorY } from './glsl.js';
-import { LIGHT } from './light.js';
-import { ornamentTexture, ORN, BAND } from './ornament.js';
-import { rowBend } from './water.js';
+import { H, U, COMMON, floorY } from './glsl.js?v=1a114aa';
+import { LIGHT } from './light.js?v=1a114aa';
+import { ornamentTexture, ORN, BAND } from './ornament.js?v=1a114aa';
+import { rowBend } from './water.js?v=1a114aa';
 
 // materials
 const GOLD = 0, WALL = 1, WOOD = 2, VELVET = 3, CARPET = 4, FRESCO = 5, LAMP = 6, BLACK = 7, GRILLE = 8, VAULT = 9, MARBLE = 10;

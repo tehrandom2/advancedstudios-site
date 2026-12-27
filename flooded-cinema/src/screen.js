@@ -1,8 +1,8 @@
 import * as THREE from '../vendor/three.module.js';
-import { H, U, COMMON, mat, pass, rt } from './glsl.js';
-import { LIGHT } from './light.js';
-import { WAVES, SURFACE } from './water.js';
-import { BREAKER } from './breaker.js';
+import { H, U, COMMON, mat, pass, rt } from './glsl.js?v=1a114aa';
+import { LIGHT } from './light.js?v=1a114aa';
+import { WAVES, SURFACE } from './water.js?v=1a114aa';
+import { BREAKER } from './breaker.js?v=1a114aa';
 
 // The hanging picture. First cloth, then something softer: it sags, drips, and is struck from behind.
 const SX = 256, SY = 144;

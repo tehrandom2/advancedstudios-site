@@ -16,4 +16,4 @@ $('#link').onsubmit = e => {
 
 if (!shares) cannot('Needs Chrome or Edge on a computer.');
 else if (!document.createElement('canvas').getContext('webgl2')) cannot('This browser has its 3D graphics switched off, and the hall needs them.');
-else import('./main.js').catch(e => { console.error(e); cannot('The hall could not be opened. Please reload the page.'); });
+else import('./main.js?v=1a114aa').catch(e => { console.error(e); cannot('The hall could not be opened. Please reload the page.'); });

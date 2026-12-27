@@ -1,11 +1,11 @@
 import * as THREE from '../vendor/three.module.js';
-import { H, U, mat, pass, rt, floorY } from './glsl.js';
-import { Water } from './water.js';
-import { buildRoom } from './room.js';
-import { Screen, Spray } from './screen.js';
-import { Post, makeNoise } from './post.js';
-import { Director } from './director.js';
-import { shareTab, listen, Finder } from './source.js';
+import { H, U, mat, pass, rt, floorY } from './glsl.js?v=1a114aa';
+import { Water } from './water.js?v=1a114aa';
+import { buildRoom } from './room.js?v=1a114aa';
+import { Screen, Spray } from './screen.js?v=1a114aa';
+import { Post, makeNoise } from './post.js?v=1a114aa';
+import { Director } from './director.js?v=1a114aa';
+import { shareTab, listen, Finder } from './source.js?v=1a114aa';
 
 const $ = s => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;

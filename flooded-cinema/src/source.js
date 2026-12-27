@@ -11,7 +11,7 @@ export async function shareTab() {
   return { video: v, stream: s, live: true, hasSound: s.getAudioTracks().length > 0 };
 }
 export async function listen(src, onFrame) {
-  const ac = new AudioContext({ latencyHint: 'interactive' }); await ac.audioWorklet.addModule(new URL('./worklet.js', import.meta.url));
+  const ac = new AudioContext({ latencyHint: 'interactive' }); await ac.audioWorklet.addModule(new URL('./worklet.js?v=1a114aa', import.meta.url));
   const n = src.live ? ac.createMediaStreamSource(new MediaStream(src.stream.getAudioTracks())) : ac.createMediaElementSource(src.video);
   const w = new AudioWorkletNode(ac, 'ear', { numberOfOutputs: 1 }), g = ac.createGain(); g.gain.value = 0; n.connect(w); w.connect(g); g.connect(ac.destination);
   w.port.onmessage = e => onFrame(e.data); if (ac.state !== 'running') await ac.resume();
