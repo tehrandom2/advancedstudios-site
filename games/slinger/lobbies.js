@@ -15,7 +15,7 @@ async function refresh() {
     for (const row of rows) {
       const room = lobbies.find(item => item.id === row.dataset.room);
       const {name, region, players, hasHost} = room;
-      const maxPlayers = Math.min(6, room.maxPlayers);
+      const maxPlayers = Math.min(8, room.maxPlayers);
       const full = players >= maxPlayers;
       row.dataset.state = full ? "full" : hasHost ? "host" : "ready";
       row.children[0].textContent = name;
@@ -30,7 +30,7 @@ async function refresh() {
     fresh.textContent = "Counts unavailable";
     for (const row of rows) {
       delete row.dataset.state;
-      row.children[2].textContent = "— / 6";
+      row.children[2].textContent = "— / 8";
       row.children[3].textContent = "Unknown";
     }
   } finally {

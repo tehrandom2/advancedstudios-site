@@ -110,3 +110,6 @@ footer{padding:28px 0;font-size:15px}
 .first figcaption{grid-column:1/-1;font-size:.85em;opacity:.75}
 .news ul{margin:16px 0 18px;padding-left:1.1em;max-width:62ch}
 .news li{margin:0 0 10px;line-height:1.5}
+.stills{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.4vw,20px)}
+.stills img{display:block;width:100%;height:auto}
+.stills img:first-child{grid-column:1/-1}
