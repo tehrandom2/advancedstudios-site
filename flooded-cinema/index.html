@@ -12,7 +12,7 @@
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
-  main { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: 6vh 2rem 4vh; text-align: center; transition: opacity .9s; color: #f0dcb4;
+  main { position: fixed; inset: 0; display: grid; place-content: safe center center; overflow: hidden auto; justify-items: center; gap: 1.5rem; padding: 6vh 2rem 4vh; text-align: center; transition: opacity .9s; color: #f0dcb4;
     font-family: "Didot", "Bodoni MT", "Playfair Display", "Noto Serif Display", Georgia, serif; background: radial-gradient(ellipse at 50% 55%, #0009 0, #0005 45%, #0000 75%); }
   h1 { font-weight: 400; font-size: clamp(2rem, 5.2vw, 5rem); letter-spacing: .02em; line-height: 1; margin: 0; text-wrap: balance; text-shadow: 0 .05em .6em #000; }
   p { margin: 0; font-size: clamp(1rem, 1.25vw, 1.35rem); line-height: 1.5; max-width: 34em; text-shadow: 0 0 .8em #000, 0 0 .3em #000; }
@@ -22,6 +22,7 @@
   input { flex: 1; min-width: 0; font: inherit; color: #f6e6c6; background: #120705d9; border: 1px solid #b08a4a; border-radius: 3px; padding: .6em .8em; } input::placeholder { color: #c9b084; opacity: 1; } input:focus-visible { outline: 2px solid #fff1cf; outline-offset: 2px; }
   form button { font-size: inherit; color: #f0dcb4; background: #120705d9; border: 1px solid #b08a4a; padding: .6em 1.2em; box-shadow: none; } form button:hover { background: #3a160d; }
   footer { position: absolute; inset: auto 1rem 1.1rem; font-size: .85rem; line-height: 1.4; color: #d9c296; text-shadow: 0 0 .5em #000, 0 0 .2em #000; } footer a { color: inherit; }
+  @media (max-height: 680px) { main { gap: clamp(.5rem, 2.4vh, 1.2rem); padding-block: 1rem; } h1 { font-size: clamp(1.7rem, min(5.2vw, 11vh), 4rem); } footer { position: static; } button { padding-block: .5em .58em; } }
   main > * { transition: visibility .9s; } .playing main > :not(#say) { visibility: hidden; }
   .cannot canvas { display: none; } .cannot { background: #000 url(preview.jpg) center / cover; } .cannot main { background: #0008; } .cannot main > :not(h1, #say, footer) { display: none; }
   #say { max-width: none; min-height: 1.5em; color: #ffd9a0; }

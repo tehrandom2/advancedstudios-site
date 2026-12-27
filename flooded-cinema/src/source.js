@@ -10,7 +10,6 @@ export async function shareTab() {
   const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.srcObject = new MediaStream(s.getVideoTracks()); await v.play().catch(() => {});
   return { video: v, stream: s, live: true, hasSound: s.getAudioTracks().length > 0 };
 }
-
 export async function listen(src, onFrame) {
   const ac = new AudioContext({ latencyHint: 'interactive' }); await ac.audioWorklet.addModule(new URL('./worklet.js', import.meta.url));
   const n = src.live ? ac.createMediaStreamSource(new MediaStream(src.stream.getAudioTracks())) : ac.createMediaElementSource(src.video);

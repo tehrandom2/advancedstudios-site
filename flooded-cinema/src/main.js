@@ -7,7 +7,6 @@ import { Post, makeNoise } from './post.js';
 import { Director } from './director.js';
 import { shareTab, listen, Finder } from './source.js';
 
-
 const $ = s => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -20,7 +19,7 @@ U.uNoise.value = makeNoise(r).texture;
 // the picture: a clean copy with mips, and a tiny slow one that lights the room
 const frame = rt(1920, 1080, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 16 });
 const tiny = [0, 1].map(() => rt(32, 18, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }));
-const mFrame = mat('uniform sampler2D v; uniform vec4 crop; void main(){ vec2 u=mix(crop.xy,crop.zw,vUv); vec3 c=texture(v,vec2(u.x,u.y)).rgb; c=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c)); o=vec4(c,1.); }', { v: { value: null }, crop: { value: new THREE.Vector4(0, 0, 1, 1) } });
+const mFrame = mat('uniform sampler2D v; uniform vec4 crop; uniform vec2 fit; void main(){ vec2 q=(vUv-.5)*fit+.5; if(q!=clamp(q,0.,1.)){ o=vec4(0.,0.,0.,1.); return; } vec2 u=mix(crop.xy,crop.zw,q); vec3 c=texture(v,vec2(u.x,u.y)).rgb; c=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c)); o=vec4(c,1.); }', { v: { value: null }, crop: { value: new THREE.Vector4(0, 0, 1, 1) }, fit: { value: new THREE.Vector2(1, 1) } });
 const mTiny = mat('uniform sampler2D f, p; uniform float k; void main(){ vec3 c=vec3(0.); for(int y=0;y<4;y++) for(int x=0;x<4;x++) c+=textureLod(f,vUv+(vec2(x,y)-1.5)/vec2(128.,72.),4.).rgb; o=vec4(mix(texture(p,vUv).rgb,c/16.,k),1.); }', { f: { value: frame.texture }, p: { value: null }, k: { value: 1 } });
 pass(r, mat('void main(){ o=vec4(0.,0.,0.,1.); }'), frame); U.uFrame.value = frame.texture; U.uTiny.value = tiny[0].texture;
 const eyeT = [0, 1].map(() => rt(1, 1)); const mEye = mat('uniform sampler2D f, p; uniform float k; void main(){ o=mix(texture(p,vec2(.5)),textureLod(f,vec2(.5),6.),k); }', { f: { value: null }, p: { value: null }, k: { value: 1 } });
@@ -33,6 +32,8 @@ function takePicture(video, dt) {
   if (video && video.readyState >= 2) {
     if (!vtex || vtex.image !== video || video.width !== video.videoWidth || video.height !== video.videoHeight) { video.width = video.videoWidth; video.height = video.videoHeight; vtex?.dispose(); vtex = new THREE.VideoTexture(video); vtex.colorSpace = THREE.NoColorSpace; vtex.minFilter = vtex.magFilter = THREE.LinearFilter; vtex.generateMipmaps = false; }
     follow(video); if (fresh1 || dt > 1 || !video.requestVideoFrameCallback) { vtex.needsUpdate = true; fresh1 = false; }
+    { const c = mFrame.uniforms.crop.value, a = (c.z - c.x) * video.videoWidth / ((c.w - c.y) * video.videoHeight) / (16 / 9); const k = a < 1 ? Math.min(1, a * 1.12) : Math.max(1, a / 1.12); // a square or a wide film fills the screen, a little stretched, a little trimmed; a tall one keeps its shape
+      if (a < .7 || a > 1.5) mFrame.uniforms.fit.value.set(a < 1 ? 1 / a : 1, a > 1 ? a : 1); else mFrame.uniforms.fit.value.set(k > 1 ? 1 / k : 1, k < 1 ? k : 1); }
     mFrame.uniforms.v.value = vtex; pass(r, mFrame, frame);
     if (dir.phase === 'drain') remember(ss(0, 2, dir.sinceDrain)); else if (dir.energy > .35 && dir.quiet < .1 && E.t - kept > 4) { kept = E.t; remember(0); }
   }
@@ -212,7 +213,6 @@ const tq = gl.getExtension('EXT_disjoint_timer_query_webgl2'); let query = null,
 function govern(ms) { slow += (ms - slow) * .03; gN++; if (gN < 90) return; const g = gAvg || slow * .8; if ((g > 14.6 || slow > 19) && qi < STEPS.length - 1) { qi++; scale = STEPS[qi]; size(); gN = 0; } else if (g < 7.2 && slow < 17.6 && qi > 0) { qi--; scale = STEPS[qi]; size(); gN = -600; } }
 function loop(now) {
   requestAnimationFrame(loop); const ms = Math.min(200, now - last); last = now; const dt = Math.min(.05, ms / 1000);
-
   const j0 = performance.now(); while (ears.length) dir.push(ears.shift());
   if (tq && !query && !waitQ) { query = gl.createQuery(); gl.beginQuery(tq.TIME_ELAPSED_EXT, query); }
   takePicture(src?.video, dt); step(dt, false); draw();
@@ -234,17 +234,16 @@ async function start() {
   running = true; if (src.live) { finder = new Finder(); src.stream.getVideoTracks()[0].addEventListener('ended', leave); watch(); } else { src.video.play(); src.video.onended = () => dir.end(); }
   document.body.classList.add('playing'); navigator.wakeLock?.request('screen').catch(() => {});
 }
-function leave() { dir.end(); running = false; setTimeout(() => { if (running) return; src = null; ac?.close(); ac = null; $('#go').disabled = false; say(''); document.body.classList.remove('playing', 'note'); }, dir.phase === 'drain' ? 17000 : 800); }
+function leave(t = '') { dir.end(); running = false; setTimeout(() => { if (running) return; if (dir.phase === 'drain') { fresh(); dir.reset(); } src = null; ac?.close(); ac = null; $('#go').disabled = false; say(typeof t === 'string' ? t : ''); document.body.classList.remove('playing', 'note'); }, dir.phase === 'drain' ? 17000 : 800); }
 // every so often: where in the tab is the film, and is there anything to hear or see
 function watch() {
   const s = src; let quiet = 0, n = 0; const tick = () => {
     if (src !== s || !running) return; n++;
-    const c = finder.look(s.video); if (c) { const i = (c[2] - c[0]) * .005, j = (c[3] - c[1]) * .008, a = c[0] > 0 ? i : 0, b = c[1] > 0 ? j : 0, d = c[2] < 1 ? i : 0, e = c[3] < 1 ? j : 0; mFrame.uniforms.crop.value.set(c[0] + a, 1 - c[3] + e, c[2] - d, 1 - c[1] - b); } // a hair inside, so no page shows at the edge
+    let c = finder.look(s.video); if (c) { const i = (c[2] - c[0]) * .005, j = (c[3] - c[1]) * .008, a = c[0] > 0 ? i : 0, b = c[1] > 0 ? j : 0, d = c[2] < 1 ? i : 0, e = c[3] < 1 ? j : 0; ( mFrame.uniforms.crop.value).set(c[0] + a, 1 - c[3] + e, c[2] - d, 1 - c[1] - b); } // a hair inside, so no page shows at the edge
     quiet = dir.loud > 0 || dir.phase !== 'wait' ? 0 : quiet + 1; const waiting = dir.phase === 'wait' && E.sinceStart < 0;
     if (waiting && quiet > 24) { say(finder.dark ? 'The shared tab is dark and silent: start your video there and the curtain will open.' : 'The shared tab is silent: start your video there, unmuted, and the curtain will open.'); document.body.classList.add('note'); } else document.body.classList.remove('note');
     setTimeout(tick, finder.settled ? 250 : 125); }; tick();
 }
-
 
 
 size(); addEventListener('resize', size);
