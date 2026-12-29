@@ -288,6 +288,7 @@
           <h3><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/></svg>Windows</h3>
           <p class="ver">Build <b>9.6</b> &middot; 64-bit</p>
           <a class="btn" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/ghostline-9.6/Ghostline-9.6-win64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v11.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM5 19h14v2H5z"/></svg><span>Download for Windows<small>594 MB &middot; zip &middot; 1 Nov 2026</small></span></a>
+          <p class="issue" id="smart-app-control"><b>Smart App Control blocks the game?</b> The download is fine. Smart App Control is a part of Windows 11 that blocks programs that aren&rsquo;t signed. This game isn&rsquo;t signed. You can turn it off in <b>Windows Security &gt; App &amp; browser control</b>. It&rsquo;s all or nothing: there&rsquo;s no exception for one game, and off means off for every program. On some Windows 11 versions you can&rsquo;t turn it on again without reinstalling Windows. <b>Don&rsquo;t change it on a work PC.</b> If you&rsquo;re not sure, leave it on.</p>
           <dl class="req"><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd><dt>Graphics</dt><dd>DirectX 12 GPU, GTX 1060 / RX 580 class or better</dd><dt>Memory</dt><dd>8 GB</dd><dt>Disk</dt><dd>About 1.5 GB unzipped</dd></dl>
           <p class="sum"><span>SHA-256</span> <code>d074f4ff39252af6e4552a237ad00cb019de8073f869827e982bb3144a70c4e2</code></p>
         </div>
@@ -316,7 +317,7 @@
           <ol class="steps">
             <li><b>macOS 15 Sequoia and later:</b> open Ghostline.app once and dismiss the warning. Then go to <b>System Settings &rarr; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>, and confirm. After that it opens normally.</li>
             <li><b>macOS 14 Sonoma:</b> <b>right-click</b> (or <kbd>Control</kbd>-click) the app and choose <b>Open</b>, then <b>Open</b> again in the dialog.</li>
-            <li><b>Windows:</b> if SmartScreen says &ldquo;Windows protected your PC&rdquo;, click <b>More info</b>, then <b>Run anyway</b>.</li>
+            <li><b>Windows:</b> if SmartScreen says &ldquo;Windows protected your PC&rdquo;, click <b>More info</b>, then <b>Run anyway</b>. If <b>Smart App Control</b> blocks the game, read <a href="#smart-app-control">the note under the Windows download</a> first.</li>
             <li><b>Checksums:</b> each download lists its SHA-256 above, so you can check the file arrived intact (<code>shasum -a 256</code> on macOS, <code>certutil -hashfile &lt;file&gt; SHA256</code> on Windows, <code>sha256sum</code> on Linux). All three are on the <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/tag/ghostline-9.6">9.6 release page</a>.</li>
           </ol>
         </div>

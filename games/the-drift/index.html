@@ -383,7 +383,8 @@
             <span>Download for Windows<small>50.0 MB &middot; zip &middot; 14 Dec 2026</small></span>
           </a>
           <p class="warn"><b>Windows build started under Proton; not yet tried on a Windows PC.</b></p>
-          <p class="warn">Unsigned build: Windows may warn before the first run, and blocks it outright on PCs with Smart App Control on. <a href="#asks">What to do</a></p>
+          <p class="warn">Unsigned build: Windows may warn before the first run. <a href="#asks">What to do</a></p>
+          <p class="warn" id="smart-app-control"><b>Windows says libsnowsim.dll &ldquo;is either not designed to run on Windows or it contains an error&rdquo; (0xc0e90002)?</b> The download is fine. That&rsquo;s Smart App Control, a part of Windows 11 that blocks programs that aren&rsquo;t signed. This game isn&rsquo;t signed. You can turn it off in <b>Windows Security &gt; App &amp; browser control</b>. It&rsquo;s all or nothing: there&rsquo;s no exception for one game, and off means off for every program. On some Windows 11 versions you can&rsquo;t turn it on again without reinstalling Windows. <b>Don&rsquo;t change it on a work PC.</b> If you&rsquo;re not sure, leave it on.</p>
           <p class="sum"><span>SHA-256</span> <code>a9689189fcb91ca26e6a92156dbc6c8ac8f5fe3d1a53425306303db1559b29bc</code></p>
           <dl class="req">
             <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
@@ -418,7 +419,7 @@
         <div class="card install" id="asks"><h3>If your system asks first</h3>
           <p class="why">Our builds aren&rsquo;t signed by a publisher yet. Linux doesn&rsquo;t mind; Windows checks with you before the first run.</p>
           <ol class="steps">
-            <li><b>Windows:</b> if SmartScreen says &ldquo;Windows protected your PC&rdquo;, click <b>More info</b>, then <b>Run anyway</b>. On PCs with <b>Smart App Control</b> turned on, Windows blocks the game outright, and there&rsquo;s no way past it short of turning Smart App Control off.</li>
+            <li><b>Windows:</b> if SmartScreen says &ldquo;Windows protected your PC&rdquo;, click <b>More info</b>, then <b>Run anyway</b>. If <b>Smart App Control</b> blocks the game, read <a href="#smart-app-control">the note under the Windows download</a> first.</li>
           </ol>
           <details class="later"><summary>macOS, for when that build lands</summary>
           <ol class="steps">

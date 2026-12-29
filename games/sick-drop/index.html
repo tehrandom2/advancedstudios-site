@@ -373,7 +373,8 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v11.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3h2zM5 19h14v2H5z"/></svg>
             <span>Download for Windows<small>1.29 GB &middot; zip &middot; 3 Nov 2026</small></span>
           </a>
-          <p class="warn">Unsigned build: Windows may warn before the first run, and blocks it outright on PCs with Smart App Control on. <a href="#asks">What to do</a></p>
+          <p class="warn">Unsigned build: Windows may warn before the first run. <a href="#asks">What to do</a></p>
+          <p class="warn" id="smart-app-control"><b>Smart App Control blocks the game?</b> The download is fine. Smart App Control is a part of Windows 11 that blocks programs that aren&rsquo;t signed. This game isn&rsquo;t signed. You can turn it off in <b>Windows Security &gt; App &amp; browser control</b>. It&rsquo;s all or nothing: there&rsquo;s no exception for one game, and off means off for every program. On some Windows 11 versions you can&rsquo;t turn it on again without reinstalling Windows. <b>Don&rsquo;t change it on a work PC.</b> If you&rsquo;re not sure, leave it on.</p>
           <p class="sum"><span>SHA-256</span> <code>be3af5bd1671513b0a2315e91fab7fb93562325a2b759de61ba32f3d52ac1491</code></p>
           <dl class="req">
             <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
@@ -424,7 +425,7 @@
         <div class="card install" id="asks"><h3>If your system asks first</h3>
           <p class="why">The Windows and Mac builds aren&rsquo;t signed by a publisher yet, so your system checks with you before the first run.</p>
           <ol class="steps">
-            <li><b>Windows:</b> if SmartScreen says &ldquo;Windows protected your PC&rdquo;, click <b>More info</b>, then <b>Run anyway</b>. On PCs with <b>Smart App Control</b> turned on, Windows blocks the game outright, and there&rsquo;s no way past it short of turning Smart App Control off.</li>
+            <li><b>Windows:</b> if SmartScreen says &ldquo;Windows protected your PC&rdquo;, click <b>More info</b>, then <b>Run anyway</b>. If <b>Smart App Control</b> blocks the game, read <a href="#smart-app-control">the note under the Windows download</a> first.</li>
             <li><b>macOS 15 Sequoia and later:</b> open <code>SickDrop.app</code> once and dismiss the warning. Then go to <b>System Settings &rarr; Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> and confirm. After that it opens normally.</li>
             <li><b>macOS 14 Sonoma:</b> <b>right-click</b> (or <code>Control</code>-click) <code>SickDrop.app</code>, choose <b>Open</b>, then <b>Open</b> again in the dialog.</li>
           </ol>
