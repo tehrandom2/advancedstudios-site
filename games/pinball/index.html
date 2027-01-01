@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PINBALL · Advanced Studios</title>
-<meta name="description" content="Pinball tables that hit back. Work in progress, for Windows and Linux.">
+<meta name="description" content="Pinball tables that hit back. Work in progress, for Windows, Mac and Linux.">
 <link rel="canonical" href="https://advancedstudios.net/games/pinball/">
 <meta property="og:image" content="https://advancedstudios.net/games/pinball/hero.jpg">
 <meta name="theme-color" content="#0a0b10">
@@ -26,8 +26,8 @@
     <div class="downloads">
       <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-a885c365/pinball-windows-x86_64.zip"><b>Download Windows</b><small>64-bit · 998 MB</small></a>
       <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-a885c365/pinball-linux-x86_64.zip"><b>Download Linux</b><small>x86_64 · 999 MB</small></a>
+      <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-a885c365/pinball-macos-arm64.zip"><b>Download Mac</b><small>Apple silicon · 973 MB</small></a>
       
-      <p class="coming"><b>Mac: coming</b></p>
     </div>
     <p class="wip"><b>Play it, then tell us.</b> Pause the game and choose <b>Send feedback</b> in the menu. That&rsquo;s the whole reason it&rsquo;s here.</p>
     <p class="wip"><b>Work in progress.</b> You can play every table now, but none of them is finished.</p>
@@ -39,7 +39,7 @@
   <p><b>Windows will tell you not to run it.</b> The game isn&rsquo;t signed. When &ldquo;Windows protected your PC&rdquo; comes up, click <b>More info</b>, then <b>Run anyway</b>.</p>
   <p id="smart-app-control"><b>Smart App Control blocks the game?</b> The download is fine. Smart App Control is a part of Windows 11 that blocks programs that aren&rsquo;t signed. You can turn it off in <b>Windows Security &gt; App &amp; browser control</b>, but only for every program at once, and on some Windows 11 versions you can&rsquo;t turn it on again without reinstalling Windows. <b>Don&rsquo;t change it on a work PC.</b> If you&rsquo;re not sure, leave it on.</p>
   <p><b>Windows:</b> right-click the zip, choose Extract All, open the new folder and run <code>pinball.exe</code>. Don&rsquo;t start it from inside the zip.</p>
-
+<p><b>Mac:</b> the game isn&rsquo;t registered with Apple, so your Mac warns you the first time. Double-click the zip, then PINBALL, and close the warning. Don&rsquo;t move the game to the Trash. Open <b>System Settings &gt; Privacy &amp; Security</b>, scroll to Security, click <b>Open</b>, then <b>Open Anyway</b>, and type your login password. The button is there for about an hour after you tried to open the game. These steps are from <a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac">Apple&rsquo;s help page</a>. We haven&rsquo;t tried them by hand.</p>
   <p><b>Linux:</b> unpack it, then run <code>./play.sh</code> in the new folder. It needs a system from 2022 or newer (glibc 2.35). </p>
 </section>
 
@@ -54,6 +54,7 @@
     <li><b>You can pause with a controller.</b> Press Select.</li>
   </ul>
   <p><b>Have 1.1?</b> Start it. The table menu says there&rsquo;s a new version: press U, and once more when the download is ready. It fetches only what changed. The very first version can&rsquo;t do that, so download the game once more here.</p>
+  <p><b>On a Mac?</b> The Mac version doesn&rsquo;t look for new versions yet. New ones come from this page.</p>
 </section>
 
 <section class="wrap tables" aria-labelledby="tables">
@@ -82,7 +83,7 @@
     <h2 id="need">You need</h2>
     <p>A 64-bit PC with a processor that has AVX2 (most since about 2015), and a graphics card with an up-to-date driver (Vulkan 1.3 with VK_EXT_shader_object). If a table won&rsquo;t open, update your graphics driver first. The smallest card we played it on: NVIDIA GeForce RTX 2070 SUPER. About 2 GB of disk.</p>
     <p><b>Windows:</b> we haven&rsquo;t tried it on a real Windows PC yet, only through Proton on Linux. If it doesn&rsquo;t start for you, please tell us.</p>
-
+<p><b>Mac:</b> needs an Apple chip (M1 or newer) and macOS 13 or newer. We&rsquo;ve tried it on one Mac so far, an M6. If yours is slow, please tell us.</p>
     <h2 id="feedback">Tell us</h2>
     <p>Pause and choose <b>Send feedback</b> in the menu. You see everything that goes along before you send it: your text, your name if you give one, the version, the table and how far you were, a picture of that moment, your graphics card and your system. No report is ever sent by itself.</p>
     <p>When the table menu opens, the game asks this site for the number of the newest version. It sends nothing about you or your games.</p>
@@ -90,7 +91,7 @@
 </div></section>
 
 <section class="wrap sums"><details><summary>SHA-256 checksums, version 1.2 (a885c365)</summary>
-  <p>Windows <code>2cd3c2da654f45f9bd0d3f071d21255bf059d777bac227e79282846ddd462e2a</code></p><p>Linux <code>43e3b387390fbe514e7dc8293b985e8bff80bed4ea47d7085af4a101208005e5</code></p>
+  <p>Windows <code>2cd3c2da654f45f9bd0d3f071d21255bf059d777bac227e79282846ddd462e2a</code></p><p>Linux <code>43e3b387390fbe514e7dc8293b985e8bff80bed4ea47d7085af4a101208005e5</code></p><p>Mac <code>3a1af1b4bbdb2ab64127ba54a34450012c229e9f59fc4974a1f3d6aa17ff5ccb</code></p>
 </details></section>
 </main>
 <footer class="wrap"><a href="/games/">← All games</a><a href="/">Advanced Studios</a></footer>
