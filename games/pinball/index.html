@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PINBALL · Advanced Studios</title>
+<meta name="description" content="Pinball on three tables that hit back. Work in progress, for Windows and Linux.">
+<link rel="canonical" href="https://advancedstudios.net/games/pinball/">
+<meta property="og:image" content="https://advancedstudios.net/games/pinball/hero.jpg">
+<meta name="theme-color" content="#0a0b10">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="pinball.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="brand" href="/">advanced studios</a>
+<nav aria-label="Main"><a href="/games/" aria-current="location">Games</a><a href="/music/">Music</a><a href="/music-videos/">Videos</a></nav>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <img class="table" src="hero.jpg" alt="The dragon on the roofs of the mountain town, with the ball below" width="1920" height="1080" fetchpriority="high">
+  <div class="wrap intro">
+    <h1 id="title">PINBALL</h1>
+    <p class="pitch">Three pinball tables that hit back.<br>A dragon lands on a mountain town.<br>You have one steel ball.</p>
+    <div class="downloads">
+      <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-ce2eb805/pinball-windows-x86_64.zip"><b>Download Windows</b><small>64-bit · 888 MB</small></a>
+      <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-ce2eb805/pinball-linux-x86_64.tar.zst"><b>Download Linux</b><small>x86_64 · 846 MB</small></a>
+      
+      <p class="coming"><b>Mac: coming</b></p>
+    </div>
+    <p class="wip"><b>Work in progress.</b> You can play all three tables now, but none of them is finished.</p>
+  </div>
+</section>
+
+<section class="wrap start" aria-labelledby="start">
+  <h2 id="start">Before you start it</h2>
+  <p><b>Windows will tell you not to run it.</b> The game isn&rsquo;t signed. When &ldquo;Windows protected your PC&rdquo; comes up, click <b>More info</b>, then <b>Run anyway</b>.</p>
+  <p id="smart-app-control"><b>Smart App Control blocks the game?</b> The download is fine. Smart App Control is a part of Windows 11 that blocks programs that aren&rsquo;t signed. You can turn it off in <b>Windows Security &gt; App &amp; browser control</b>, but only for every program at once, and on some Windows 11 versions you can&rsquo;t turn it on again without reinstalling Windows. <b>Don&rsquo;t change it on a work PC.</b> If you&rsquo;re not sure, leave it on.</p>
+  <p><b>Windows:</b> right-click the zip, choose Extract All, open the new folder and run <code>pinball.exe</code>. Don&rsquo;t start it from inside the zip.</p>
+
+  <p><b>Linux:</b> unpack it, then run <code>./play.sh</code> in the new folder. It needs a system from 2022 or newer (glibc 2.35). If tar can&rsquo;t open it, install zstd first.</p>
+</section>
+
+<section class="wrap tables" aria-labelledby="tables">
+  <h2 id="tables">Three tables</h2>
+  <article><img src="town.jpg" alt="The mountain town under attack" width="1280" height="720" loading="lazy"><h3>The Dragon&rsquo;s Town <span class="done">about 90% done</span></h3><p>It&rsquo;s a quiet mountain town until the dragon lands on it. Heat the ball in his own fire and drive him off. The same heat melts the snow, and then the water pushes your ball around.</p></article>
+  <article><img src="rave.jpg" alt="The warehouse rave from above" width="1280" height="720" loading="lazy"><h3>Rave <span class="done">about 50% done</span></h3><p>There&rsquo;s a party in a warehouse, and tiny ninjas want to end it. Squash them with the ball and save the ravers.</p></article>
+  <article><img src="space.jpg" alt="The space table" width="1280" height="720" loading="lazy"><h3>Space <span class="done">about 10% done</span></h3><p>Two black holes sit in the middle of the table. This one is only just getting started.</p></article>
+</section>
+
+<section class="low"><div class="wrap two">
+  <div aria-labelledby="controls">
+    <h2 id="controls">Controls</h2>
+    <dl>
+      <div><dt>Flippers</dt><dd>Left and right Shift</dd></div>
+      <div><dt>Start a game</dt><dd>Enter</dd></div>
+      <div><dt>Launch the ball</dt><dd>Tap Space, or hold and let go</dd></div>
+      <div><dt>Nudge the table</dt><dd>Arrow keys</dd></div>
+      <div><dt>Change the view</dt><dd>V</dd></div>
+      <div><dt>Volume</dt><dd>- and =</dd></div>
+      <div><dt>Pause, choose another table</dt><dd>Esc</dd></div>
+    </dl>
+    <p>Controllers work too. Press H in the game to see the buttons.</p>
+  </div>
+  <div aria-labelledby="need">
+    <h2 id="need">You need</h2>
+    <p>A 64-bit PC with a processor that has AVX2 (most since about 2015), and a graphics card with an up-to-date driver (Vulkan 1.3 with VK_EXT_shader_object). If a table won&rsquo;t open, update your graphics driver first. The smallest card we played it on: NVIDIA GeForce RTX 2070 SUPER. About 2 GB of disk.</p>
+    <p><b>Windows:</b> we haven&rsquo;t tried it on a real Windows PC yet, only through Proton on Linux. If it doesn&rsquo;t start for you, please tell us.</p>
+
+    <h2 id="feedback">Tell us</h2>
+    <p>Choose <b>Send feedback</b> in the menu. You see everything that goes along before you send it: your text, your name if you give one, the version, the table and how far you were, a picture of that moment, your graphics card and your system. Nothing is sent by itself.</p>
+  </div>
+</div></section>
+
+<section class="wrap sums"><details><summary>SHA-256 checksums, version ce2eb805</summary>
+  <p>Windows <code>eb360114605af21c08ebd0be22835780d116544723b049fe687dd26cc987633a</code></p><p>Linux <code>29b75cf2cf50f766282dc62a3f8c79597950fa3aa99aab96ecf3821a6cb14c80</code></p>
+</details></section>
+</main>
+<footer class="wrap"><a href="/games/">← All games</a><a href="/">Advanced Studios</a></footer>
+</body>
+</html>
