@@ -19,17 +19,18 @@
 </div></header>
 <main>
 <section class="hero" aria-labelledby="title">
-  <img class="table" src="hero.jpg" alt="The dragon on the roofs of the mountain town, with the ball below" width="1920" height="1080" fetchpriority="high">
+  <picture><source media="(max-width:820px)" srcset="hero-phone.jpg" width="1040" height="780"><img class="table" src="hero.jpg" alt="The dragon bends over the table with fire in his throat, the ball below him" width="1920" height="1080" fetchpriority="high"></picture>
   <div class="wrap intro">
     <h1 id="title">PINBALL</h1>
     <p class="pitch">Three pinball tables that hit back.<br>A dragon lands on a mountain town.<br>You have one steel ball.</p>
     <div class="downloads">
-      <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-ce2eb805/pinball-windows-x86_64.zip"><b>Download Windows</b><small>64-bit · 888 MB</small></a>
-      <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-ce2eb805/pinball-linux-x86_64.tar.zst"><b>Download Linux</b><small>x86_64 · 846 MB</small></a>
+      <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-02e1b6c0/pinball-windows-x86_64.zip"><b>Download Windows</b><small>64-bit · 955 MB</small></a>
+      <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-02e1b6c0/pinball-linux-x86_64.zip"><b>Download Linux</b><small>x86_64 · 956 MB</small></a>
       
       <p class="coming"><b>Mac: coming</b></p>
     </div>
     <p class="wip"><b>Work in progress.</b> You can play all three tables now, but none of them is finished.</p>
+    <p class="wip"><b>Version 1.1 and later update themselves.</b> Have the first version, from before 1.1? It can&rsquo;t do that yet, so download the game once more here.</p>
   </div>
 </section>
 
@@ -39,7 +40,18 @@
   <p id="smart-app-control"><b>Smart App Control blocks the game?</b> The download is fine. Smart App Control is a part of Windows 11 that blocks programs that aren&rsquo;t signed. You can turn it off in <b>Windows Security &gt; App &amp; browser control</b>, but only for every program at once, and on some Windows 11 versions you can&rsquo;t turn it on again without reinstalling Windows. <b>Don&rsquo;t change it on a work PC.</b> If you&rsquo;re not sure, leave it on.</p>
   <p><b>Windows:</b> right-click the zip, choose Extract All, open the new folder and run <code>pinball.exe</code>. Don&rsquo;t start it from inside the zip.</p>
 
-  <p><b>Linux:</b> unpack it, then run <code>./play.sh</code> in the new folder. It needs a system from 2022 or newer (glibc 2.35). If tar can&rsquo;t open it, install zstd first.</p>
+  <p><b>Linux:</b> unpack it, then run <code>./play.sh</code> in the new folder. It needs a system from 2022 or newer (glibc 2.35). </p>
+</section>
+
+<section class="wrap start new" aria-labelledby="new">
+  <h2 id="new">New in 1.1</h2>
+  <ul>
+    <li><b>It updates itself.</b> When there&rsquo;s a new version, the table menu says so. Press U or click the line, and do it once more when the download is ready. It fetches only what changed, never during a game and never without your yes. If the download breaks off, the version you have still plays.</li>
+    <li><b>The sound is clean.</b> Hard hits used to crackle and distort. In Space, the rolling ball has a new, softer sound.</li>
+    <li><b>The dragon and the rave have their own music.</b> You can turn it down or off in the settings.</li>
+    <li><b>The dragon shows what he&rsquo;s up to.</b> He draws a breath before he spits fire. And if he holds your last ball, he laughs at you.</li>
+  </ul>
+  <p><b>Have the first version?</b> Unpack the new one into a new folder and delete the old folder when you&rsquo;re happy.</p>
 </section>
 
 <section class="wrap tables" aria-labelledby="tables">
@@ -69,12 +81,13 @@
     <p><b>Windows:</b> we haven&rsquo;t tried it on a real Windows PC yet, only through Proton on Linux. If it doesn&rsquo;t start for you, please tell us.</p>
 
     <h2 id="feedback">Tell us</h2>
-    <p>Choose <b>Send feedback</b> in the menu. You see everything that goes along before you send it: your text, your name if you give one, the version, the table and how far you were, a picture of that moment, your graphics card and your system. Nothing is sent by itself.</p>
+    <p>Choose <b>Send feedback</b> in the menu. You see everything that goes along before you send it: your text, your name if you give one, the version, the table and how far you were, a picture of that moment, your graphics card and your system. No report is ever sent by itself.</p>
+    <p>When the table menu opens, the game asks this site for the number of the newest version. It sends nothing about you or your games.</p>
   </div>
 </div></section>
 
-<section class="wrap sums"><details><summary>SHA-256 checksums, version ce2eb805</summary>
-  <p>Windows <code>eb360114605af21c08ebd0be22835780d116544723b049fe687dd26cc987633a</code></p><p>Linux <code>29b75cf2cf50f766282dc62a3f8c79597950fa3aa99aab96ecf3821a6cb14c80</code></p>
+<section class="wrap sums"><details><summary>SHA-256 checksums, version 1.1 (02e1b6c0)</summary>
+  <p>Windows <code>0ee80ce3f1822df06ed4d0b1b7909c17b4c0aaa595699115a87f11ce6b821228</code></p><p>Linux <code>acb7782d5dc9f55b29eec64a2f2686246df14c1e745f9162db35c4d66c15dfd5</code></p>
 </details></section>
 </main>
 <footer class="wrap"><a href="/games/">← All games</a><a href="/">Advanced Studios</a></footer>
