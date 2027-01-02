@@ -28,6 +28,7 @@ const orbit = space.querySelector('.orbit')
 const clamp = n => Math.max(0, Math.min(n, 1))
 const smooth = n => n * n * (3 - 2 * n)
 const timers = new Map()
+let cameraY = 0
 
 function strike(table) {
   table.classList.add('hit')
@@ -81,7 +82,7 @@ function paint(y) {
   if (bend > 0) {
     const sink = clamp((y - hole.y) / (end - hole.y))
     x = hole.x * smooth(bend) + Math.sin(sink * Math.PI * 2) * 32 * (1 - sink)
-    y = Math.min(y, hole.y) + Math.sin(sink * Math.PI) * 26
+    y = Math.min(y, hole.y) + Math.sin(sink * Math.PI) * 26 + cameraY * smooth(bend)
     scale = 1 - smooth(sink)
   }
   ball.style.transform = 'translate(-50%,-50%) translate3d(' + x + 'px,' + Math.max(0,y) + 'px,0) scale(' + scale + ')'
@@ -138,10 +139,29 @@ const starColors = ['', '#7283ac', '#9abcec', '#fff6e5']
 const stars = Array.from({length: 640}, (_, i) => ({
   x: Math.random(), y: Math.random(), depth: 1 + i % 3
 }))
+// Approximate vertical camera travel in space-black-hole.mp4, sampled at
+// 0.1 second intervals in a 320 × 180 preview, relative to the still.
+const cameraPath = [
+  18,11,16,28,31,31,31,30,30,30,30,30,25,23,24,24,24,23,21,19,
+  16,12,6,2,0,0,0,0,7,23,37,37,38,38,38,38,38,38,36,38,
+  37,37,36,36,35,33,3,12,17,18,18,15,6,2,1,0,0,0,0,0,2,18
+]
+const spaceClip = orbit.querySelector('video')
+function followCamera() {
+  const t = Math.min(cameraPath.length - 1.001, Math.max(0, spaceClip.currentTime * 10 - .5))
+  const i = Math.floor(t)
+  const offset = cameraPath[i] + (cameraPath[i + 1] - cameraPath[i]) * (t - i)
+  const y = spaceClip.classList.contains('playing') && !motion.matches ? offset * orbit.offsetHeight / 180 : 0
+  if (cameraY === y) return
+  cameraY = y
+  orbit.style.setProperty('--camera', y / .66 + 'px')
+  if (!motion.matches && position > stops[2].y - orbit.offsetHeight * .3 && position < end) paint(position)
+}
 let visible = false, skyFrame, skyTime = 0, previousTime
 function drawSky(time) {
   skyFrame = null
   if (!visible || document.hidden) return
+  followCamera()
   if (!motion.matches) skyTime += Math.min(50, time - (previousTime || time)) / 1000
   previousTime = time
   const w = sky.width, h = sky.height
@@ -177,3 +197,43 @@ hero.closest('.hero').addEventListener('pointermove', event => {
   hero.style.setProperty('--x', (event.clientX / innerWidth - .5) * -16 + 'px')
   hero.style.setProperty('--y', (event.clientY / innerHeight - .5) * -12 + 'px')
 })
+
+// The lazy image remains the poster during loading, blocked playback and reduced motion.
+// Start at the closest camera angle in each unmodified loop.
+const clips = [...document.querySelectorAll('.playfield video')]
+const inView = new Set()
+function syncClip(clip) {
+  if (motion.matches || document.hidden || !inView.has(clip)) {
+    clip.pause()
+    if (motion.matches) {
+      clip.classList.remove('playing')
+      if (clip.hasAttribute('src')) clip.currentTime = Number(clip.dataset.start)
+    }
+    return
+  }
+  if (!clip.hasAttribute('src')) {
+    clip.muted = true
+    clip.poster = clip.previousElementSibling.src
+    clip.src = clip.dataset.src
+    clip.currentTime = Number(clip.dataset.start)
+  }
+  clip.play().catch(() => {
+    if (clip.paused) clip.classList.remove('playing')
+  })
+}
+const clipObserver = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (isIntersecting) inView.add(target)
+    else inView.delete(target)
+    syncClip(target)
+  }
+})
+for (const clip of clips) {
+  clip.addEventListener('playing', () => {
+    if (!motion.matches && !clip.paused) clip.classList.add('playing')
+  })
+  clip.addEventListener('error', () => clip.classList.remove('playing'))
+  clipObserver.observe(clip)
+}
+document.addEventListener('visibilitychange', () => clips.forEach(syncClip))
+motion.addEventListener('change', () => clips.forEach(syncClip))
