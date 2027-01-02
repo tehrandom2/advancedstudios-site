@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#0a0b10">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../studio.css">
-<link rel="stylesheet" href="pinball.css?v=2">
-<script defer src="pinball.js?v=2"></script>
+<link rel="stylesheet" href="pinball.css?v=3">
+<script defer src="pinball.js?v=3"></script>
 </head>
 <body>
 <header class="bar"><div class="wrap">
@@ -51,6 +51,7 @@
 </nav>
 <section class="tables" aria-label="The tables">
   <article id="town">
+    <div class="bumper" aria-hidden="true"></div>
     <img src="town.jpg" alt="The mountain town under attack" width="1280" height="720" loading="lazy">
     <div class="copy">
       <h2>The Dragon&rsquo;s Town</h2>
@@ -60,6 +61,7 @@
     </div>
   </article>
   <article id="rave">
+    <div class="bumper" aria-hidden="true"></div>
     <img src="rave.jpg" alt="The warehouse rave from above" width="1280" height="720" loading="lazy">
     <div class="copy">
       <h2>Rave</h2>
@@ -78,7 +80,12 @@
     </div>
   </article>
   <article id="space">
-    <img src="space.jpg" alt="The space table" width="1280" height="720" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <div class="orbit">
+      <img src="space.jpg" alt="The space table" width="1280" height="720" loading="lazy">
+      <i class="lens" aria-hidden="true"></i>
+      <i class="lens" aria-hidden="true"></i>
+    </div>
     <div class="copy">
       <h2>Space</h2>
       <span class="done">about 10% done</span>
@@ -87,6 +94,7 @@
     </div>
   </article>
 </section>
+<div class="cabinet">
 <section class="wrap start" aria-labelledby="start">
   <h2 id="start">Before you start it</h2>
   <details><summary>Windows</summary>
@@ -105,15 +113,15 @@
   <div aria-labelledby="controls">
     <h2 id="controls">Controls</h2>
     <dl>
-      <div><dt>Flippers</dt><dd>Left and right Shift</dd></div>
-      <div><dt>Start a game</dt><dd>Enter</dd></div>
-      <div><dt>Launch the ball</dt><dd>Tap Space, or hold and let go</dd></div>
-      <div><dt>Nudge the table</dt><dd>Arrow keys</dd></div>
-      <div><dt>Change the view</dt><dd>V</dd></div>
-      <div><dt>Volume</dt><dd>- and =</dd></div>
-      <div><dt>Pause, other tables, feedback</dt><dd>Esc</dd></div>
+      <div><dt>Flippers</dt><dd><kbd>Left Shift</kbd> and <kbd>Right Shift</kbd></dd></div>
+      <div><dt>Start a game</dt><dd><kbd>Enter</kbd></dd></div>
+      <div><dt>Launch the ball</dt><dd>Tap <kbd>Space</kbd>, or hold and let go</dd></div>
+      <div><dt>Nudge the table</dt><dd><kbd>Arrow keys</kbd></dd></div>
+      <div><dt>Change the view</dt><dd><kbd>V</kbd></dd></div>
+      <div><dt>Volume</dt><dd><kbd>-</kbd> and <kbd>=</kbd></dd></div>
+      <div><dt>Pause, other tables, feedback</dt><dd><kbd>Esc</kbd></dd></div>
     </dl>
-    <p>Controllers work too. Press H in the game to see the buttons.</p>
+    <p>Controllers work too. Press <kbd>H</kbd> in the game to see the buttons.</p>
   </div>
   <div aria-labelledby="need">
     <h2 id="need">You need</h2>
@@ -134,12 +142,13 @@
     <li><b>The town sounds like a town.</b> Wood, iron and snow each have their own knock.</li>
     <li><b>In Space, the score floats in front of you.</b> No more boxes in the corners.</li>
     <li><b>Pick how the ball sounds when it rolls.</b> Pause, open <b>Debug</b>, then <b>Roll</b>. There are four to try. Debug has more to play with, and some of it turns high scores off for that game.</li>
-    <li><b>You can pause with a controller.</b> Press Select.</li>
+    <li><b>You can pause with a controller.</b> Press <kbd>Select</kbd>.</li>
   </ul>
-  <p><b>Have 1.1?</b> Start it. The table menu says there&rsquo;s a new version: press U, and once more when the download is ready. It fetches only what changed. The very first version can&rsquo;t do that, so download the game once more here.</p>
+  <p><b>Have 1.1?</b> Start it. The table menu says there&rsquo;s a new version: press <kbd>U</kbd>, and once more when the download is ready. It fetches only what changed. The very first version can&rsquo;t do that, so download the game once more here.</p>
   <p><b>On a Mac?</b> The Mac version doesn&rsquo;t look for new versions yet. New ones come from this page.</p>
 </section>
 
+</div>
 </main>
 <footer class="wrap"><a href="/games/">← All games</a><a href="/">Advanced Studios</a></footer>
 </body>
