@@ -11,6 +11,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../studio.css">
 <link rel="stylesheet" href="pinball.css">
+<script defer src="pinball.js"></script>
 </head>
 <body>
 <header class="bar"><div class="wrap">
@@ -21,50 +22,85 @@
 <section class="hero" aria-labelledby="title">
   <picture><source media="(max-width:820px)" srcset="hero-phone.jpg" width="1040" height="780"><img class="table" src="hero.jpg" alt="The dragon bends over the table with fire in his throat, the ball below him" width="1920" height="1080" fetchpriority="high"></picture>
   <div class="wrap intro">
+
     <h1 id="title">PINBALL</h1>
-    <p class="pitch">Pinball tables that hit back.<br>A dragon lands on a mountain town.<br>You have one steel ball.</p>
+    <p class="pitch"><strong>Pinball tables that hit back.</strong><br>A dragon lands on a mountain town.<br>You have one steel ball.</p>
+    <!-- RELEASE START · update downloads, sizes, version and SHA-256 here -->
     <div class="downloads">
-      <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-a885c365/pinball-windows-x86_64.zip"><b>Download Windows</b><small>64-bit · 998 MB</small></a>
-      <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-a885c365/pinball-linux-x86_64.zip"><b>Download Linux</b><small>x86_64 · 999 MB</small></a>
-      <a href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-a885c365/pinball-macos-arm64.zip"><b>Download Mac</b><small>Apple silicon · 973 MB</small></a>
+      <a data-os="windows" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-a885c365/pinball-windows-x86_64.zip"><b>Download Windows</b><small>64-bit · 998 MB</small></a>
+      <a data-os="linux" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-a885c365/pinball-linux-x86_64.zip"><b>Download Linux</b><small>x86_64 · 999 MB</small></a>
+      <a data-os="macos" href="https://github.com/tehrandom2/advancedstudios-downloads/releases/download/pinball-a885c365/pinball-macos-arm64.zip"><b>Download Mac</b><small>Apple silicon · 973 MB</small></a>
       
     </div>
+<div class="sums"><details><summary>SHA-256 checksums, version 1.2 (a885c365)</summary>
+  <p>Windows <code>2cd3c2da654f45f9bd0d3f071d21255bf059d777bac227e79282846ddd462e2a</code></p><p>Linux <code>43e3b387390fbe514e7dc8293b985e8bff80bed4ea47d7085af4a101208005e5</code></p><p>Mac <code>3a1af1b4bbdb2ab64127ba54a34450012c229e9f59fc4974a1f3d6aa17ff5ccb</code></p>
+</details></div>
+    <!-- RELEASE END -->
+    <div class="links"><a href="#start">Install help</a><a href="#controls">Controls</a><a href="#new">What’s new</a></div>
     <p class="wip"><b>Play it, then tell us.</b> Pause the game and choose <b>Send feedback</b> in the menu. That&rsquo;s the whole reason it&rsquo;s here.</p>
     <p class="wip"><b>Work in progress.</b> You can play every table now, but none of them is finished.</p>
   </div>
 </section>
-
+<nav class="selector" aria-label="The tables">
+  <div class="wrap">
+    <a href="#town">The Dragon’s Town</a>
+    <a href="#rave">Rave</a>
+    <a href="#space">Space</a>
+  </div>
+  <div class="rail"><i aria-hidden="true"></i></div>
+</nav>
+<section class="tables" aria-label="The tables">
+  <article id="town">
+    <img src="town.jpg" alt="The mountain town under attack" width="1280" height="720" loading="lazy">
+    <div class="copy">
+      <h2>The Dragon&rsquo;s Town</h2>
+      <span class="done">about 90% done</span>
+      <p>It&rsquo;s a quiet mountain town until the dragon lands on it. Heat the ball in his own fire and drive him off. The same heat melts the snow, and then the water pushes your ball around.</p>
+      <div class="snow" aria-hidden="true"></div>
+    </div>
+  </article>
+  <article id="rave">
+    <img src="rave.jpg" alt="The warehouse rave from above" width="1280" height="720" loading="lazy">
+    <div class="copy">
+      <h2>Rave</h2>
+      <span class="done">about 50% done</span>
+      <p>There&rsquo;s a party in a warehouse, and tiny ninjas want to end it. Squash them with the ball and save the ravers.</p>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </article>
+  <article id="rough">
+    <img src="newrave.jpg" alt="The new Rave, still grey" width="1280" height="720" loading="lazy">
+    <div class="copy">
+      <h2>New Rave</h2>
+      <span class="done">rough</span>
+      <p>The next Rave, early and grey. Ninjas go for your ball, and when a thief steals a plug the music loses a layer. Shoot the coat check to get it back.</p>
+      
+    </div>
+  </article>
+  <article id="space">
+    <img src="space.jpg" alt="The space table" width="1280" height="720" loading="lazy">
+    <div class="copy">
+      <h2>Space</h2>
+      <span class="done">about 10% done</span>
+      <p>Two black holes sit in the middle of the table. This one is only just getting started.</p>
+      
+    </div>
+  </article>
+</section>
 <section class="wrap start" aria-labelledby="start">
   <h2 id="start">Before you start it</h2>
-  <p><b>Windows will tell you not to run it.</b> The game isn&rsquo;t signed. When &ldquo;Windows protected your PC&rdquo; comes up, click <b>More info</b>, then <b>Run anyway</b>.</p>
-  <p id="smart-app-control"><b>Smart App Control blocks the game?</b> The download is fine. Smart App Control is a part of Windows 11 that blocks programs that aren&rsquo;t signed. You can turn it off in <b>Windows Security &gt; App &amp; browser control</b>, but only for every program at once, and on some Windows 11 versions you can&rsquo;t turn it on again without reinstalling Windows. <b>Don&rsquo;t change it on a work PC.</b> If you&rsquo;re not sure, leave it on.</p>
-  <p><b>Windows:</b> right-click the zip, choose Extract All, open the new folder and run <code>pinball.exe</code>. Don&rsquo;t start it from inside the zip.</p>
-<p><b>Mac:</b> the game isn&rsquo;t registered with Apple, so your Mac warns you the first time. Double-click the zip, then PINBALL, and close the warning. Don&rsquo;t move the game to the Trash. Open <b>System Settings &gt; Privacy &amp; Security</b>, scroll to Security, click <b>Open</b>, then <b>Open Anyway</b>, and type your login password. The button is there for about an hour after you tried to open the game. These steps are from <a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac">Apple&rsquo;s help page</a>. We haven&rsquo;t tried them by hand.</p>
-  <p><b>Linux:</b> unpack it, then run <code>./play.sh</code> in the new folder. It needs a system from 2022 or newer (glibc 2.35). </p>
+  <details><summary>Windows</summary>
+    <p><b>Windows will tell you not to run it.</b> The game isn&rsquo;t signed. When &ldquo;Windows protected your PC&rdquo; comes up, click <b>More info</b>, then <b>Run anyway</b>.</p>
+    <p id="smart-app-control"><b>Smart App Control blocks the game?</b> The download is fine. Smart App Control is a part of Windows 11 that blocks programs that aren&rsquo;t signed. You can turn it off in <b>Windows Security &gt; App &amp; browser control</b>, but only for every program at once, and on some Windows 11 versions you can&rsquo;t turn it on again without reinstalling Windows. <b>Don&rsquo;t change it on a work PC.</b> If you&rsquo;re not sure, leave it on.</p>
+    <p><b>Windows:</b> right-click the zip, choose Extract All, open the new folder and run <code>pinball.exe</code>. Don&rsquo;t start it from inside the zip.</p>
+  </details>
+  <details><summary>Mac</summary>
+    <p><b>Mac:</b> the game isn&rsquo;t registered with Apple, so your Mac warns you the first time. Double-click the zip, then PINBALL, and close the warning. Don&rsquo;t move the game to the Trash. Open <b>System Settings &gt; Privacy &amp; Security</b>, scroll to Security, click <b>Open</b>, then <b>Open Anyway</b>, and type your login password. The button is there for about an hour after you tried to open the game. These steps are from <a href="https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac">Apple&rsquo;s help page</a>. We haven&rsquo;t tried them by hand.</p>
+  </details>
+  <details><summary>Linux</summary>
+    <p><b>Linux:</b> unpack it, then run <code>./play.sh</code> in the new folder. It needs a system from 2022 or newer (glibc 2.35). </p>
+  </details>
 </section>
-
-<section class="wrap start new" aria-labelledby="new">
-  <h2 id="new">New in 1.2</h2>
-  <ul>
-    <li><b>New Rave, rough.</b> This is where Rave is heading. It&rsquo;s still grey, but you can play it. Ninjas run at your ball, a thief steals parts of the music, and there&rsquo;s a party under the clear floor.</li>
-    <li><b>You choose your table in a room.</b> The three machines stand there, and the one you pick wakes up.</li>
-    <li><b>The town sounds like a town.</b> Wood, iron and snow each have their own knock.</li>
-    <li><b>In Space, the score floats in front of you.</b> No more boxes in the corners.</li>
-    <li><b>Pick how the ball sounds when it rolls.</b> Pause, open <b>Debug</b>, then <b>Roll</b>. There are four to try. Debug has more to play with, and some of it turns high scores off for that game.</li>
-    <li><b>You can pause with a controller.</b> Press Select.</li>
-  </ul>
-  <p><b>Have 1.1?</b> Start it. The table menu says there&rsquo;s a new version: press U, and once more when the download is ready. It fetches only what changed. The very first version can&rsquo;t do that, so download the game once more here.</p>
-  <p><b>On a Mac?</b> The Mac version doesn&rsquo;t look for new versions yet. New ones come from this page.</p>
-</section>
-
-<section class="wrap tables" aria-labelledby="tables">
-  <h2 id="tables">The tables</h2>
-  <article><img src="town.jpg" alt="The mountain town under attack" width="1280" height="720" loading="lazy"><h3>The Dragon&rsquo;s Town <span class="done">about 90% done</span></h3><p>It&rsquo;s a quiet mountain town until the dragon lands on it. Heat the ball in his own fire and drive him off. The same heat melts the snow, and then the water pushes your ball around.</p></article>
-  <article><img src="rave.jpg" alt="The warehouse rave from above" width="1280" height="720" loading="lazy"><h3>Rave <span class="done">about 50% done</span></h3><p>There&rsquo;s a party in a warehouse, and tiny ninjas want to end it. Squash them with the ball and save the ravers.</p></article>
-  <article><img src="newrave.jpg" alt="The new Rave, still grey" width="1280" height="720" loading="lazy"><h3>New Rave <span class="done">rough</span></h3><p>The next Rave, early and grey. Ninjas go for your ball, and when a thief steals a plug the music loses a layer. Shoot the coat check to get it back.</p></article>
-  <article><img src="space.jpg" alt="The space table" width="1280" height="720" loading="lazy"><h3>Space <span class="done">about 10% done</span></h3><p>Two black holes sit in the middle of the table. This one is only just getting started.</p></article>
-</section>
-
 <section class="low"><div class="wrap two">
   <div aria-labelledby="controls">
     <h2 id="controls">Controls</h2>
@@ -90,9 +126,20 @@
   </div>
 </div></section>
 
-<section class="wrap sums"><details><summary>SHA-256 checksums, version 1.2 (a885c365)</summary>
-  <p>Windows <code>2cd3c2da654f45f9bd0d3f071d21255bf059d777bac227e79282846ddd462e2a</code></p><p>Linux <code>43e3b387390fbe514e7dc8293b985e8bff80bed4ea47d7085af4a101208005e5</code></p><p>Mac <code>3a1af1b4bbdb2ab64127ba54a34450012c229e9f59fc4974a1f3d6aa17ff5ccb</code></p>
-</details></section>
+<section class="wrap start new" aria-labelledby="new">
+  <h2 id="new">New in 1.2</h2>
+  <ul>
+    <li><b>New Rave, rough.</b> This is where Rave is heading. It&rsquo;s still grey, but you can play it. Ninjas run at your ball, a thief steals parts of the music, and there&rsquo;s a party under the clear floor.</li>
+    <li><b>You choose your table in a room.</b> The three machines stand there, and the one you pick wakes up.</li>
+    <li><b>The town sounds like a town.</b> Wood, iron and snow each have their own knock.</li>
+    <li><b>In Space, the score floats in front of you.</b> No more boxes in the corners.</li>
+    <li><b>Pick how the ball sounds when it rolls.</b> Pause, open <b>Debug</b>, then <b>Roll</b>. There are four to try. Debug has more to play with, and some of it turns high scores off for that game.</li>
+    <li><b>You can pause with a controller.</b> Press Select.</li>
+  </ul>
+  <p><b>Have 1.1?</b> Start it. The table menu says there&rsquo;s a new version: press U, and once more when the download is ready. It fetches only what changed. The very first version can&rsquo;t do that, so download the game once more here.</p>
+  <p><b>On a Mac?</b> The Mac version doesn&rsquo;t look for new versions yet. New ones come from this page.</p>
+</section>
+
 </main>
 <footer class="wrap"><a href="/games/">← All games</a><a href="/">Advanced Studios</a></footer>
 </body>
